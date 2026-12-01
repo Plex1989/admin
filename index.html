@@ -46,25 +46,6 @@
             box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08);
         }
 
-        /* Estilo de botón píldora igual al del panel principal */
-        .pill-btn-amber {
-            background: rgba(245, 158, 11, 0.12);
-            border: 1px solid rgba(251, 191, 36, 0.35);
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.35);
-        }
-
-        .pill-btn-amber:hover {
-            background: #f59e0b;
-            color: #090c12;
-            border-color: #fbbf24;
-        }
-
-        .pill-btn-subtle {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.06);
-        }
-
         /* Paleta amigable pizarra suave para el gestor de Plex en celular */
         .plex-theme {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -72,14 +53,27 @@
             color: #eef2f6;
         }
 
+        .plex-hero-banner {
+            background: linear-gradient(145deg, #212633 0%, #171b24 100%);
+            border: 1px solid rgba(245, 158, 11, 0.28);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
         .soft-card {
             background-color: #1c212b;
             border: 1px solid #2e3646;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
         }
 
         .soft-surface {
             background-color: #161a22;
             border: 1px solid #2a3140;
+        }
+
+        .stat-pill {
+            background: linear-gradient(160deg, #202633 0%, #171b24 100%);
+            border: 1px solid #2f384a;
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05), 0 6px 14px rgba(0, 0, 0, 0.22);
         }
     </style>
 </head>
@@ -250,63 +244,85 @@
     <!-- ==================== PANEL PLEX AMIGABLE (AL DAR CLIC EN PLEX) ==================== -->
     <section id="vista-plex" class="hidden w-full max-w-2xl mx-auto px-4 py-6 sm:py-10 flex-grow">
 
-        <!-- Encabezado con estilo de botón píldora del panel principal -->
-        <div class="soft-card rounded-2xl p-4 mb-4 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-                <div>
-                    <h2 class="text-base sm:text-lg font-extrabold text-slate-100">Gestor Plex (001 – 100)</h2>
-                    <p class="text-xs text-slate-400 mt-0.5">
-                        Clave fija: <button type="button" onclick="copiarTexto('plex1989***', 'Clave')" class="text-amber-300 font-semibold underline cursor-pointer">plex1989***</button>
-                    </p>
-                </div>
+        <!-- Encabezado con Logotipo de Plex y Marco Luminoso -->
+        <div class="plex-hero-banner rounded-3xl p-5 mb-4">
+            <div class="relative rounded-2xl bg-[#12161f]/90 border border-amber-400/20 p-5 flex flex-col items-center text-center">
+                <div class="absolute inset-x-10 top-3 h-20 bg-amber-400/15 blur-2xl rounded-full pointer-events-none"></div>
+                <img src="logo-plex.png" alt="Plex Logo" class="relative h-20 w-auto object-contain drop-shadow-[0_0_18px_rgba(245,158,11,0.45)] mb-3">
+                <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 bg-amber-400/10 border border-amber-300/25 px-3 py-1 rounded-full">
+                    Gestor de Cuentas • 001 – 100
+                </span>
+                <p class="text-xs text-slate-300 mt-2.5">
+                    Clave fija: <button type="button" onclick="copiarTexto('plex1989***', 'Clave')" class="text-amber-300 font-bold underline cursor-pointer">plex1989***</button>
+                </p>
+            </div>
 
-                <div class="flex items-center gap-2 shrink-0">
-                    <button type="button" onclick="cargarCuentasPlex()" title="Actualizar"
-                            class="pill-btn-subtle px-3.5 py-2 rounded-full text-xs font-bold text-slate-200 hover:bg-white/10 transition cursor-pointer min-h-[38px]">
-                        <i class="fa-solid fa-rotate"></i>
-                    </button>
-                    <button type="button" onclick="cerrarGestorPlex()"
-                            class="pill-btn-amber px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider text-amber-200 transition cursor-pointer min-h-[38px]">
-                        Volver <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
-                    </button>
-                </div>
+            <div class="mt-4 flex items-center justify-between gap-2.5">
+                <button type="button" onclick="cargarCuentasPlex()"
+                        class="flex-1 py-2.5 px-4 rounded-2xl bg-[#252c3b] hover:bg-[#2f384b] border border-[#3a455c] text-xs font-bold text-slate-100 cursor-pointer transition min-h-[44px]">
+                    <i class="fa-solid fa-rotate mr-1.5 text-amber-300"></i> Actualizar datos
+                </button>
+                <button type="button" onclick="cerrarGestorPlex()"
+                        class="py-2.5 px-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition min-h-[44px]">
+                    <i class="fa-solid fa-arrow-left mr-1.5"></i> Volver
+                </button>
             </div>
         </div>
 
-        <!-- Contadores = Únicos botones de filtro (sin repetir abajo) -->
-        <div class="grid grid-cols-2 gap-2.5 mb-4 text-xs">
+        <!-- Botones de Filtro Principales (con más cuerpo y jerarquía) -->
+        <div class="grid grid-cols-2 gap-3 mb-4">
             <button type="button" id="btn-filtro-LIBRES" onclick="setFiltro('LIBRES')"
-                    class="filtro-tarjeta rounded-2xl px-4 py-3 flex items-center justify-between soft-surface hover:border-sky-400/50 transition cursor-pointer min-h-[52px]">
-                <span class="text-slate-300 font-semibold">Libres</span>
-                <b id="cnt-libres" class="text-sky-300 text-sm font-extrabold">-</b>
+                    class="filtro-tarjeta stat-pill rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-sky-400/60 transition cursor-pointer min-h-[60px]">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0">
+                        <i class="fa-regular fa-folder-open text-xs"></i>
+                    </span>
+                    <span class="text-xs sm:text-sm font-bold text-slate-100 truncate">Libres</span>
+                </div>
+                <b id="cnt-libres" class="text-sky-300 text-base sm:text-lg font-extrabold shrink-0">-</b>
             </button>
 
             <button type="button" id="btn-filtro-ACTIVAS" onclick="setFiltro('ACTIVAS')"
-                    class="filtro-tarjeta rounded-2xl px-4 py-3 flex items-center justify-between soft-surface hover:border-emerald-400/50 transition cursor-pointer min-h-[52px]">
-                <span class="text-slate-300 font-semibold">Activas</span>
-                <b id="cnt-activas" class="text-emerald-300 text-sm font-extrabold">-</b>
+                    class="filtro-tarjeta stat-pill rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-emerald-400/60 transition cursor-pointer min-h-[60px]">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-circle-check text-xs"></i>
+                    </span>
+                    <span class="text-xs sm:text-sm font-bold text-slate-100 truncate">Activas</span>
+                </div>
+                <b id="cnt-activas" class="text-emerald-300 text-base sm:text-lg font-extrabold shrink-0">-</b>
             </button>
 
             <button type="button" id="btn-filtro-POR_EXPIRAR" onclick="setFiltro('POR_EXPIRAR')"
-                    class="filtro-tarjeta rounded-2xl px-4 py-3 flex items-center justify-between soft-surface hover:border-amber-300/50 transition cursor-pointer min-h-[52px]">
-                <span class="text-slate-300 font-semibold">Por expirar</span>
-                <b id="cnt-por-vencer" class="text-amber-300 text-sm font-extrabold">-</b>
+                    class="filtro-tarjeta stat-pill rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-amber-300/60 transition cursor-pointer min-h-[60px]">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-300/30 text-amber-300 flex items-center justify-center shrink-0">
+                        <i class="fa-regular fa-clock text-xs"></i>
+                    </span>
+                    <span class="text-xs sm:text-sm font-bold text-slate-100 truncate">Por expirar</span>
+                </div>
+                <b id="cnt-por-vencer" class="text-amber-300 text-base sm:text-lg font-extrabold shrink-0">-</b>
             </button>
 
             <button type="button" id="btn-filtro-EXPIRADOS" onclick="setFiltro('EXPIRADOS')"
-                    class="filtro-tarjeta rounded-2xl px-4 py-3 flex items-center justify-between soft-surface hover:border-rose-400/50 transition cursor-pointer min-h-[52px]">
-                <span class="text-slate-300 font-semibold">Expirados</span>
-                <b id="cnt-expirados" class="text-rose-300 text-sm font-extrabold">-</b>
+                    class="filtro-tarjeta stat-pill rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-rose-400/60 transition cursor-pointer min-h-[60px]">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-8 h-8 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-300 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-ban text-xs"></i>
+                    </span>
+                    <span class="text-xs sm:text-sm font-bold text-slate-100 truncate">Expirados</span>
+                </div>
+                <b id="cnt-expirados" class="text-rose-300 text-base sm:text-lg font-extrabold shrink-0">-</b>
             </button>
         </div>
 
         <!-- Buscador + botón único para ver Todas (100) -->
-        <div class="soft-card rounded-2xl p-3.5 mb-4 flex items-center gap-2">
+        <div class="soft-card rounded-2xl p-3.5 mb-4 flex items-center gap-2.5">
             <input id="buscador-plex" type="text" oninput="renderizarCuentas()"
                    placeholder="Buscar # (ej. 1, 15), correo o cliente..."
-                   class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#141820] border border-[#2f3849] text-sm text-slate-100 placeholder-slate-500 focus:border-amber-300/60 focus:outline-none min-h-[42px]">
+                   class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#141820] border border-[#2f3849] text-sm text-slate-100 placeholder-slate-500 focus:border-amber-300/60 focus:outline-none min-h-[44px]">
             <button type="button" id="btn-filtro-TODOS" onclick="setFiltro('TODOS')"
-                    class="px-3.5 py-2.5 rounded-xl bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0 cursor-pointer transition min-h-[42px]">
+                    class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold shrink-0 cursor-pointer transition min-h-[44px]">
                 Todas (100)
             </button>
         </div>
@@ -373,25 +389,25 @@
 
         function pintarFiltroActivo() {
             const tarjetas = {
-                LIBRES: "border-sky-400 bg-[#222b3a]",
-                ACTIVAS: "border-emerald-400 bg-[#1e2d29]",
-                POR_EXPIRAR: "border-amber-300 bg-[#2e291d]",
-                EXPIRADOS: "border-rose-400 bg-[#2e1e24]"
+                LIBRES: "border-sky-400 bg-gradient-to-br from-[#233044] to-[#192230] shadow-[0_0_0_1px_rgba(56,189,248,0.35)]",
+                ACTIVAS: "border-emerald-400 bg-gradient-to-br from-[#1d322c] to-[#152420] shadow-[0_0_0_1px_rgba(52,211,153,0.35)]",
+                POR_EXPIRAR: "border-amber-300 bg-gradient-to-br from-[#332c1d] to-[#231f15] shadow-[0_0_0_1px_rgba(252,211,77,0.35)]",
+                EXPIRADOS: "border-rose-400 bg-gradient-to-br from-[#341f27] to-[#24161c] shadow-[0_0_0_1px_rgba(251,113,133,0.35)]"
             };
 
             ["LIBRES", "ACTIVAS", "POR_EXPIRAR", "EXPIRADOS"].forEach(key => {
                 const el = document.getElementById(`btn-filtro-${key}`);
-                el.className = "filtro-tarjeta rounded-2xl px-4 py-3 flex items-center justify-between soft-surface transition cursor-pointer min-h-[52px]";
+                el.className = "filtro-tarjeta stat-pill rounded-2xl p-3.5 flex items-center justify-between gap-2 transition cursor-pointer min-h-[60px]";
                 if (filtroActual === key) {
-                    el.className = `filtro-tarjeta rounded-2xl px-4 py-3 flex items-center justify-between border transition cursor-pointer min-h-[52px] ${tarjetas[key]}`;
+                    el.className = `filtro-tarjeta rounded-2xl p-3.5 flex items-center justify-between gap-2 border transition cursor-pointer min-h-[60px] ${tarjetas[key]}`;
                 }
             });
 
             const btnTodos = document.getElementById("btn-filtro-TODOS");
             if (filtroActual === "TODOS") {
-                btnTodos.className = "px-3.5 py-2.5 rounded-xl bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0 cursor-pointer transition min-h-[42px]";
+                btnTodos.className = "px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold shrink-0 cursor-pointer transition min-h-[44px]";
             } else {
-                btnTodos.className = "px-3.5 py-2.5 rounded-xl bg-[#262d3b] hover:bg-[#313a4c] text-slate-200 text-xs font-bold shrink-0 cursor-pointer transition min-h-[42px]";
+                btnTodos.className = "px-4 py-2.5 rounded-xl bg-[#262d3b] hover:bg-[#313a4c] text-slate-200 text-xs font-bold shrink-0 cursor-pointer transition min-h-[44px]";
             }
         }
 
