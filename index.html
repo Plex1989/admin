@@ -46,6 +46,25 @@
             box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08);
         }
 
+        /* Estilo de botón píldora igual al del panel principal */
+        .pill-btn-amber {
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(251, 191, 36, 0.35);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08), 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+
+        .pill-btn-amber:hover {
+            background: #f59e0b;
+            color: #090c12;
+            border-color: #fbbf24;
+        }
+
+        .pill-btn-subtle {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.06);
+        }
+
         /* Paleta amigable pizarra suave para el gestor de Plex en celular */
         .plex-theme {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -84,7 +103,6 @@
             <!-- Encabezado / Logo Principal -->
             <div class="text-center mb-14 group">
                 <div class="relative inline-block">
-                    <!-- Efecto de resplandor trasero para el logo principal -->
                     <div class="absolute inset-0 bg-cyan-500/10 rounded-full blur-2xl group-hover:bg-cyan-500/20 transition-all duration-700"></div>
                     <img src="logo.png" alt="Pixel Studio Logo" class="relative mx-auto w-56 md:w-64 h-auto drop-shadow-[0_0_35px_rgba(6,182,212,0.35)] transition-transform duration-500 group-hover:scale-105">
                 </div>
@@ -98,175 +116,119 @@
                 </p>
             </div>
 
-            <!-- Panel de Control en Red (Botones de Cristal 3D Verticales con Logos Gigantes) -->
+            <!-- Panel de Control en Red -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full max-w-4xl px-2">
                 
-                <!-- TARJETA 1: EMBY NUEVO HETZNER i7 (Aura Cyan + Identificador Visual) -->
+                <!-- TARJETA 1: EMBY NUEVO HETZNER i7 -->
                 <a href="http://195.201.13.183:8058/accounts" target="_blank" 
                    class="group relative block rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1">
-                    
-                    <!-- Sombra de Neón 3D trasera -->
                     <div class="absolute inset-0 bg-cyan-500/0 rounded-3xl blur-2xl group-hover:bg-cyan-500/15 transition-all duration-300"></div>
-                    
-                    <!-- Cuerpo de la tarjeta (Vertical) -->
                     <div class="glass-card rounded-3xl p-6 flex flex-col items-center text-center border-b-[6px] border-b-cyan-950 hover:border-b-cyan-500/70 transition-all duration-300">
-                        
-                        <!-- Contenedor del Logo (Grande e Iluminado) -->
                         <div class="relative w-full h-44 bg-slate-950/40 border border-white/5 rounded-2xl flex items-center justify-center p-6 shadow-[inset_0_4px_20px_rgba(0,0,0,0.6)] group-hover:border-cyan-500/30 transition-colors mb-6">
                             <img src="logo-emby.png" alt="Emby" class="h-28 w-auto object-contain filter drop-shadow-[0_0_15px_rgba(6,182,212,0.65)] group-hover:scale-110 transition-all duration-300">
-                            
-                            <!-- Etiqueta técnica de Servidor y Puerto -->
                             <div class="absolute top-3 left-3 flex items-center gap-1.5 bg-cyan-500/15 border border-cyan-400/40 px-2.5 py-0.5 rounded-full">
                                 <span class="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-ping"></span>
                                 <span class="w-1.5 h-1.5 bg-cyan-400 rounded-full"></span>
                                 <span class="text-[9px] font-bold text-cyan-200 uppercase tracking-widest">HETZNER i7 • PORT 8058</span>
                             </div>
                         </div>
-
-                        <!-- Información de Estado e Identificación -->
                         <div class="flex items-center gap-2 mb-2">
                             <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_#10b981]"></span>
                             <span class="text-xs tracking-widest text-emerald-400 font-bold uppercase">NUEVO EMBY • ONLINE</span>
                         </div>
-                        
                         <h2 class="text-xl font-extrabold text-white group-hover:text-cyan-400 transition-colors tracking-wide">
                             Emby Accounts (Nuevo i7)
                         </h2>
-                        
                         <p class="text-xs text-slate-400 font-light mt-1.5 max-w-xs leading-relaxed">
                             Consola administrativa jfa-go • IP 195.201.13.183
                         </p>
-
-                        <!-- Botón de Acción Integrado -->
                         <div class="mt-6 px-5 py-2 bg-cyan-500/10 border border-cyan-400/30 rounded-full text-xs tracking-wider text-cyan-200 group-hover:bg-cyan-500 group-hover:text-black group-hover:border-cyan-400 transition-all duration-300 uppercase font-bold shadow-md">
                             Abrir JFA-Go Nuevo <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
                         </div>
                     </div>
                 </a>
 
-                <!-- TARJETA 2: JELLYFIN 97 HETZNER i7 (Aura Morada) -->
+                <!-- TARJETA 2: JELLYFIN 97 HETZNER i7 -->
                 <a href="http://195.201.13.183:8056/accounts" target="_blank" 
                    class="group relative block rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1">
-                    
-                    <!-- Sombra de Neón 3D trasera -->
                     <div class="absolute inset-0 bg-purple-500/0 rounded-3xl blur-2xl group-hover:bg-purple-500/15 transition-all duration-300"></div>
-                    
-                    <!-- Cuerpo de la tarjeta (Vertical) -->
                     <div class="glass-card rounded-3xl p-6 flex flex-col items-center text-center border-b-[6px] border-b-purple-950 hover:border-b-purple-500/70 transition-all duration-300">
-                        
-                        <!-- Contenedor del Logo (Grande e Iluminado) -->
                         <div class="relative w-full h-44 bg-slate-950/40 border border-white/5 rounded-2xl flex items-center justify-center p-6 shadow-[inset_0_4px_20px_rgba(0,0,0,0.6)] group-hover:border-purple-500/40 transition-colors mb-6">
                             <img src="logo-jellyfin.png" alt="Jellyfin" class="h-28 w-auto object-contain filter drop-shadow-[0_0_15px_rgba(168,85,247,0.65)] group-hover:scale-110 transition-all duration-300">
-                            
-                            <!-- Etiqueta técnica de Servidor y Puerto -->
                             <div class="absolute top-3 left-3 flex items-center gap-1.5 bg-purple-500/15 border border-purple-400/40 px-2.5 py-0.5 rounded-full">
                                 <span class="w-1.5 h-1.5 bg-purple-400 rounded-full animate-ping"></span>
                                 <span class="w-1.5 h-1.5 bg-purple-400 rounded-full"></span>
                                 <span class="text-[9px] font-bold text-purple-200 uppercase tracking-widest">HETZNER i7 • PORT 8056</span>
                             </div>
                         </div>
-
-                        <!-- Información de Estado e Identificación -->
                         <div class="flex items-center gap-2 mb-2">
                             <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_#10b981]"></span>
                             <span class="text-xs tracking-widest text-emerald-400 font-bold uppercase">JELLY 97 • ONLINE</span>
                         </div>
-                        
                         <h2 class="text-xl font-extrabold text-white group-hover:text-purple-400 transition-colors tracking-wide">
                             Jellyfin Admin (97)
                         </h2>
-                        
                         <p class="text-xs text-slate-400 font-light mt-1.5 max-w-xs leading-relaxed">
                             Consola administrativa jfa-go • IP 195.201.13.183
                         </p>
-
-                        <!-- Botón de Acción Integrado -->
                         <div class="mt-6 px-5 py-2 bg-purple-500/10 border border-purple-400/30 rounded-full text-xs tracking-wider text-purple-200 group-hover:bg-purple-500 group-hover:text-black group-hover:border-purple-400 transition-all duration-300 uppercase font-bold shadow-md">
                             Abrir JFA-Go 97 <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
                         </div>
                     </div>
                 </a>
 
-                <!-- TARJETA 3: JELLYFIN 90 HETZNER i7 (Aura Rosa) -->
+                <!-- TARJETA 3: JELLYFIN 90 HETZNER i7 -->
                 <a href="http://195.201.13.183:8057/accounts" target="_blank" 
                    class="group relative block rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1">
-                    
-                    <!-- Sombra de Neón 3D trasera -->
                     <div class="absolute inset-0 bg-pink-500/0 rounded-3xl blur-2xl group-hover:bg-pink-500/15 transition-all duration-300"></div>
-                    
-                    <!-- Cuerpo de la tarjeta (Vertical) -->
                     <div class="glass-card rounded-3xl p-6 flex flex-col items-center text-center border-b-[6px] border-b-pink-950 hover:border-b-pink-500/70 transition-all duration-300">
-                        
-                        <!-- Contenedor del Logo (Grande e Iluminado) -->
                         <div class="relative w-full h-44 bg-slate-950/40 border border-white/5 rounded-2xl flex items-center justify-center p-6 shadow-[inset_0_4px_20px_rgba(0,0,0,0.6)] group-hover:border-pink-500/40 transition-colors mb-6">
                             <img src="logo-jellyfin.png" alt="Jellyfin" class="h-28 w-auto object-contain filter drop-shadow-[0_0_15px_rgba(236,72,153,0.65)] group-hover:scale-110 transition-all duration-300">
-                            
-                            <!-- Etiqueta técnica de Servidor y Puerto -->
                             <div class="absolute top-3 left-3 flex items-center gap-1.5 bg-pink-500/15 border border-pink-400/40 px-2.5 py-0.5 rounded-full">
                                 <span class="w-1.5 h-1.5 bg-pink-400 rounded-full animate-ping"></span>
                                 <span class="w-1.5 h-1.5 bg-pink-400 rounded-full"></span>
                                 <span class="text-[9px] font-bold text-pink-200 uppercase tracking-widest">HETZNER i7 • PORT 8057</span>
                             </div>
                         </div>
-
-                        <!-- Información de Estado e Identificación -->
                         <div class="flex items-center gap-2 mb-2">
                             <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_#10b981]"></span>
                             <span class="text-xs tracking-widest text-emerald-400 font-bold uppercase">JELLY 90 • ONLINE</span>
                         </div>
-                        
                         <h2 class="text-xl font-extrabold text-white group-hover:text-pink-400 transition-colors tracking-wide">
                             Jellyfin Admin (90)
                         </h2>
-                        
                         <p class="text-xs text-slate-400 font-light mt-1.5 max-w-xs leading-relaxed">
                             Consola administrativa jfa-go • IP 195.201.13.183
                         </p>
-
-                        <!-- Botón de Acción Integrado -->
                         <div class="mt-6 px-5 py-2 bg-pink-500/10 border border-pink-400/30 rounded-full text-xs tracking-wider text-pink-200 group-hover:bg-pink-500 group-hover:text-black group-hover:border-pink-400 transition-all duration-300 uppercase font-bold shadow-md">
                             Abrir JFA-Go 90 <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
                         </div>
                     </div>
                 </a>
 
-                <!-- TARJETA 4: PLEX (Aura Ámbar - Abre el gestor nuevo amigable) -->
+                <!-- TARJETA 4: PLEX -->
                 <button type="button" onclick="abrirGestorPlex()"
                    class="group relative block w-full text-left rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1 cursor-pointer">
-                    
-                    <!-- Sombra de Neón 3D trasera -->
                     <div class="absolute inset-0 bg-amber-500/0 rounded-3xl blur-2xl group-hover:bg-amber-500/15 transition-all duration-300"></div>
-                    
-                    <!-- Cuerpo de la tarjeta (Vertical) -->
                     <div class="glass-card rounded-3xl p-6 flex flex-col items-center text-center border-b-[6px] border-b-amber-950 hover:border-b-amber-500/70 transition-all duration-300">
-                        
-                        <!-- Contenedor del Logo (Grande e Iluminado) -->
                         <div class="relative w-full h-44 bg-slate-950/40 border border-white/5 rounded-2xl flex items-center justify-center p-6 shadow-[inset_0_4px_20px_rgba(0,0,0,0.6)] group-hover:border-amber-500/40 transition-colors mb-6">
                             <img src="logo-plex.png" alt="Plex" class="h-28 w-auto object-contain filter drop-shadow-[0_0_15px_rgba(245,158,11,0.65)] group-hover:scale-110 transition-all duration-300">
-                            
-                            <!-- Etiqueta técnica de Servicio -->
                             <div class="absolute top-3 left-3 flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-full">
                                 <span class="w-1.5 h-1.5 bg-amber-400 rounded-full animate-ping"></span>
                                 <span class="w-1.5 h-1.5 bg-amber-400 rounded-full"></span>
                                 <span class="text-[9px] font-bold text-amber-300 uppercase tracking-widest">HETZNER i7 • PLEX</span>
                             </div>
                         </div>
-
-                        <!-- Información de Estado e Identificación -->
                         <div class="flex items-center gap-2 mb-2">
                             <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_#10b981]"></span>
                             <span class="text-xs tracking-widest text-emerald-400 font-bold uppercase">SISTEMA ONLINE</span>
                         </div>
-                        
                         <h2 class="text-xl font-extrabold text-white group-hover:text-amber-400 transition-colors tracking-wide">
                             Plex Users Admin
                         </h2>
-                        
                         <p class="text-xs text-slate-400 font-light mt-1.5 max-w-xs leading-relaxed">
                             Gestión de acceso Plex • Listo para panel propio
                         </p>
-
-                        <!-- Botón de Acción Integrado -->
                         <div class="mt-6 px-5 py-2 bg-white/5 border border-white/10 rounded-full text-xs tracking-wider text-slate-300 group-hover:bg-amber-500 group-hover:text-black group-hover:border-amber-400 transition-all duration-300 uppercase font-bold shadow-md">
                             Acceder Consola <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
                         </div>
@@ -288,66 +250,65 @@
     <!-- ==================== PANEL PLEX AMIGABLE (AL DAR CLIC EN PLEX) ==================== -->
     <section id="vista-plex" class="hidden w-full max-w-2xl mx-auto px-4 py-6 sm:py-10 flex-grow">
 
-        <!-- Cabecera normal (sube y baja con el scroll) -->
-        <div class="soft-card rounded-2xl p-4 mb-4 flex items-center justify-between gap-3">
-            <div class="min-w-0">
-                <h2 class="text-base sm:text-lg font-extrabold text-slate-100">Gestor Plex (001 – 100)</h2>
-                <p class="text-xs text-slate-400 mt-0.5">
-                    Clave fija: <button type="button" onclick="copiarTexto('plex1989***', 'Clave')" class="text-amber-300 font-semibold underline cursor-pointer">plex1989***</button>
-                </p>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="cargarCuentasPlex()"
-                        class="px-3 py-2.5 rounded-xl bg-[#262d3b] hover:bg-[#313a4c] border border-[#3a455a] text-xs font-semibold text-slate-100 cursor-pointer min-h-[42px]">
-                    <i class="fa-solid fa-rotate"></i>
-                </button>
-                <button type="button" onclick="cerrarGestorPlex()"
-                        class="px-3.5 py-2.5 rounded-xl bg-[#262d3b] hover:bg-[#313a4c] border border-[#3a455a] text-xs font-bold text-slate-100 cursor-pointer min-h-[42px]">
-                    Volver
-                </button>
-            </div>
-        </div>
-
-        <!-- Contadores superiores compactos (caben sin desplazamiento horizontal) -->
-        <div class="grid grid-cols-2 gap-2.5 mb-4 text-xs">
-            <div class="soft-surface rounded-xl px-3.5 py-2.5 flex items-center justify-between">
-                <span class="text-slate-400">Libres (sin fecha)</span>
-                <b id="cnt-libres" class="text-sky-300 text-sm">-</b>
-            </div>
-            <div class="soft-surface rounded-xl px-3.5 py-2.5 flex items-center justify-between">
-                <span class="text-slate-400">Activas</span>
-                <b id="cnt-activas" class="text-emerald-300 text-sm">-</b>
-            </div>
-            <div class="soft-surface rounded-xl px-3.5 py-2.5 flex items-center justify-between">
-                <span class="text-slate-400">Por expirar (7 días)</span>
-                <b id="cnt-por-vencer" class="text-amber-300 text-sm">-</b>
-            </div>
-            <div class="soft-surface rounded-xl px-3.5 py-2.5 flex items-center justify-between">
-                <span class="text-slate-400">Dadas de baja</span>
-                <b id="cnt-baja" class="text-rose-300 text-sm">-</b>
-            </div>
-        </div>
-
-        <!-- Buscador y filtros apilados limpiamente -->
+        <!-- Encabezado con estilo de botón píldora del panel principal -->
         <div class="soft-card rounded-2xl p-4 mb-4 space-y-3">
-            <input id="buscador-plex" type="text" oninput="renderizarCuentas()"
-                   placeholder="Buscar número (ej. 1, 15), correo o cliente..."
-                   class="w-full px-3.5 py-3 rounded-xl bg-[#141820] border border-[#2f3849] text-sm text-slate-100 placeholder-slate-500 focus:border-amber-300/60 focus:outline-none">
+            <div class="flex items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-100">Gestor Plex (001 – 100)</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">
+                        Clave fija: <button type="button" onclick="copiarTexto('plex1989***', 'Clave')" class="text-amber-300 font-semibold underline cursor-pointer">plex1989***</button>
+                    </p>
+                </div>
 
-            <div class="grid grid-cols-2 gap-2 text-xs">
-                <button type="button" onclick="setFiltro('TODOS', this)" class="filtro-btn py-2.5 px-3 rounded-xl bg-amber-300 text-slate-950 font-bold cursor-pointer min-h-[42px]">
-                    Todas (100)
-                </button>
-                <button type="button" onclick="setFiltro('LIBRES', this)" class="filtro-btn py-2.5 px-3 rounded-xl bg-[#262d3b] text-slate-200 font-semibold cursor-pointer min-h-[42px]">
-                    Libres (Sin fecha)
-                </button>
-                <button type="button" onclick="setFiltro('POR_EXPIRAR', this)" class="filtro-btn py-2.5 px-3 rounded-xl bg-[#262d3b] text-slate-200 font-semibold cursor-pointer min-h-[42px]">
-                    Por expirar
-                </button>
-                <button type="button" onclick="setFiltro('BAJA', this)" class="filtro-btn py-2.5 px-3 rounded-xl bg-[#262d3b] text-slate-200 font-semibold cursor-pointer min-h-[42px]">
-                    Dadas de baja
-                </button>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="cargarCuentasPlex()" title="Actualizar"
+                            class="pill-btn-subtle px-3.5 py-2 rounded-full text-xs font-bold text-slate-200 hover:bg-white/10 transition cursor-pointer min-h-[38px]">
+                        <i class="fa-solid fa-rotate"></i>
+                    </button>
+                    <button type="button" onclick="cerrarGestorPlex()"
+                            class="pill-btn-amber px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider text-amber-200 transition cursor-pointer min-h-[38px]">
+                        Volver <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                    </button>
+                </div>
             </div>
+        </div>
+
+        <!-- Contadores = Únicos botones de filtro (sin repetir abajo) -->
+        <div class="grid grid-cols-2 gap-2.5 mb-4 text-xs">
+            <button type="button" id="btn-filtro-LIBRES" onclick="setFiltro('LIBRES')"
+                    class="filtro-tarjeta rounded-2xl px-4 py-3 flex items-center justify-between soft-surface hover:border-sky-400/50 transition cursor-pointer min-h-[52px]">
+                <span class="text-slate-300 font-semibold">Libres</span>
+                <b id="cnt-libres" class="text-sky-300 text-sm font-extrabold">-</b>
+            </button>
+
+            <button type="button" id="btn-filtro-ACTIVAS" onclick="setFiltro('ACTIVAS')"
+                    class="filtro-tarjeta rounded-2xl px-4 py-3 flex items-center justify-between soft-surface hover:border-emerald-400/50 transition cursor-pointer min-h-[52px]">
+                <span class="text-slate-300 font-semibold">Activas</span>
+                <b id="cnt-activas" class="text-emerald-300 text-sm font-extrabold">-</b>
+            </button>
+
+            <button type="button" id="btn-filtro-POR_EXPIRAR" onclick="setFiltro('POR_EXPIRAR')"
+                    class="filtro-tarjeta rounded-2xl px-4 py-3 flex items-center justify-between soft-surface hover:border-amber-300/50 transition cursor-pointer min-h-[52px]">
+                <span class="text-slate-300 font-semibold">Por expirar</span>
+                <b id="cnt-por-vencer" class="text-amber-300 text-sm font-extrabold">-</b>
+            </button>
+
+            <button type="button" id="btn-filtro-EXPIRADOS" onclick="setFiltro('EXPIRADOS')"
+                    class="filtro-tarjeta rounded-2xl px-4 py-3 flex items-center justify-between soft-surface hover:border-rose-400/50 transition cursor-pointer min-h-[52px]">
+                <span class="text-slate-300 font-semibold">Expirados</span>
+                <b id="cnt-expirados" class="text-rose-300 text-sm font-extrabold">-</b>
+            </button>
+        </div>
+
+        <!-- Buscador + botón único para ver Todas (100) -->
+        <div class="soft-card rounded-2xl p-3.5 mb-4 flex items-center gap-2">
+            <input id="buscador-plex" type="text" oninput="renderizarCuentas()"
+                   placeholder="Buscar # (ej. 1, 15), correo o cliente..."
+                   class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#141820] border border-[#2f3849] text-sm text-slate-100 placeholder-slate-500 focus:border-amber-300/60 focus:outline-none min-h-[42px]">
+            <button type="button" id="btn-filtro-TODOS" onclick="setFiltro('TODOS')"
+                    class="px-3.5 py-2.5 rounded-xl bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0 cursor-pointer transition min-h-[42px]">
+                Todas (100)
+            </button>
         </div>
 
         <!-- Aviso de acción -->
@@ -395,6 +356,7 @@
                 cargarCuentasPlex();
             } else {
                 actualizarContadores();
+                pintarFiltroActivo();
                 renderizarCuentas();
             }
         }
@@ -409,12 +371,33 @@
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        function setFiltro(filtro, btn) {
-            filtroActual = filtro;
-            document.querySelectorAll(".filtro-btn").forEach(b => {
-                b.className = "filtro-btn py-2.5 px-3 rounded-xl bg-[#262d3b] text-slate-200 font-semibold cursor-pointer min-h-[42px]";
+        function pintarFiltroActivo() {
+            const tarjetas = {
+                LIBRES: "border-sky-400 bg-[#222b3a]",
+                ACTIVAS: "border-emerald-400 bg-[#1e2d29]",
+                POR_EXPIRAR: "border-amber-300 bg-[#2e291d]",
+                EXPIRADOS: "border-rose-400 bg-[#2e1e24]"
+            };
+
+            ["LIBRES", "ACTIVAS", "POR_EXPIRAR", "EXPIRADOS"].forEach(key => {
+                const el = document.getElementById(`btn-filtro-${key}`);
+                el.className = "filtro-tarjeta rounded-2xl px-4 py-3 flex items-center justify-between soft-surface transition cursor-pointer min-h-[52px]";
+                if (filtroActual === key) {
+                    el.className = `filtro-tarjeta rounded-2xl px-4 py-3 flex items-center justify-between border transition cursor-pointer min-h-[52px] ${tarjetas[key]}`;
+                }
             });
-            btn.className = "filtro-btn py-2.5 px-3 rounded-xl bg-amber-300 text-slate-950 font-bold cursor-pointer min-h-[42px]";
+
+            const btnTodos = document.getElementById("btn-filtro-TODOS");
+            if (filtroActual === "TODOS") {
+                btnTodos.className = "px-3.5 py-2.5 rounded-xl bg-amber-300 text-slate-950 text-xs font-extrabold shrink-0 cursor-pointer transition min-h-[42px]";
+            } else {
+                btnTodos.className = "px-3.5 py-2.5 rounded-xl bg-[#262d3b] hover:bg-[#313a4c] text-slate-200 text-xs font-bold shrink-0 cursor-pointer transition min-h-[42px]";
+            }
+        }
+
+        function setFiltro(filtro) {
+            filtroActual = (filtroActual === filtro && filtro !== "TODOS") ? "TODOS" : filtro;
+            pintarFiltroActivo();
             renderizarCuentas();
         }
 
@@ -424,26 +407,27 @@
             const expDate = c.fecha_expiracion ? new Date(c.fecha_expiracion) : null;
             const diasRestantes = expDate ? (expDate - ahora) / (1000 * 60 * 60 * 24) : null;
 
-            const esBaja = c.estado === "Baja" || c.estado === "Vencido" || (expDate && diasRestantes <= 0);
-            const porExpirar = !esBaja && expDate && diasRestantes > 0 && diasRestantes <= 7;
+            const esExpirado = c.estado === "Baja" || c.estado === "Vencido" || (expDate && diasRestantes <= 0);
+            const porExpirar = !esExpirado && expDate && diasRestantes > 0 && diasRestantes <= 7;
             const esLibre = sinFecha && c.estado !== "Baja" && c.estado !== "Vencido";
+            const esActiva = !esExpirado && !esLibre && c.estado === "Activo";
 
-            return { esLibre, porExpirar, esBaja };
+            return { esLibre, esActiva, porExpirar, esExpirado };
         }
 
         function actualizarContadores() {
-            let libres = 0, activas = 0, porVencer = 0, baja = 0;
+            let libres = 0, activas = 0, porVencer = 0, expirados = 0;
             cuentasCache.forEach(c => {
                 const cl = clasificarCuenta(c);
                 if (cl.esLibre) libres++;
-                if (c.estado === "Activo" && !cl.esBaja) activas++;
+                if (cl.esActiva) activas++;
                 if (cl.porExpirar) porVencer++;
-                if (cl.esBaja) baja++;
+                if (cl.esExpirado) expirados++;
             });
             document.getElementById("cnt-libres").textContent = libres;
             document.getElementById("cnt-activas").textContent = activas;
             document.getElementById("cnt-por-vencer").textContent = porVencer;
-            document.getElementById("cnt-baja").textContent = baja;
+            document.getElementById("cnt-expirados").textContent = expirados;
         }
 
         async function cargarCuentasPlex() {
@@ -460,6 +444,7 @@
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 cuentasCache = await res.json();
                 actualizarContadores();
+                pintarFiltroActivo();
                 renderizarCuentas();
             } catch (err) {
                 cont.innerHTML = `<div class="p-4 rounded-2xl bg-rose-950/50 border border-rose-400/30 text-rose-200 text-xs">
@@ -475,8 +460,9 @@
             const filtradas = cuentasCache.filter(c => {
                 const cl = clasificarCuenta(c);
                 if (filtroActual === "LIBRES" && !cl.esLibre) return false;
+                if (filtroActual === "ACTIVAS" && !cl.esActiva) return false;
                 if (filtroActual === "POR_EXPIRAR" && !cl.porExpirar) return false;
-                if (filtroActual === "BAJA" && !cl.esBaja) return false;
+                if (filtroActual === "EXPIRADOS" && !cl.esExpirado) return false;
 
                 if (!term) return true;
                 const numStr = String(c.numero);
@@ -503,8 +489,8 @@
 
                 let estadoLabel = "DISPONIBLE";
                 let estadoClase = "bg-slate-700/70 text-slate-200 border-slate-500/40";
-                if (cl.esBaja) {
-                    estadoLabel = "DADA DE BAJA";
+                if (cl.esExpirado) {
+                    estadoLabel = "EXPIRADA";
                     estadoClase = "bg-rose-500/15 text-rose-200 border-rose-400/40";
                 } else if (cl.porExpirar) {
                     estadoLabel = "POR EXPIRAR";
@@ -512,14 +498,13 @@
                 } else if (cl.esLibre) {
                     estadoLabel = "LIBRE";
                     estadoClase = "bg-sky-500/15 text-sky-200 border-sky-400/40";
-                } else if (c.estado === "Activo") {
+                } else if (cl.esActiva) {
                     estadoLabel = "ACTIVA";
                     estadoClase = "bg-emerald-500/15 text-emerald-200 border-emerald-400/40";
                 }
 
                 return `
                 <div class="soft-card rounded-2xl p-4 space-y-3 w-full">
-                    <!-- Fila 1: Número, ciclo y estado -->
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
                             <span class="text-base font-extrabold text-amber-300">#${numPad}</span>
@@ -528,7 +513,6 @@
                         <span class="text-[11px] px-2.5 py-1 rounded-lg border font-bold ${estadoClase}">${estadoLabel}</span>
                     </div>
 
-                    <!-- Fila 2: Correo completo + botón copiar -->
                     <div class="soft-surface rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
                         <span class="text-xs sm:text-sm text-slate-100 font-medium break-all">${c.correo_actual}</span>
                         <button type="button" onclick="copiarTexto('${c.correo_actual}', 'Correo')"
@@ -537,7 +521,6 @@
                         </button>
                     </div>
 
-                    <!-- Fila 3: Fecha de expiración editable -->
                     <div class="soft-surface rounded-xl p-3 space-y-2">
                         <div class="flex items-center justify-between text-xs">
                             <span class="text-slate-400">Expiración:</span>
@@ -557,7 +540,6 @@
                         </div>
                     </div>
 
-                    <!-- Fila 4: Acciones principales -->
                     <div class="grid grid-cols-2 gap-2.5">
                         <button type="button" onclick="avanzarCiclo(${c.numero})"
                                 class="py-2.5 px-3 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-extrabold cursor-pointer transition min-h-[44px]">
@@ -590,6 +572,7 @@
                 if (idx !== -1) cuentasCache[idx] = rows[0];
             }
             actualizarContadores();
+            pintarFiltroActivo();
             renderizarCuentas();
         }
 
@@ -638,14 +621,14 @@
                 mostrarAviso(`
                     <div class="flex items-start justify-between gap-2">
                         <div>
-                            <p class="font-bold text-rose-300">Cuenta #${String(numero).padStart(3, "0")} dada de baja</p>
+                            <p class="font-bold text-rose-300">Cuenta #${String(numero).padStart(3, "0")} marcada como expirada / baja</p>
                             <p class="mt-0.5 text-slate-200">Correo: <b>${c ? c.correo_actual : ""}</b> • Clave fija: <b class="text-amber-300">plex1989***</b></p>
                         </div>
                         <button type="button" onclick="document.getElementById('aviso-accion').classList.add('hidden')" class="text-slate-300 hover:text-white cursor-pointer">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>`);
-                mostrarToast(`#${String(numero).padStart(3, "0")} dada de baja`);
+                mostrarToast(`#${String(numero).padStart(3, "0")} expirada / dada de baja`);
             } catch (e) {
                 mostrarToast("Error al dar de baja");
             }
