@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pixel Studio - Centro de Mando</title>
-    <!-- Tailwind CSS para diseño fluido y ultra-moderno -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Iconos y Fuentes Premium (Sora es excelente para estilos tecnológicos) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
@@ -16,7 +14,6 @@
             background-color: #04060a;
         }
 
-        /* Esferas de energía de neón animadas de fondo */
         .neon-orb {
             position: absolute;
             border-radius: 50%;
@@ -32,7 +29,6 @@
             100% { transform: scale(1.3) translate(40px, -60px); }
         }
 
-        /* Estilo premium de vidrio esmerilado con bisel de luz */
         .glass-card {
             background: rgba(10, 15, 26, 0.45);
             backdrop-filter: blur(20px);
@@ -40,13 +36,27 @@
             border: 1px solid rgba(255, 255, 255, 0.06);
             box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08);
         }
+
+        .modal-glass {
+            background: rgba(8, 12, 22, 0.92);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+        }
     </style>
 </head>
 <body class="text-slate-100 min-h-screen flex flex-col justify-between relative overflow-x-hidden">
 
-    <!-- Orbes de Luz de Neón de Fondo (Atmosférico) -->
+    <!-- Orbes de Luz de Neón de Fondo -->
     <div class="neon-orb w-[500px] h-[500px] bg-cyan-500 top-[-10%] left-[-10%]"></div>
     <div class="neon-orb w-[600px] h-[600px] bg-purple-600 bottom-[5%] right-[-10%]" style="animation-delay: 4s;"></div>
+
+    <!-- Toast de notificación -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 bg-slate-900/95 border border-amber-400/50 text-amber-200 px-4 py-3 rounded-2xl shadow-2xl text-xs font-semibold">
+        <i class="fa-solid fa-circle-check text-amber-400"></i>
+        <span id="toast-msg">Listo</span>
+    </div>
 
     <!-- Contenido Principal -->
     <main class="container mx-auto px-4 py-10 md:py-16 max-w-5xl relative z-10 flex-grow flex flex-col justify-center items-center">
@@ -54,7 +64,6 @@
         <!-- Encabezado / Logo Principal -->
         <div class="text-center mb-14 group">
             <div class="relative inline-block">
-                <!-- Efecto de resplandor trasero para el logo principal -->
                 <div class="absolute inset-0 bg-cyan-500/10 rounded-full blur-2xl group-hover:bg-cyan-500/20 transition-all duration-700"></div>
                 <img src="logo.png" alt="Pixel Studio Logo" class="relative mx-auto w-56 md:w-64 h-auto drop-shadow-[0_0_35px_rgba(6,182,212,0.35)] transition-transform duration-500 group-hover:scale-105">
             </div>
@@ -68,191 +77,440 @@
             </p>
         </div>
 
-        <!-- Panel de Control en Red (Botones de Cristal 3D Verticales con Logos Gigantes) -->
+        <!-- Panel de Control en Red -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full max-w-4xl px-2">
             
-            <!-- TARJETA 1: EMBY NUEVO HETZNER i7 (Aura Cyan + Identificador Visual) -->
+            <!-- TARJETA 1: EMBY NUEVO HETZNER i7 -->
             <a href="http://195.201.13.183:8058/accounts" target="_blank" 
                class="group relative block rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1">
-                
-                <!-- Sombra de Neón 3D trasera -->
                 <div class="absolute inset-0 bg-cyan-500/0 rounded-3xl blur-2xl group-hover:bg-cyan-500/15 transition-all duration-300"></div>
-                
-                <!-- Cuerpo de la tarjeta (Vertical) -->
                 <div class="glass-card rounded-3xl p-6 flex flex-col items-center text-center border-b-[6px] border-b-cyan-950 hover:border-b-cyan-500/70 transition-all duration-300">
-                    
-                    <!-- Contenedor del Logo (Grande e Iluminado) -->
                     <div class="relative w-full h-44 bg-slate-950/40 border border-white/5 rounded-2xl flex items-center justify-center p-6 shadow-[inset_0_4px_20px_rgba(0,0,0,0.6)] group-hover:border-cyan-500/30 transition-colors mb-6">
                         <img src="logo-emby.png" alt="Emby" class="h-28 w-auto object-contain filter drop-shadow-[0_0_15px_rgba(6,182,212,0.65)] group-hover:scale-110 transition-all duration-300">
-                        
-                        <!-- Etiqueta técnica de Servidor y Puerto -->
                         <div class="absolute top-3 left-3 flex items-center gap-1.5 bg-cyan-500/15 border border-cyan-400/40 px-2.5 py-0.5 rounded-full">
                             <span class="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-ping"></span>
                             <span class="w-1.5 h-1.5 bg-cyan-400 rounded-full"></span>
                             <span class="text-[9px] font-bold text-cyan-200 uppercase tracking-widest">HETZNER i7 • PORT 8058</span>
                         </div>
                     </div>
-
-                    <!-- Información de Estado e Identificación -->
                     <div class="flex items-center gap-2 mb-2">
                         <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_#10b981]"></span>
                         <span class="text-xs tracking-widest text-emerald-400 font-bold uppercase">NUEVO EMBY • ONLINE</span>
                     </div>
-                    
                     <h2 class="text-xl font-extrabold text-white group-hover:text-cyan-400 transition-colors tracking-wide">
                         Emby Accounts (Nuevo i7)
                     </h2>
-                    
                     <p class="text-xs text-slate-400 font-light mt-1.5 max-w-xs leading-relaxed">
                         Consola administrativa jfa-go • IP 195.201.13.183
                     </p>
-
-                    <!-- Botón de Acción Integrado -->
                     <div class="mt-6 px-5 py-2 bg-cyan-500/10 border border-cyan-400/30 rounded-full text-xs tracking-wider text-cyan-200 group-hover:bg-cyan-500 group-hover:text-black group-hover:border-cyan-400 transition-all duration-300 uppercase font-bold shadow-md">
                         Abrir JFA-Go Nuevo <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
                     </div>
                 </div>
             </a>
 
-            <!-- TARJETA 2: JELLYFIN 97 HETZNER i7 (Aura Morada) -->
+            <!-- TARJETA 2: JELLYFIN 97 HETZNER i7 -->
             <a href="http://195.201.13.183:8056/accounts" target="_blank" 
                class="group relative block rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1">
-                
-                <!-- Sombra de Neón 3D trasera -->
                 <div class="absolute inset-0 bg-purple-500/0 rounded-3xl blur-2xl group-hover:bg-purple-500/15 transition-all duration-300"></div>
-                
-                <!-- Cuerpo de la tarjeta (Vertical) -->
                 <div class="glass-card rounded-3xl p-6 flex flex-col items-center text-center border-b-[6px] border-b-purple-950 hover:border-b-purple-500/70 transition-all duration-300">
-                    
-                    <!-- Contenedor del Logo (Grande e Iluminado) -->
                     <div class="relative w-full h-44 bg-slate-950/40 border border-white/5 rounded-2xl flex items-center justify-center p-6 shadow-[inset_0_4px_20px_rgba(0,0,0,0.6)] group-hover:border-purple-500/40 transition-colors mb-6">
                         <img src="logo-jellyfin.png" alt="Jellyfin" class="h-28 w-auto object-contain filter drop-shadow-[0_0_15px_rgba(168,85,247,0.65)] group-hover:scale-110 transition-all duration-300">
-                        
-                        <!-- Etiqueta técnica de Servidor y Puerto -->
                         <div class="absolute top-3 left-3 flex items-center gap-1.5 bg-purple-500/15 border border-purple-400/40 px-2.5 py-0.5 rounded-full">
                             <span class="w-1.5 h-1.5 bg-purple-400 rounded-full animate-ping"></span>
                             <span class="w-1.5 h-1.5 bg-purple-400 rounded-full"></span>
                             <span class="text-[9px] font-bold text-purple-200 uppercase tracking-widest">HETZNER i7 • PORT 8056</span>
                         </div>
                     </div>
-
-                    <!-- Información de Estado e Identificación -->
                     <div class="flex items-center gap-2 mb-2">
                         <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_#10b981]"></span>
                         <span class="text-xs tracking-widest text-emerald-400 font-bold uppercase">JELLY 97 • ONLINE</span>
                     </div>
-                    
                     <h2 class="text-xl font-extrabold text-white group-hover:text-purple-400 transition-colors tracking-wide">
                         Jellyfin Admin (97)
                     </h2>
-                    
                     <p class="text-xs text-slate-400 font-light mt-1.5 max-w-xs leading-relaxed">
                         Consola administrativa jfa-go • IP 195.201.13.183
                     </p>
-
-                    <!-- Botón de Acción Integrado -->
                     <div class="mt-6 px-5 py-2 bg-purple-500/10 border border-purple-400/30 rounded-full text-xs tracking-wider text-purple-200 group-hover:bg-purple-500 group-hover:text-black group-hover:border-purple-400 transition-all duration-300 uppercase font-bold shadow-md">
                         Abrir JFA-Go 97 <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
                     </div>
                 </div>
             </a>
 
-            <!-- TARJETA 3: JELLYFIN 90 HETZNER i7 (Aura Rosa) -->
+            <!-- TARJETA 3: JELLYFIN 90 HETZNER i7 -->
             <a href="http://195.201.13.183:8057/accounts" target="_blank" 
                class="group relative block rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1">
-                
-                <!-- Sombra de Neón 3D trasera -->
                 <div class="absolute inset-0 bg-pink-500/0 rounded-3xl blur-2xl group-hover:bg-pink-500/15 transition-all duration-300"></div>
-                
-                <!-- Cuerpo de la tarjeta (Vertical) -->
                 <div class="glass-card rounded-3xl p-6 flex flex-col items-center text-center border-b-[6px] border-b-pink-950 hover:border-b-pink-500/70 transition-all duration-300">
-                    
-                    <!-- Contenedor del Logo (Grande e Iluminado) -->
                     <div class="relative w-full h-44 bg-slate-950/40 border border-white/5 rounded-2xl flex items-center justify-center p-6 shadow-[inset_0_4px_20px_rgba(0,0,0,0.6)] group-hover:border-pink-500/40 transition-colors mb-6">
                         <img src="logo-jellyfin.png" alt="Jellyfin" class="h-28 w-auto object-contain filter drop-shadow-[0_0_15px_rgba(236,72,153,0.65)] group-hover:scale-110 transition-all duration-300">
-                        
-                        <!-- Etiqueta técnica de Servidor y Puerto -->
                         <div class="absolute top-3 left-3 flex items-center gap-1.5 bg-pink-500/15 border border-pink-400/40 px-2.5 py-0.5 rounded-full">
                             <span class="w-1.5 h-1.5 bg-pink-400 rounded-full animate-ping"></span>
                             <span class="w-1.5 h-1.5 bg-pink-400 rounded-full"></span>
                             <span class="text-[9px] font-bold text-pink-200 uppercase tracking-widest">HETZNER i7 • PORT 8057</span>
                         </div>
                     </div>
-
-                    <!-- Información de Estado e Identificación -->
                     <div class="flex items-center gap-2 mb-2">
                         <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_#10b981]"></span>
                         <span class="text-xs tracking-widest text-emerald-400 font-bold uppercase">JELLY 90 • ONLINE</span>
                     </div>
-                    
                     <h2 class="text-xl font-extrabold text-white group-hover:text-pink-400 transition-colors tracking-wide">
                         Jellyfin Admin (90)
                     </h2>
-                    
                     <p class="text-xs text-slate-400 font-light mt-1.5 max-w-xs leading-relaxed">
                         Consola administrativa jfa-go • IP 195.201.13.183
                     </p>
-
-                    <!-- Botón de Acción Integrado -->
                     <div class="mt-6 px-5 py-2 bg-pink-500/10 border border-pink-400/30 rounded-full text-xs tracking-wider text-pink-200 group-hover:bg-pink-500 group-hover:text-black group-hover:border-pink-400 transition-all duration-300 uppercase font-bold shadow-md">
                         Abrir JFA-Go 90 <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
                     </div>
                 </div>
             </a>
 
-            <!-- TARJETA 4: PLEX (Aura Ámbar - Consola personalizada / sin Wizarr) -->
-            <a href="http://195.201.13.183:32400/web" target="_blank" 
-               class="group relative block rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1">
-                
-                <!-- Sombra de Neón 3D trasera -->
+            <!-- TARJETA 4: PLEX GESTOR DE 100 CUENTAS (Abre el gestor modal conectado a Supabase) -->
+            <button type="button" onclick="abrirGestorPlex()"
+               class="group relative block w-full text-left rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1 cursor-pointer">
                 <div class="absolute inset-0 bg-amber-500/0 rounded-3xl blur-2xl group-hover:bg-amber-500/15 transition-all duration-300"></div>
-                
-                <!-- Cuerpo de la tarjeta (Vertical) -->
                 <div class="glass-card rounded-3xl p-6 flex flex-col items-center text-center border-b-[6px] border-b-amber-950 hover:border-b-amber-500/70 transition-all duration-300">
-                    
-                    <!-- Contenedor del Logo (Grande e Iluminado) -->
                     <div class="relative w-full h-44 bg-slate-950/40 border border-white/5 rounded-2xl flex items-center justify-center p-6 shadow-[inset_0_4px_20px_rgba(0,0,0,0.6)] group-hover:border-amber-500/40 transition-colors mb-6">
                         <img src="logo-plex.png" alt="Plex" class="h-28 w-auto object-contain filter drop-shadow-[0_0_15px_rgba(245,158,11,0.65)] group-hover:scale-110 transition-all duration-300">
-                        
-                        <!-- Etiqueta técnica de Servicio -->
                         <div class="absolute top-3 left-3 flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded-full">
                             <span class="w-1.5 h-1.5 bg-amber-400 rounded-full animate-ping"></span>
                             <span class="w-1.5 h-1.5 bg-amber-400 rounded-full"></span>
-                            <span class="text-[9px] font-bold text-amber-300 uppercase tracking-widest">HETZNER i7 • PLEX</span>
+                            <span class="text-[9px] font-bold text-amber-300 uppercase tracking-widest">SUPABASE • 100 CUENTAS</span>
                         </div>
                     </div>
-
-                    <!-- Información de Estado e Identificación -->
                     <div class="flex items-center gap-2 mb-2">
-                        <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse shadow-[0_0_8px_#10b981]"></span>
-                        <span class="text-xs tracking-widest text-emerald-400 font-bold uppercase">SISTEMA ONLINE</span>
+                        <span class="w-2.5 h-2.5 bg-amber-400 rounded-full animate-pulse shadow-[0_0_8px_#fbbf24]"></span>
+                        <span class="text-xs tracking-widest text-amber-400 font-bold uppercase">GESTOR ACTIVO • CICLOS</span>
                     </div>
-                    
                     <h2 class="text-xl font-extrabold text-white group-hover:text-amber-400 transition-colors tracking-wide">
                         Plex Users Admin
                     </h2>
-                    
                     <p class="text-xs text-slate-400 font-light mt-1.5 max-w-xs leading-relaxed">
-                        Gestión de acceso Plex • Listo para panel propio
+                        Buscador de 100 cuentas, ciclos (+01/+02), Roku y pantallas
                     </p>
-
-                    <!-- Botón de Acción Integrado -->
-                    <div class="mt-6 px-5 py-2 bg-white/5 border border-white/10 rounded-full text-xs tracking-wider text-slate-300 group-hover:bg-amber-500 group-hover:text-black group-hover:border-amber-400 transition-all duration-300 uppercase font-bold shadow-md">
-                        Acceder Consola <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
+                    <div class="mt-6 px-5 py-2 bg-amber-500/10 border border-amber-400/30 rounded-full text-xs tracking-wider text-amber-200 group-hover:bg-amber-500 group-hover:text-black group-hover:border-amber-400 transition-all duration-300 uppercase font-bold shadow-md">
+                        Abrir Gestor Plex <i class="fa-solid fa-chevron-right ml-1 text-[10px]"></i>
                     </div>
                 </div>
-            </a>
+            </button>
 
         </div>
 
     </main>
 
-    <!-- Footer / Pie de página -->
+    <!-- MODAL GESTOR DE 100 CUENTAS PLEX -->
+    <div id="modal-plex" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md">
+        <div class="modal-glass w-full max-w-6xl max-h-[90vh] rounded-3xl flex flex-col overflow-hidden">
+            
+            <!-- Cabecera del Modal -->
+            <div class="px-6 py-4 border-b border-white/10 flex flex-wrap items-center justify-between gap-4 bg-slate-950/60">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-center text-amber-400">
+                        <i class="fa-solid fa-clapperboard text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-white tracking-wide">Gestor de Cuentas Plex (001 – 100)</h3>
+                        <p id="plex-stats" class="text-[11px] text-slate-400">Cargando cuentas desde Supabase...</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <a href="http://195.201.13.183:32400/web" target="_blank"
+                       class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition">
+                        <i class="fa-solid fa-up-right-from-square mr-1 text-amber-400"></i> Plex Web
+                    </a>
+                    <button type="button" onclick="cargarCuentasPlex()"
+                       class="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-xs font-bold text-amber-200 transition cursor-pointer">
+                        <i class="fa-solid fa-rotate mr-1"></i> Actualizar
+                    </button>
+                    <button type="button" onclick="cerrarGestorPlex()"
+                       class="w-9 h-9 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-white/10 hover:border-rose-400/40 text-slate-300 hover:text-rose-300 flex items-center justify-center transition cursor-pointer">
+                        <i class="fa-solid fa-xmark text-base"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra de Búsqueda y Filtros -->
+            <div class="px-6 py-4 border-b border-white/10 bg-slate-900/40 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+                <div class="relative flex-grow max-w-md">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    <input id="buscador-plex" type="text" oninput="renderizarCuentas()" placeholder="Buscar por # (ej. 15), correo, cliente..."
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/80 border border-white/10 focus:border-amber-400/60 focus:outline-none text-xs text-white placeholder-slate-500">
+                </div>
+
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <button type="button" onclick="setFiltro('TODOS', this)" class="filtro-btn px-3 py-2 rounded-xl bg-amber-500 text-black font-bold cursor-pointer">Todos</button>
+                    <button type="button" onclick="setFiltro('Activo', this)" class="filtro-btn px-3 py-2 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 font-semibold cursor-pointer">Activos</button>
+                    <button type="button" onclick="setFiltro('Disponible', this)" class="filtro-btn px-3 py-2 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 font-semibold cursor-pointer">Disponibles</button>
+                    <button type="button" onclick="setFiltro('ROKU', this)" class="filtro-btn px-3 py-2 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 font-semibold cursor-pointer">Con Roku</button>
+                </div>
+            </div>
+
+            <!-- Aviso de último ciclo avanzado -->
+            <div id="aviso-ciclo" class="hidden mx-6 mt-4 p-4 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-xs text-amber-100"></div>
+
+            <!-- Lista de Cuentas -->
+            <div id="lista-cuentas-plex" class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 flex-grow">
+                <div class="col-span-full text-center py-12 text-slate-400 text-xs">
+                    Abre la tarjeta de Plex para cargar las cuentas desde Supabase.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
     <footer class="w-full text-center py-8 border-t border-white/5 relative z-10">
         <p class="text-xs text-slate-500 font-medium">
             &copy; 2026 <span class="text-slate-400 font-semibold">Pixel Studio</span>. Todos los derechos reservados.
         </p>
     </footer>
 
+    <script>
+        const SB_URL = "https://kqgtyzsxwrkomdtuktkk.supabase.co";
+        const SB_PUB_KEY = "sb_publishable_on1rkqvAIhSQonTODdk5fA_qTpEo_8H";
+
+        let cuentasCache = [];
+        let filtroActual = "TODOS";
+
+        function mostrarToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-msg").textContent = msg;
+            toast.classList.remove("hidden");
+            toast.classList.add("flex");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("flex");
+            }, 2800);
+        }
+
+        function copiarTexto(texto, etiqueta = "Copiado") {
+            navigator.clipboard.writeText(texto);
+            mostrarToast(`${etiqueta}: ${texto}`);
+        }
+
+        function abrirGestorPlex() {
+            const modal = document.getElementById("modal-plex");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            if (cuentasCache.length === 0) {
+                cargarCuentasPlex();
+            } else {
+                renderizarCuentas();
+            }
+        }
+
+        function cerrarGestorPlex() {
+            const modal = document.getElementById("modal-plex");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function setFiltro(filtro, btn) {
+            filtroActual = filtro;
+            document.querySelectorAll(".filtro-btn").forEach(b => {
+                b.className = "filtro-btn px-3 py-2 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 font-semibold cursor-pointer";
+            });
+            btn.className = "filtro-btn px-3 py-2 rounded-xl bg-amber-500 text-black font-bold cursor-pointer";
+            renderizarCuentas();
+        }
+
+        async function cargarCuentasPlex() {
+            const stats = document.getElementById("plex-stats");
+            const cont = document.getElementById("lista-cuentas-plex");
+            stats.textContent = "Consultando Supabase...";
+            cont.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-xs"><i class="fa-solid fa-spinner fa-spin mr-2 text-amber-400"></i>Cargando 100 cuentas...</div>`;
+
+            try {
+                const res = await fetch(`${SB_URL}/rest/v1/cuentas_plex?select=*&order=numero.asc`, {
+                    headers: {
+                        "apikey": SB_PUB_KEY,
+                        "Authorization": `Bearer ${SB_PUB_KEY}`
+                    }
+                });
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                cuentasCache = await res.json();
+                const activos = cuentasCache.filter(c => c.estado === "Activo").length;
+                const libres = cuentasCache.filter(c => c.estado === "Disponible").length;
+                const rokus = cuentasCache.filter(c => c.tiene_roku).length;
+                stats.textContent = `Total: ${cuentasCache.length} • Activos: ${activos} • Disponibles: ${libres} • Roku: ${rokus}`;
+                renderizarCuentas();
+            } catch (err) {
+                stats.textContent = "Error al conectar con Supabase";
+                cont.innerHTML = `<div class="col-span-full p-5 rounded-2xl bg-rose-500/10 border border-rose-400/30 text-rose-200 text-xs">
+                    No se pudieron leer las cuentas (${err.message}). Revisa en Supabase que la tabla <b>cuentas_plex</b> permita lectura con la llave publishable.
+                </div>`;
+            }
+        }
+
+        function renderizarCuentas() {
+            const term = (document.getElementById("buscador-plex").value || "").trim().toLowerCase();
+            const cont = document.getElementById("lista-cuentas-plex");
+
+            const filtradas = cuentasCache.filter(c => {
+                if (filtroActual === "Activo" && c.estado !== "Activo") return false;
+                if (filtroActual === "Disponible" && c.estado !== "Disponible") return false;
+                if (filtroActual === "ROKU" && !c.tiene_roku) return false;
+
+                if (!term) return true;
+                const numStr = String(c.numero);
+                const numPad = String(c.numero).padStart(3, "0");
+                return (
+                    numStr.includes(term) ||
+                    numPad.includes(term) ||
+                    (c.correo_actual || "").toLowerCase().includes(term) ||
+                    (c.correo_base || "").toLowerCase().includes(term) ||
+                    (c.cliente_nombre || "").toLowerCase().includes(term)
+                );
+            });
+
+            if (filtradas.length === 0) {
+                cont.innerHTML = `<div class="col-span-full text-center py-10 text-slate-400 text-xs">Sin resultados para ese filtro.</div>`;
+                return;
+            }
+
+            cont.innerHTML = filtradas.map(c => {
+                const numPad = String(c.numero).padStart(3, "0");
+                const cicloPad = String(c.ciclo || 0).padStart(2, "0");
+                const vencStr = c.fecha_expiracion ? c.fecha_expiracion.slice(0, 10) : "Sin fecha";
+                const estadoColor = c.estado === "Activo"
+                    ? "bg-emerald-500/15 text-emerald-300 border-emerald-400/40"
+                    : "bg-slate-500/15 text-slate-300 border-slate-400/30";
+
+                return `
+                <div class="rounded-2xl bg-slate-950/75 border border-white/10 hover:border-amber-400/40 p-4 flex flex-col justify-between gap-3 transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-sm font-extrabold text-amber-400">#${numPad}</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/30 font-bold">CICLO ${cicloPad}</span>
+                            </div>
+                            <span class="text-[10px] px-2.5 py-0.5 rounded-full border font-bold uppercase ${estadoColor}">${c.estado || "Disponible"}</span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-white/5 rounded-xl px-3 py-2 mb-2">
+                            <span class="text-xs text-white font-medium truncate" title="${c.correo_actual}">${c.correo_actual}</span>
+                            <button type="button" onclick="copiarTexto('${c.correo_actual}', 'Correo')" class="text-amber-400 hover:text-amber-300 text-xs cursor-pointer" title="Copiar correo">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-300 mb-2">
+                            <div><span class="text-slate-500">Cliente:</span> <span class="font-semibold">${c.cliente_nombre || "Libre"}</span></div>
+                            <div><span class="text-slate-500">Vence:</span> <span class="font-semibold">${vencStr}</span></div>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/5 text-[11px]">
+                            <label class="flex items-center gap-1.5 cursor-pointer select-none">
+                                <input type="checkbox" ${c.tiene_roku ? "checked" : ""} onchange="toggleRoku(${c.numero}, this.checked)" class="accent-amber-400 rounded">
+                                <span class="text-slate-300 font-medium">Roku</span>
+                            </label>
+
+                            <div class="flex items-center gap-1">
+                                <span class="text-slate-500">Pantallas:</span>
+                                <input type="number" min="1" max="50" value="${c.limite_streams || 4}"
+                                       onchange="actualizarStreams(${c.numero}, this.value)"
+                                       class="w-12 px-1.5 py-0.5 rounded bg-slate-900 border border-white/10 text-center text-amber-300 font-bold">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="avanzarCiclo(${c.numero})"
+                            class="w-full py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500 text-amber-200 hover:text-black border border-amber-400/40 text-[11px] font-bold uppercase tracking-wider transition cursor-pointer">
+                        <i class="fa-solid fa-arrows-rotate mr-1"></i> Subir ciclo (+${String((c.ciclo || 0) + 1).padStart(2, "0")})
+                    </button>
+                </div>`;
+            }).join("");
+        }
+
+        async function patchCuenta(numero, payload) {
+            const res = await fetch(`${SB_URL}/rest/v1/cuentas_plex?numero=eq.${numero}`, {
+                method: "PATCH",
+                headers: {
+                    "apikey": SB_PUB_KEY,
+                    "Authorization": `Bearer ${SB_PUB_KEY}`,
+                    "Content-Type": "application/json",
+                    "Prefer": "return=representation"
+                },
+                body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const rows = await res.json();
+            if (rows[0]) {
+                const idx = cuentasCache.findIndex(x => x.numero === numero);
+                if (idx !== -1) cuentasCache[idx] = rows[0];
+            }
+        }
+
+        async function toggleRoku(numero, marcado) {
+            try {
+                await patchCuenta(numero, { tiene_roku: marcado, updated_at: new Date().toISOString() });
+                mostrarToast(`Cuenta #${numero}: Roku ${marcado ? "activado" : "desactivado"}`);
+                renderizarCuentas();
+            } catch (e) {
+                mostrarToast("Error al guardar Roku");
+            }
+        }
+
+        async function actualizarStreams(numero, valor) {
+            const limite = Math.max(1, parseInt(valor || "4", 10));
+            try {
+                await patchCuenta(numero, { limite_streams: limite, updated_at: new Date().toISOString() });
+                mostrarToast(`Cuenta #${numero}: límite de ${limite} pantallas`);
+            } catch (e) {
+                mostrarToast("Error al guardar pantallas");
+            }
+        }
+
+        async function avanzarCiclo(numero) {
+            const c = cuentasCache.find(x => x.numero === numero);
+            if (!c) return;
+
+            const nuevoCiclo = (parseInt(c.ciclo || 0, 10)) + 1;
+            const cicloPad = String(nuevoCiclo).padStart(2, "0");
+            const [usuario, dominio] = c.correo_base.split("@");
+            const nuevoCorreo = `${usuario}+${cicloPad}@${dominio}`;
+            const historial = Array.isArray(c.historial_correos) ? [...c.historial_correos] : [];
+            if (c.correo_actual && !historial.includes(c.correo_actual)) {
+                historial.push(c.correo_actual);
+            }
+            const nuevaExp = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+
+            try {
+                await patchCuenta(numero, {
+                    ciclo: nuevoCiclo,
+                    correo_actual: nuevoCorreo,
+                    historial_correos: historial,
+                    fecha_expiracion: nuevaExp,
+                    estado: "Activo",
+                    updated_at: new Date().toISOString()
+                });
+
+                const aviso = document.getElementById("aviso-ciclo");
+                aviso.classList.remove("hidden");
+                aviso.innerHTML = `
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <p class="font-bold text-amber-300 mb-1">Cuenta #${String(numero).padStart(3, "0")} avanzada al Ciclo ${cicloPad}</p>
+                            <p>Nuevo correo activo: <b class="text-white select-all">${nuevoCorreo}</b> (vigente 30 días).</p>
+                            <p class="text-slate-300 mt-1">1) En Hetzner quita el correo anterior de Amigos si seguía ahí (<code>./venv/bin/python gestor.py ver ${numero}</code>). 2) Registra <b>${nuevoCorreo}</b> en Plex (incógnito) con tu contraseña maestra y asígnale tus 7 bibliotecas.</p>
+                        </div>
+                        <button type="button" onclick="document.getElementById('aviso-ciclo').classList.add('hidden')" class="text-amber-300 hover:text-white cursor-pointer">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>`;
+
+                copiarTexto(nuevoCorreo, "Nuevo correo");
+                renderizarCuentas();
+            } catch (e) {
+                mostrarToast("Error al avanzar ciclo en Supabase");
+            }
+        }
+    </script>
 </body>
 </html>
