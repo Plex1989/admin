@@ -252,9 +252,6 @@
                 <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 bg-amber-400/10 border border-amber-300/25 px-3 py-1 rounded-full">
                     Gestor de Cuentas • 001 – 100
                 </span>
-                <p class="text-xs text-slate-300 mt-2.5">
-                    Clave fija: <button type="button" onclick="copiarTexto('plex1989***', 'Clave')" class="text-amber-300 font-bold underline cursor-pointer">plex1989***</button>
-                </p>
             </div>
 
             <div class="mt-4 flex items-center justify-between gap-2.5">
@@ -638,7 +635,7 @@
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <p class="font-bold text-rose-300">Cuenta #${String(numero).padStart(3, "0")} marcada como expirada / baja</p>
-                            <p class="mt-0.5 text-slate-200">Correo: <b>${c ? c.correo_actual : ""}</b> • Clave fija: <b class="text-amber-300">plex1989***</b></p>
+                            <p class="mt-0.5 text-slate-200">Correo: <b>${c ? c.correo_actual : ""}</b></p>
                         </div>
                         <button type="button" onclick="document.getElementById('aviso-accion').classList.add('hidden')" class="text-slate-300 hover:text-white cursor-pointer">
                             <i class="fa-solid fa-xmark"></i>
@@ -678,7 +675,7 @@
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <p class="font-bold text-amber-300">#${String(numero).padStart(3, "0")} en Ciclo ${cicloPad}</p>
-                            <p class="mt-0.5 text-slate-100">Nuevo correo: <b class="select-all">${nuevoCorreo}</b> • Clave: <b class="text-amber-300">plex1989***</b></p>
+                            <p class="mt-0.5 text-slate-100">Nuevo correo: <b class="select-all">${nuevoCorreo}</b></p>
                         </div>
                         <button type="button" onclick="document.getElementById('aviso-accion').classList.add('hidden')" class="text-amber-200 hover:text-white cursor-pointer">
                             <i class="fa-solid fa-xmark"></i>
