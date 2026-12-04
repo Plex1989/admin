@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/clientes8888",
+      "destination": "http://195.201.13.183:8888/api/usuarios"
+    }
+  ]
+}
