@@ -4,12 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pixel Studio - Centro de Mando</title>
-    <!-- Tailwind CSS para diseño fluido y ultra-moderno -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Iconos y Fuentes Premium -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <style>
         html, body {
             max-width: 100vw;
@@ -21,7 +19,6 @@
             background-color: #04060a;
         }
 
-        /* Esferas de energía de neón animadas de fondo */
         .neon-orb {
             position: absolute;
             border-radius: 50%;
@@ -37,7 +34,6 @@
             100% { transform: scale(1.3) translate(40px, -60px); }
         }
 
-        /* Estilo premium de vidrio esmerilado con bisel de luz */
         .glass-card {
             background: rgba(10, 15, 26, 0.45);
             backdrop-filter: blur(20px);
@@ -46,61 +42,45 @@
             box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08);
         }
 
-        /* Paleta amigable pizarra suave para el gestor de Plex en celular */
-        .plex-theme {
+        /* Estilo limpio y amigable para móvil (sin negro pesado ni dorado) */
+        .plex-clean-theme {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #12151b;
-            color: #eef2f6;
+            background-color: #eef2f6;
+            color: #0f172a;
         }
 
-        .plex-hero-banner {
-            background: linear-gradient(145deg, #212633 0%, #171b24 100%);
-            border: 1px solid rgba(245, 158, 11, 0.28);
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08), 0 12px 30px rgba(0, 0, 0, 0.35);
+        .clean-card {
+            background-color: #ffffff;
+            border: 1px solid #dbe3ee;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
         }
 
-        .soft-card {
-            background-color: #1c212b;
-            border: 1px solid #2e3646;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-        }
-
-        .soft-surface {
-            background-color: #161a22;
-            border: 1px solid #2a3140;
-        }
-
-        .stat-pill {
-            background: linear-gradient(160deg, #202633 0%, #171b24 100%);
-            border: 1px solid #2f384a;
-            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05), 0 6px 14px rgba(0, 0, 0, 0.22);
+        .clean-sub {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
         }
     </style>
 </head>
 <body id="app-body" class="home-theme text-slate-100 min-h-screen flex flex-col justify-between relative overflow-x-hidden">
 
-    <!-- Aviso flotante -->
-    <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-auto z-50 hidden items-center gap-2.5 bg-[#252c3a] border border-amber-400/40 text-amber-100 px-4 py-3 rounded-2xl shadow-lg text-xs font-semibold">
-        <i class="fa-solid fa-circle-check text-amber-300 shrink-0"></i>
+    <!-- Notificación flotante -->
+    <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-auto z-50 hidden items-center gap-2.5 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold">
+        <i class="fa-solid fa-circle-check text-emerald-400 shrink-0"></i>
         <span id="toast-msg" class="truncate">Listo</span>
     </div>
 
     <!-- ==================== PANEL PRINCIPAL (ORIGINAL) ==================== -->
     <div id="vista-inicio" class="min-h-screen flex flex-col justify-between relative">
-        <!-- Orbes de Luz de Neón de Fondo (Atmosférico) -->
         <div class="neon-orb w-[500px] h-[500px] bg-cyan-500 top-[-10%] left-[-10%]"></div>
         <div class="neon-orb w-[600px] h-[600px] bg-purple-600 bottom-[5%] right-[-10%]" style="animation-delay: 4s;"></div>
 
-        <!-- Contenido Principal -->
         <main class="container mx-auto px-4 py-10 md:py-16 max-w-5xl relative z-10 flex-grow flex flex-col justify-center items-center">
-            
-            <!-- Encabezado / Logo Principal -->
             <div class="text-center mb-14 group">
                 <div class="relative inline-block">
                     <div class="absolute inset-0 bg-cyan-500/10 rounded-full blur-2xl group-hover:bg-cyan-500/20 transition-all duration-700"></div>
                     <img src="logo.png" alt="Pixel Studio Logo" class="relative mx-auto w-56 md:w-64 h-auto drop-shadow-[0_0_35px_rgba(6,182,212,0.35)] transition-transform duration-500 group-hover:scale-105">
                 </div>
-                
+
                 <h1 class="text-2xl md:text-3xl font-extrabold mt-6 tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-100 to-slate-400">
                     SISTEMA DE ADMINISTRACIÓN
                 </h1>
@@ -110,11 +90,9 @@
                 </p>
             </div>
 
-            <!-- Panel de Control en Red -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full max-w-4xl px-2">
-                
-                <!-- TARJETA 1: EMBY NUEVO HETZNER i7 -->
-                <a href="http://195.201.13.183:8058/accounts" target="_blank" 
+                <!-- TARJETA 1: EMBY -->
+                <a href="http://195.201.13.183:8058/accounts" target="_blank"
                    class="group relative block rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1">
                     <div class="absolute inset-0 bg-cyan-500/0 rounded-3xl blur-2xl group-hover:bg-cyan-500/15 transition-all duration-300"></div>
                     <div class="glass-card rounded-3xl p-6 flex flex-col items-center text-center border-b-[6px] border-b-cyan-950 hover:border-b-cyan-500/70 transition-all duration-300">
@@ -142,8 +120,8 @@
                     </div>
                 </a>
 
-                <!-- TARJETA 2: JELLYFIN 97 HETZNER i7 -->
-                <a href="http://195.201.13.183:8056/accounts" target="_blank" 
+                <!-- TARJETA 2: JELLYFIN 97 -->
+                <a href="http://195.201.13.183:8056/accounts" target="_blank"
                    class="group relative block rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1">
                     <div class="absolute inset-0 bg-purple-500/0 rounded-3xl blur-2xl group-hover:bg-purple-500/15 transition-all duration-300"></div>
                     <div class="glass-card rounded-3xl p-6 flex flex-col items-center text-center border-b-[6px] border-b-purple-950 hover:border-b-purple-500/70 transition-all duration-300">
@@ -171,8 +149,8 @@
                     </div>
                 </a>
 
-                <!-- TARJETA 3: JELLYFIN 90 HETZNER i7 -->
-                <a href="http://195.201.13.183:8057/accounts" target="_blank" 
+                <!-- TARJETA 3: JELLYFIN 90 -->
+                <a href="http://195.201.13.183:8057/accounts" target="_blank"
                    class="group relative block rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1">
                     <div class="absolute inset-0 bg-pink-500/0 rounded-3xl blur-2xl group-hover:bg-pink-500/15 transition-all duration-300"></div>
                     <div class="glass-card rounded-3xl p-6 flex flex-col items-center text-center border-b-[6px] border-b-pink-950 hover:border-b-pink-500/70 transition-all duration-300">
@@ -228,12 +206,9 @@
                         </div>
                     </div>
                 </button>
-
             </div>
-
         </main>
 
-        <!-- Footer / Pie de página -->
         <footer class="w-full text-center py-8 border-t border-white/5 relative z-10">
             <p class="text-xs text-slate-500 font-medium">
                 &copy; 2026 <span class="text-slate-400 font-semibold">Pixel Studio</span>. Todos los derechos reservados.
@@ -241,95 +216,77 @@
         </footer>
     </div>
 
-    <!-- ==================== PANEL PLEX AMIGABLE (AL DAR CLIC EN PLEX) ==================== -->
-    <section id="vista-plex" class="hidden w-full max-w-2xl mx-auto px-4 py-6 sm:py-10 flex-grow">
+    <!-- ==================== GESTOR PLEX LIMPIO Y AMIGABLE ==================== -->
+    <section id="vista-plex" class="hidden w-full max-w-2xl mx-auto px-4 py-6 sm:py-8 flex-grow">
 
-        <!-- Encabezado con Logotipo de Plex y Marco Luminoso -->
-        <div class="plex-hero-banner rounded-3xl p-5 mb-4">
-            <div class="relative rounded-2xl bg-[#12161f]/90 border border-amber-400/20 p-5 flex flex-col items-center text-center">
-                <div class="absolute inset-x-10 top-3 h-20 bg-amber-400/15 blur-2xl rounded-full pointer-events-none"></div>
-                <img src="logo-plex.png" alt="Plex Logo" class="relative h-20 w-auto object-contain drop-shadow-[0_0_18px_rgba(245,158,11,0.45)] mb-3">
-                <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 bg-amber-400/10 border border-amber-300/25 px-3 py-1 rounded-full">
-                    Gestor de Cuentas • 001 – 100
+        <!-- Encabezado con logotipo de Plex y botones limpios -->
+        <div class="clean-card rounded-3xl p-4 sm:p-5 mb-4">
+            <div class="clean-sub rounded-2xl p-4 flex flex-col items-center text-center">
+                <img src="logo-plex.png" alt="Plex Logo" class="h-16 w-auto object-contain mb-2">
+                <span class="text-xs font-extrabold text-slate-800 tracking-wide">
+                    Control de Cuentas Plex (001 – 100)
                 </span>
+                <p class="text-[11px] text-slate-500 mt-1">
+                    Sin fecha o sin usuario vinculado = <b class="text-sky-700">Libre</b>
+                </p>
             </div>
 
-            <div class="mt-4 flex items-center justify-between gap-2.5">
+            <div class="mt-3.5 flex items-center gap-2.5">
                 <button type="button" onclick="cargarCuentasPlex()"
-                        class="flex-1 py-2.5 px-4 rounded-2xl bg-[#252c3b] hover:bg-[#2f384b] border border-[#3a455c] text-xs font-bold text-slate-100 cursor-pointer transition min-h-[44px]">
-                    <i class="fa-solid fa-rotate mr-1.5 text-amber-300"></i> Actualizar datos
+                        class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-xs font-bold text-slate-800 cursor-pointer transition min-h-[42px]">
+                    <i class="fa-solid fa-rotate mr-1.5 text-sky-600"></i> Actualizar
                 </button>
                 <button type="button" onclick="cerrarGestorPlex()"
-                        class="py-2.5 px-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold uppercase tracking-wider cursor-pointer transition min-h-[44px]">
+                        class="py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold cursor-pointer transition min-h-[42px]">
                     <i class="fa-solid fa-arrow-left mr-1.5"></i> Volver
                 </button>
             </div>
         </div>
 
-        <!-- Botones de Filtro Principales (con más cuerpo y jerarquía) -->
-        <div class="grid grid-cols-2 gap-3 mb-4">
+        <!-- Botones de filtro principales (un botón por categoría, sin duplicar) -->
+        <div class="grid grid-cols-2 gap-2.5 mb-4">
             <button type="button" id="btn-filtro-LIBRES" onclick="setFiltro('LIBRES')"
-                    class="filtro-tarjeta stat-pill rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-sky-400/60 transition cursor-pointer min-h-[60px]">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-8 h-8 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center shrink-0">
-                        <i class="fa-regular fa-folder-open text-xs"></i>
-                    </span>
-                    <span class="text-xs sm:text-sm font-bold text-slate-100 truncate">Libres</span>
-                </div>
-                <b id="cnt-libres" class="text-sky-300 text-base sm:text-lg font-extrabold shrink-0">-</b>
+                    class="clean-card rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-sky-400 transition cursor-pointer min-h-[58px]">
+                <span class="text-xs sm:text-sm font-bold text-slate-800">Libres</span>
+                <span id="cnt-libres" class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold">-</span>
             </button>
 
             <button type="button" id="btn-filtro-ACTIVAS" onclick="setFiltro('ACTIVAS')"
-                    class="filtro-tarjeta stat-pill rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-emerald-400/60 transition cursor-pointer min-h-[60px]">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-circle-check text-xs"></i>
-                    </span>
-                    <span class="text-xs sm:text-sm font-bold text-slate-100 truncate">Activas</span>
-                </div>
-                <b id="cnt-activas" class="text-emerald-300 text-base sm:text-lg font-extrabold shrink-0">-</b>
+                    class="clean-card rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-emerald-400 transition cursor-pointer min-h-[58px]">
+                <span class="text-xs sm:text-sm font-bold text-slate-800">Activas</span>
+                <span id="cnt-activas" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">-</span>
             </button>
 
             <button type="button" id="btn-filtro-POR_EXPIRAR" onclick="setFiltro('POR_EXPIRAR')"
-                    class="filtro-tarjeta stat-pill rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-amber-300/60 transition cursor-pointer min-h-[60px]">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-300/30 text-amber-300 flex items-center justify-center shrink-0">
-                        <i class="fa-regular fa-clock text-xs"></i>
-                    </span>
-                    <span class="text-xs sm:text-sm font-bold text-slate-100 truncate">Por expirar</span>
-                </div>
-                <b id="cnt-por-vencer" class="text-amber-300 text-base sm:text-lg font-extrabold shrink-0">-</b>
+                    class="clean-card rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-amber-400 transition cursor-pointer min-h-[58px]">
+                <span class="text-xs sm:text-sm font-bold text-slate-800">Por expirar</span>
+                <span id="cnt-por-vencer" class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">-</span>
             </button>
 
             <button type="button" id="btn-filtro-EXPIRADOS" onclick="setFiltro('EXPIRADOS')"
-                    class="filtro-tarjeta stat-pill rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-rose-400/60 transition cursor-pointer min-h-[60px]">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-8 h-8 rounded-xl bg-rose-500/15 border border-rose-400/30 text-rose-300 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-ban text-xs"></i>
-                    </span>
-                    <span class="text-xs sm:text-sm font-bold text-slate-100 truncate">Expirados</span>
-                </div>
-                <b id="cnt-expirados" class="text-rose-300 text-base sm:text-lg font-extrabold shrink-0">-</b>
+                    class="clean-card rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-rose-400 transition cursor-pointer min-h-[58px]">
+                <span class="text-xs sm:text-sm font-bold text-slate-800">Expirados</span>
+                <span id="cnt-expirados" class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-extrabold">-</span>
             </button>
         </div>
 
-        <!-- Buscador + botón único para ver Todas (100) -->
-        <div class="soft-card rounded-2xl p-3.5 mb-4 flex items-center gap-2.5">
+        <!-- Buscador y botón para ver Todas (100) -->
+        <div class="clean-card rounded-2xl p-3 mb-4 flex items-center gap-2">
             <input id="buscador-plex" type="text" oninput="renderizarCuentas()"
-                   placeholder="Buscar # (ej. 1, 15), correo o cliente..."
-                   class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#141820] border border-[#2f3849] text-sm text-slate-100 placeholder-slate-500 focus:border-amber-300/60 focus:outline-none min-h-[44px]">
+                   placeholder="Buscar # (ej. 5), correo o usuario..."
+                   class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:border-sky-500 focus:outline-none min-h-[42px]">
             <button type="button" id="btn-filtro-TODOS" onclick="setFiltro('TODOS')"
-                    class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold shrink-0 cursor-pointer transition min-h-[44px]">
+                    class="px-3.5 py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold shrink-0 cursor-pointer transition min-h-[42px]">
                 Todas (100)
             </button>
         </div>
 
         <!-- Aviso de acción -->
-        <div id="aviso-accion" class="hidden mb-4 p-4 rounded-2xl bg-[#25231b] border border-amber-300/40 text-xs text-amber-100"></div>
+        <div id="aviso-accion" class="hidden mb-4 p-4 rounded-2xl bg-white border border-sky-300 text-xs text-slate-800 shadow-sm"></div>
 
-        <!-- Un usuario por fila en celular -->
+        <!-- Lista de cuentas (una por fila en celular) -->
         <div id="lista-cuentas-plex" class="grid grid-cols-1 gap-3.5">
-            <div class="text-center py-10 text-slate-400 text-xs">Cargando cuentas...</div>
+            <div class="text-center py-10 text-slate-500 text-xs">Cargando cuentas...</div>
         </div>
     </section>
 
@@ -337,8 +294,18 @@
         const SB_URL = "https://kqgtyzsxwrkomdtuktkk.supabase.co";
         const SB_PUB_KEY = "sb_publishable_on1rkqvAIhSQonTODdk5fA_qTpEo_8H";
 
+        // Catálogo de ejemplo para probar el desplegable en tiempo real antes de conectar el puerto 8888
+        const CLIENTES_EJEMPLO = [
+            { nombre: "Luigi", servidor: "Emby", vence: "2027-12-27" },
+            { nombre: "Roberto75", servidor: "Jelly 90", vence: "2027-04-15" },
+            { nombre: "Laura88", servidor: "Jelly 97", vence: "2027-02-10" },
+            { nombre: "CarlosTV", servidor: "Emby", vence: "2026-12-18" },
+            { nombre: "SofiaVidaa", servidor: "Jelly 90", vence: "2026-12-09" }
+        ];
+
         let cuentasCache = [];
         let filtroActual = "TODOS";
+        let dropdownAbiertoNum = null;
 
         function mostrarToast(msg) {
             const toast = document.getElementById("toast");
@@ -360,7 +327,7 @@
         function abrirGestorPlex() {
             const body = document.getElementById("app-body");
             body.classList.remove("home-theme");
-            body.classList.add("plex-theme");
+            body.classList.add("plex-clean-theme");
 
             document.getElementById("vista-inicio").classList.add("hidden");
             document.getElementById("vista-plex").classList.remove("hidden");
@@ -376,7 +343,7 @@
 
         function cerrarGestorPlex() {
             const body = document.getElementById("app-body");
-            body.classList.remove("plex-theme");
+            body.classList.remove("plex-clean-theme");
             body.classList.add("home-theme");
 
             document.getElementById("vista-plex").classList.add("hidden");
@@ -385,26 +352,26 @@
         }
 
         function pintarFiltroActivo() {
-            const tarjetas = {
-                LIBRES: "border-sky-400 bg-gradient-to-br from-[#233044] to-[#192230] shadow-[0_0_0_1px_rgba(56,189,248,0.35)]",
-                ACTIVAS: "border-emerald-400 bg-gradient-to-br from-[#1d322c] to-[#152420] shadow-[0_0_0_1px_rgba(52,211,153,0.35)]",
-                POR_EXPIRAR: "border-amber-300 bg-gradient-to-br from-[#332c1d] to-[#231f15] shadow-[0_0_0_1px_rgba(252,211,77,0.35)]",
-                EXPIRADOS: "border-rose-400 bg-gradient-to-br from-[#341f27] to-[#24161c] shadow-[0_0_0_1px_rgba(251,113,133,0.35)]"
+            const activos = {
+                LIBRES: "border-sky-500 bg-sky-50 ring-2 ring-sky-200",
+                ACTIVAS: "border-emerald-500 bg-emerald-50 ring-2 ring-emerald-200",
+                POR_EXPIRAR: "border-amber-500 bg-amber-50 ring-2 ring-amber-200",
+                EXPIRADOS: "border-rose-500 bg-rose-50 ring-2 ring-rose-200"
             };
 
             ["LIBRES", "ACTIVAS", "POR_EXPIRAR", "EXPIRADOS"].forEach(key => {
                 const el = document.getElementById(`btn-filtro-${key}`);
-                el.className = "filtro-tarjeta stat-pill rounded-2xl p-3.5 flex items-center justify-between gap-2 transition cursor-pointer min-h-[60px]";
+                el.className = "clean-card rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-slate-400 transition cursor-pointer min-h-[58px]";
                 if (filtroActual === key) {
-                    el.className = `filtro-tarjeta rounded-2xl p-3.5 flex items-center justify-between gap-2 border transition cursor-pointer min-h-[60px] ${tarjetas[key]}`;
+                    el.className = `rounded-2xl p-3.5 flex items-center justify-between gap-2 border transition cursor-pointer min-h-[58px] ${activos[key]}`;
                 }
             });
 
             const btnTodos = document.getElementById("btn-filtro-TODOS");
             if (filtroActual === "TODOS") {
-                btnTodos.className = "px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold shrink-0 cursor-pointer transition min-h-[44px]";
+                btnTodos.className = "px-3.5 py-2.5 rounded-xl bg-sky-600 text-white text-xs font-bold shrink-0 cursor-pointer transition min-h-[42px]";
             } else {
-                btnTodos.className = "px-4 py-2.5 rounded-xl bg-[#262d3b] hover:bg-[#313a4c] text-slate-200 text-xs font-bold shrink-0 cursor-pointer transition min-h-[44px]";
+                btnTodos.className = "px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold shrink-0 cursor-pointer transition min-h-[42px]";
             }
         }
 
@@ -414,16 +381,17 @@
             renderizarCuentas();
         }
 
+        // Regla pedida: sin fecha o sin usuario vinculado = Libre
         function clasificarCuenta(c) {
+            const sinVinculoOFecha = !c.cliente_nombre || !c.fecha_expiracion;
             const ahora = new Date();
-            const sinFecha = !c.fecha_expiracion;
             const expDate = c.fecha_expiracion ? new Date(c.fecha_expiracion) : null;
             const diasRestantes = expDate ? (expDate - ahora) / (1000 * 60 * 60 * 24) : null;
 
-            const esExpirado = c.estado === "Baja" || c.estado === "Vencido" || (expDate && diasRestantes <= 0);
-            const porExpirar = !esExpirado && expDate && diasRestantes > 0 && diasRestantes <= 7;
-            const esLibre = sinFecha && c.estado !== "Baja" && c.estado !== "Vencido";
-            const esActiva = !esExpirado && !esLibre && c.estado === "Activo";
+            const esExpirado = !sinVinculoOFecha && (c.estado === "Baja" || c.estado === "Vencido" || (expDate && diasRestantes <= 0));
+            const porExpirar = !sinVinculoOFecha && !esExpirado && expDate && diasRestantes > 0 && diasRestantes <= 7;
+            const esLibre = sinVinculoOFecha && c.estado !== "Baja" && c.estado !== "Vencido";
+            const esActiva = !esLibre && !esExpirado && c.estado === "Activo";
 
             return { esLibre, esActiva, porExpirar, esExpirado };
         }
@@ -445,7 +413,7 @@
 
         async function cargarCuentasPlex() {
             const cont = document.getElementById("lista-cuentas-plex");
-            cont.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">Cargando cuentas...</div>`;
+            cont.innerHTML = `<div class="text-center py-10 text-slate-500 text-xs">Cargando cuentas...</div>`;
 
             try {
                 const res = await fetch(`${SB_URL}/rest/v1/cuentas_plex?select=*&order=numero.asc`, {
@@ -460,10 +428,39 @@
                 pintarFiltroActivo();
                 renderizarCuentas();
             } catch (err) {
-                cont.innerHTML = `<div class="p-4 rounded-2xl bg-rose-950/50 border border-rose-400/30 text-rose-200 text-xs">
+                cont.innerHTML = `<div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs">
                     Error al cargar (${err.message}).
                 </div>`;
             }
+        }
+
+        function filtrarClientesDesplegable(numero) {
+            dropdownAbiertoNum = numero;
+            const input = document.getElementById(`buscar-cliente-${numero}`);
+            const box = document.getElementById(`dropdown-cliente-${numero}`);
+            const q = (input.value || "").trim().toLowerCase();
+
+            const coincidencias = CLIENTES_EJEMPLO.filter(cli =>
+                cli.nombre.toLowerCase().includes(q) || cli.servidor.toLowerCase().includes(q)
+            );
+
+            box.classList.remove("hidden");
+            if (coincidencias.length === 0) {
+                box.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-500">Sin coincidencias</div>`;
+                return;
+            }
+
+            box.innerHTML = coincidencias.map(cli => `
+                <button type="button"
+                        onclick="vincularCliente(${numero}, '${cli.nombre}', '${cli.servidor}', '${cli.vence}')"
+                        class="w-full text-left px-3 py-2.5 hover:bg-sky-50 border-b border-slate-100 last:border-b-0 flex items-center justify-between gap-2 cursor-pointer transition">
+                    <div>
+                        <div class="text-xs font-bold text-slate-900">${cli.nombre}</div>
+                        <div class="text-[11px] text-slate-500">Vinculado con ${cli.servidor}</div>
+                    </div>
+                    <span class="text-[11px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-lg border border-sky-200 shrink-0">${cli.vence}</span>
+                </button>
+            `).join("");
         }
 
         function renderizarCuentas() {
@@ -484,87 +481,104 @@
                     numStr.includes(term) ||
                     numPad.includes(term) ||
                     (c.correo_actual || "").toLowerCase().includes(term) ||
-                    (c.correo_base || "").toLowerCase().includes(term) ||
                     (c.cliente_nombre || "").toLowerCase().includes(term)
                 );
             });
 
             if (filtradas.length === 0) {
-                cont.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">No hay cuentas en este filtro.</div>`;
+                cont.innerHTML = `<div class="text-center py-10 text-slate-500 text-xs">No hay cuentas en este filtro.</div>`;
                 return;
             }
 
             cont.innerHTML = filtradas.map(c => {
                 const numPad = String(c.numero).padStart(3, "0");
                 const cicloPad = String(c.ciclo || 0).padStart(2, "0");
-                const fechaInputVal = c.fecha_expiracion ? c.fecha_expiracion.slice(0, 10) : "";
+                const venceStr = c.fecha_expiracion ? c.fecha_expiracion.slice(0, 10) : "Sin fecha";
                 const cl = clasificarCuenta(c);
 
-                let estadoLabel = "DISPONIBLE";
-                let estadoClase = "bg-slate-700/70 text-slate-200 border-slate-500/40";
+                let badgeTexto = "LIBRE";
+                let badgeClase = "bg-sky-100 text-sky-800 border-sky-200";
                 if (cl.esExpirado) {
-                    estadoLabel = "EXPIRADA";
-                    estadoClase = "bg-rose-500/15 text-rose-200 border-rose-400/40";
+                    badgeTexto = "EXPIRADA";
+                    badgeClase = "bg-rose-100 text-rose-800 border-rose-200";
                 } else if (cl.porExpirar) {
-                    estadoLabel = "POR EXPIRAR";
-                    estadoClase = "bg-amber-400/15 text-amber-200 border-amber-300/40";
-                } else if (cl.esLibre) {
-                    estadoLabel = "LIBRE";
-                    estadoClase = "bg-sky-500/15 text-sky-200 border-sky-400/40";
+                    badgeTexto = "POR EXPIRAR";
+                    badgeClase = "bg-amber-100 text-amber-800 border-amber-200";
                 } else if (cl.esActiva) {
-                    estadoLabel = "ACTIVA";
-                    estadoClase = "bg-emerald-500/15 text-emerald-200 border-emerald-400/40";
+                    badgeTexto = "ACTIVA";
+                    badgeClase = "bg-emerald-100 text-emerald-800 border-emerald-200";
                 }
 
+                // Extrae servidor vinculado si venía guardado en notas/usuario_plex o muestra base
+                const servicioVinculado = (c.notas && c.notas.includes("Vinculo:"))
+                    ? c.notas.replace("Vinculo:", "").trim()
+                    : (c.cliente_nombre ? "Emby / Jelly" : "Sin vincular");
+
+                const resumenVinculo = (!cl.esLibre && c.cliente_nombre)
+                    ? `Plex #${numPad} vence <b>${venceStr}</b> • Vinculado con <b>${c.cliente_nombre}</b> (${servicioVinculado})`
+                    : `Cuenta libre — sin fecha o sin usuario vinculado`;
+
                 return `
-                <div class="soft-card rounded-2xl p-4 space-y-3 w-full">
+                <div class="clean-card rounded-2xl p-4 space-y-3 w-full">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
-                            <span class="text-base font-extrabold text-amber-300">#${numPad}</span>
-                            <span class="text-xs px-2.5 py-0.5 rounded-lg bg-[#272f3e] text-slate-200 font-semibold">Ciclo ${cicloPad}</span>
+                            <span class="text-sm font-extrabold text-slate-900">Plex #${numPad}</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-semibold">Ciclo ${cicloPad}</span>
                         </div>
-                        <span class="text-[11px] px-2.5 py-1 rounded-lg border font-bold ${estadoClase}">${estadoLabel}</span>
+                        <span class="text-[11px] px-2.5 py-1 rounded-full border font-bold ${badgeClase}">${badgeTexto}</span>
                     </div>
 
-                    <div class="soft-surface rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
-                        <span class="text-xs sm:text-sm text-slate-100 font-medium break-all">${c.correo_actual}</span>
+                    <div class="clean-sub rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm text-slate-800 font-semibold break-all">${c.correo_actual}</span>
                         <button type="button" onclick="copiarTexto('${c.correo_actual}', 'Correo')"
-                                class="px-3 py-2 rounded-lg bg-[#283040] hover:bg-amber-300 text-amber-200 hover:text-slate-950 text-xs font-bold shrink-0 cursor-pointer transition min-h-[38px]">
+                                class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold shrink-0 cursor-pointer transition min-h-[36px]">
                             <i class="fa-regular fa-copy"></i>
                         </button>
                     </div>
 
-                    <div class="soft-surface rounded-xl p-3 space-y-2">
-                        <div class="flex items-center justify-between text-xs">
-                            <span class="text-slate-400">Expiración:</span>
-                            <span class="text-slate-200 font-semibold">${fechaInputVal || "Sin fecha (Libre)"}</span>
-                        </div>
+                    <div class="clean-sub rounded-xl px-3 py-2.5 text-xs text-slate-700">
+                        ${resumenVinculo}
+                    </div>
+
+                    <!-- Buscador desplegable en tiempo real por nombre de cliente -->
+                    <div class="relative">
+                        <label class="block text-[11px] font-bold text-slate-600 mb-1">Buscar y vincular usuario</label>
                         <div class="flex items-center gap-2">
-                            <input id="fecha-${c.numero}" type="date" value="${fechaInputVal}"
-                                   class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#11141a] border border-[#323c4f] text-xs text-slate-100 focus:border-amber-300 focus:outline-none min-h-[42px]">
-                            <button type="button" onclick="guardarFecha(${c.numero})"
-                                    class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-400 text-emerald-200 hover:text-slate-950 border border-emerald-400/40 text-xs font-bold shrink-0 cursor-pointer transition min-h-[42px]">
-                                Guardar
-                            </button>
-                            <button type="button" onclick="limpiarFecha(${c.numero})" title="Quitar fecha (Libre)"
-                                    class="px-3 py-2 rounded-xl bg-[#262d3b] hover:bg-rose-500/25 text-slate-200 hover:text-rose-200 border border-[#384256] text-xs font-bold shrink-0 cursor-pointer transition min-h-[42px]">
-                                <i class="fa-solid fa-eraser"></i>
-                            </button>
+                            <input id="buscar-cliente-${c.numero}" type="text"
+                                   value="${c.cliente_nombre || ""}"
+                                   onfocus="filtrarClientesDesplegable(${c.numero})"
+                                   oninput="filtrarClientesDesplegable(${c.numero})"
+                                   placeholder="Escribe nombre (ej. Luigi, Roberto75)..."
+                                   class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-xs text-slate-900 placeholder-slate-400 focus:border-sky-500 focus:outline-none min-h-[42px]">
+                            ${c.cliente_nombre ? `
+                            <button type="button" onclick="liberarCuenta(${c.numero})" title="Dejar libre"
+                                    class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 border border-slate-300 hover:border-rose-300 text-slate-700 hover:text-rose-700 text-xs font-bold shrink-0 cursor-pointer transition min-h-[42px]">
+                                <i class="fa-solid fa-link-slash"></i>
+                            </button>` : ""}
+                        </div>
+
+                        <div id="dropdown-cliente-${c.numero}"
+                             class="${dropdownAbiertoNum === c.numero ? "" : "hidden"} mt-1.5 rounded-xl bg-white border border-slate-300 shadow-lg overflow-hidden">
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-2.5">
+                    <div class="grid grid-cols-2 gap-2.5 pt-1">
                         <button type="button" onclick="avanzarCiclo(${c.numero})"
-                                class="py-2.5 px-3 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-extrabold cursor-pointer transition min-h-[44px]">
+                                class="py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer transition min-h-[42px]">
                             Ciclo +${String((c.ciclo || 0) + 1).padStart(2, "0")}
                         </button>
-                        <button type="button" onclick="darDeBaja(${c.numero})"
-                                class="py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500 text-rose-200 hover:text-white border border-rose-400/40 text-xs font-bold cursor-pointer transition min-h-[44px]">
-                            Dar de baja
+                        <button type="button" onclick="marcarExpirada(${c.numero})"
+                                class="py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer transition min-h-[42px]">
+                            Marcar expirada
                         </button>
                     </div>
                 </div>`;
             }).join("");
+
+            if (dropdownAbiertoNum !== null) {
+                const target = document.getElementById(`buscar-cliente-${dropdownAbiertoNum}`);
+                if (target) filtrarClientesDesplegable(dropdownAbiertoNum);
+            }
         }
 
         async function patchCuenta(numero, payload) {
@@ -589,65 +603,66 @@
             renderizarCuentas();
         }
 
-        function mostrarAviso(html) {
-            const box = document.getElementById("aviso-accion");
-            box.classList.remove("hidden");
-            box.innerHTML = html;
-        }
-
-        async function guardarFecha(numero) {
-            const val = document.getElementById(`fecha-${numero}`).value;
-            if (!val) return limpiarFecha(numero);
+        async function vincularCliente(numero, nombreCliente, servidor, venceFecha) {
+            dropdownAbiertoNum = null;
             try {
                 await patchCuenta(numero, {
-                    fecha_expiracion: `${val}T23:59:59+00:00`,
+                    cliente_nombre: nombreCliente,
+                    fecha_expiracion: `${venceFecha}T23:59:59+00:00`,
                     estado: "Activo",
+                    notas: `Vinculo: ${servidor}`,
                     updated_at: new Date().toISOString()
                 });
-                mostrarToast(`#${String(numero).padStart(3, "0")} vence el ${val}`);
+                mostrarToast(`#${String(numero).padStart(3, "0")} vinculado con ${nombreCliente} (${servidor})`);
             } catch (e) {
-                mostrarToast("Error al guardar fecha");
+                mostrarToast("Error al vincular usuario");
             }
         }
 
-        async function limpiarFecha(numero) {
+        async function liberarCuenta(numero) {
+            dropdownAbiertoNum = null;
             try {
                 await patchCuenta(numero, {
+                    cliente_nombre: null,
                     fecha_expiracion: null,
                     estado: "Disponible",
+                    notas: null,
                     updated_at: new Date().toISOString()
                 });
                 mostrarToast(`#${String(numero).padStart(3, "0")} marcada como Libre`);
             } catch (e) {
-                mostrarToast("Error al limpiar fecha");
+                mostrarToast("Error al liberar cuenta");
             }
         }
 
-        async function darDeBaja(numero) {
+        async function marcarExpirada(numero) {
+            dropdownAbiertoNum = null;
             try {
                 await patchCuenta(numero, {
                     estado: "Baja",
-                    fecha_expiracion: null,
                     updated_at: new Date().toISOString()
                 });
                 const c = cuentasCache.find(x => x.numero === numero);
-                mostrarAviso(`
+                const box = document.getElementById("aviso-accion");
+                box.classList.remove("hidden");
+                box.innerHTML = `
                     <div class="flex items-start justify-between gap-2">
                         <div>
-                            <p class="font-bold text-rose-300">Cuenta #${String(numero).padStart(3, "0")} marcada como expirada / baja</p>
-                            <p class="mt-0.5 text-slate-200">Correo: <b>${c ? c.correo_actual : ""}</b></p>
+                            <p class="font-bold text-rose-700">Plex #${String(numero).padStart(3, "0")} marcada como expirada</p>
+                            <p class="mt-0.5 text-slate-700">Correo: <b>${c ? c.correo_actual : ""}</b> • Al expirar corresponde borrar su acceso en Plex antes de reasignar.</p>
                         </div>
-                        <button type="button" onclick="document.getElementById('aviso-accion').classList.add('hidden')" class="text-slate-300 hover:text-white cursor-pointer">
+                        <button type="button" onclick="document.getElementById('aviso-accion').classList.add('hidden')" class="text-slate-500 hover:text-slate-900 cursor-pointer">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
-                    </div>`);
-                mostrarToast(`#${String(numero).padStart(3, "0")} expirada / dada de baja`);
+                    </div>`;
+                mostrarToast(`#${String(numero).padStart(3, "0")} marcada como expirada`);
             } catch (e) {
-                mostrarToast("Error al dar de baja");
+                mostrarToast("Error al marcar expirada");
             }
         }
 
         async function avanzarCiclo(numero) {
+            dropdownAbiertoNum = null;
             const c = cuentasCache.find(x => x.numero === numero);
             if (!c) return;
 
@@ -659,7 +674,7 @@
             if (c.correo_actual && !historial.includes(c.correo_actual)) {
                 historial.push(c.correo_actual);
             }
-            const nuevaExp = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+            const nuevaExp = c.fecha_expiracion || new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
 
             try {
                 await patchCuenta(numero, {
@@ -671,16 +686,18 @@
                     updated_at: new Date().toISOString()
                 });
 
-                mostrarAviso(`
+                const box = document.getElementById("aviso-accion");
+                box.classList.remove("hidden");
+                box.innerHTML = `
                     <div class="flex items-start justify-between gap-2">
                         <div>
-                            <p class="font-bold text-amber-300">#${String(numero).padStart(3, "0")} en Ciclo ${cicloPad}</p>
-                            <p class="mt-0.5 text-slate-100">Nuevo correo: <b class="select-all">${nuevoCorreo}</b></p>
+                            <p class="font-bold text-sky-800">Plex #${String(numero).padStart(3, "0")} en Ciclo ${cicloPad}</p>
+                            <p class="mt-0.5 text-slate-700">Nuevo correo: <b class="select-all text-slate-950">${nuevoCorreo}</b></p>
                         </div>
-                        <button type="button" onclick="document.getElementById('aviso-accion').classList.add('hidden')" class="text-amber-200 hover:text-white cursor-pointer">
+                        <button type="button" onclick="document.getElementById('aviso-accion').classList.add('hidden')" class="text-slate-500 hover:text-slate-900 cursor-pointer">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
-                    </div>`);
+                    </div>`;
 
                 copiarTexto(nuevoCorreo, "Nuevo correo");
             } catch (e) {
