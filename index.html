@@ -42,30 +42,55 @@
             box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08);
         }
 
-        /* Gris Oxford nocturno amigable para S23 con letras blancas suaves */
-        .oxford-theme {
+        /* Estilo nocturno gris oscuro mate con backlight suave */
+        .matte-plex-theme {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: #1e232c;
-            color: #f1f5f9;
+            background-color: #131519;
+            color: #f4f6f8;
         }
 
-        .oxford-card {
-            background-color: #272e3a;
-            border: 1px solid #3a4456;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+        .matte-card {
+            background-color: #1a1d23;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.35);
         }
 
-        .oxford-sub {
-            background-color: #212732;
-            border: 1px solid #343d4e;
+        .matte-sub {
+            background-color: #15181d;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .backlight-amber {
+            box-shadow: 0 0 28px rgba(245, 158, 11, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+
+        .backlight-sky {
+            box-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+            border-color: rgba(56, 189, 248, 0.42);
+        }
+
+        .backlight-emerald {
+            box-shadow: 0 0 22px rgba(52, 211, 153, 0.22);
+            border-color: rgba(52, 211, 153, 0.42);
+        }
+
+        .backlight-yellow {
+            box-shadow: 0 0 22px rgba(250, 204, 21, 0.22);
+            border-color: rgba(250, 204, 21, 0.42);
+        }
+
+        .backlight-rose {
+            box-shadow: 0 0 22px rgba(251, 113, 133, 0.22);
+            border-color: rgba(251, 113, 133, 0.42);
         }
     </style>
 </head>
 <body id="app-body" class="home-theme text-slate-100 min-h-screen flex flex-col justify-between relative overflow-x-hidden">
 
     <!-- Notificación flotante -->
-    <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-auto z-50 hidden items-center gap-2.5 bg-[#323b4b] border border-slate-400/30 text-white px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold">
-        <i class="fa-solid fa-circle-check text-emerald-300 shrink-0"></i>
+    <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-auto z-50 hidden items-center gap-2.5 bg-[#1e222a] border border-amber-400/40 text-white px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold">
+        <i class="fa-solid fa-circle-check text-amber-300 shrink-0"></i>
         <span id="toast-msg" class="truncate">Listo</span>
     </div>
 
@@ -216,77 +241,75 @@
         </footer>
     </div>
 
-    <!-- ==================== GESTOR PLEX EN GRIS OXFORD NOCTURNO ==================== -->
+    <!-- ==================== GESTOR PLEX GRIS MATE CON BACKLIGHT ==================== -->
     <section id="vista-plex" class="hidden w-full max-w-2xl mx-auto px-4 py-6 sm:py-8 flex-grow">
 
-        <!-- Encabezado con logotipo de Plex en Gris Oxford -->
-        <div class="oxford-card rounded-3xl p-4 sm:p-5 mb-4">
-            <div class="oxford-sub rounded-2xl p-4 flex flex-col items-center text-center">
-                <img src="logo-plex.png" alt="Plex Logo" class="h-16 w-auto object-contain mb-2">
-                <span class="text-xs font-extrabold text-white tracking-wide">
-                    Control de Cuentas Plex (001 – 100)
+        <!-- Encabezado limpio con logo Plex y luz trasera amarilla/ámbar -->
+        <div class="matte-card backlight-amber rounded-3xl p-4 sm:p-5 mb-4">
+            <div class="relative matte-sub rounded-2xl p-5 flex flex-col items-center text-center overflow-hidden">
+                <div class="absolute w-44 h-24 bg-amber-400/25 blur-2xl rounded-full pointer-events-none"></div>
+                <img src="logo-plex.png" alt="Plex" class="relative h-20 w-auto object-contain drop-shadow-[0_0_18px_rgba(250,204,21,0.5)]">
+                <span class="relative mt-2.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-300 bg-amber-400/10 border border-amber-300/30 px-3 py-0.5 rounded-full">
+                    PLEX
                 </span>
-                <p class="text-[11px] text-slate-300 mt-1">
-                    Sin fecha o sin usuario vinculado = <b class="text-sky-300">Libre</b>
-                </p>
             </div>
 
             <div class="mt-3.5 flex items-center gap-2.5">
                 <button type="button" onclick="cargarCuentasPlex()"
-                        class="flex-1 py-2.5 px-4 rounded-xl bg-[#323b4b] hover:bg-[#3c475a] border border-[#4a566d] text-xs font-bold text-white cursor-pointer transition min-h-[42px]">
-                    <i class="fa-solid fa-rotate mr-1.5 text-sky-300"></i> Actualizar
+                        class="flex-1 py-2.5 px-4 rounded-xl bg-[#22262e] hover:bg-[#2b303a] border border-white/10 text-xs font-bold text-white cursor-pointer transition min-h-[42px]">
+                    <i class="fa-solid fa-rotate mr-1.5 text-amber-300"></i> Actualizar
                 </button>
                 <button type="button" onclick="cerrarGestorPlex()"
-                        class="py-2.5 px-4 rounded-xl bg-[#3b4454] hover:bg-[#475266] border border-[#56637b] text-xs font-bold text-white cursor-pointer transition min-h-[42px]">
+                        class="py-2.5 px-4 rounded-xl bg-amber-400/15 hover:bg-amber-400 text-amber-200 hover:text-slate-950 border border-amber-300/40 text-xs font-extrabold cursor-pointer transition min-h-[42px]">
                     <i class="fa-solid fa-arrow-left mr-1.5"></i> Volver
                 </button>
             </div>
         </div>
 
-        <!-- Botones de filtro principales (un botón por categoría, sin duplicar) -->
-        <div class="grid grid-cols-2 gap-2.5 mb-4">
+        <!-- Botones de filtro con luz trasera (backlight) -->
+        <div class="grid grid-cols-2 gap-3 mb-4">
             <button type="button" id="btn-filtro-LIBRES" onclick="setFiltro('LIBRES')"
-                    class="oxford-card rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-sky-300/60 transition cursor-pointer min-h-[58px]">
+                    class="matte-card backlight-sky rounded-2xl p-3.5 flex items-center justify-between gap-2 transition cursor-pointer min-h-[58px]">
                 <span class="text-xs sm:text-sm font-bold text-white">Libres</span>
-                <span id="cnt-libres" class="px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/30 text-xs font-extrabold">-</span>
+                <span id="cnt-libres" class="px-2.5 py-1 rounded-full bg-sky-400/15 text-sky-200 border border-sky-300/30 text-xs font-extrabold">-</span>
             </button>
 
             <button type="button" id="btn-filtro-ACTIVAS" onclick="setFiltro('ACTIVAS')"
-                    class="oxford-card rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-emerald-300/60 transition cursor-pointer min-h-[58px]">
+                    class="matte-card backlight-emerald rounded-2xl p-3.5 flex items-center justify-between gap-2 transition cursor-pointer min-h-[58px]">
                 <span class="text-xs sm:text-sm font-bold text-white">Activas</span>
-                <span id="cnt-activas" class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-xs font-extrabold">-</span>
+                <span id="cnt-activas" class="px-2.5 py-1 rounded-full bg-emerald-400/15 text-emerald-200 border border-emerald-300/30 text-xs font-extrabold">-</span>
             </button>
 
             <button type="button" id="btn-filtro-POR_EXPIRAR" onclick="setFiltro('POR_EXPIRAR')"
-                    class="oxford-card rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-amber-300/60 transition cursor-pointer min-h-[58px]">
+                    class="matte-card backlight-yellow rounded-2xl p-3.5 flex items-center justify-between gap-2 transition cursor-pointer min-h-[58px]">
                 <span class="text-xs sm:text-sm font-bold text-white">Por expirar</span>
-                <span id="cnt-por-vencer" class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30 text-xs font-extrabold">-</span>
+                <span id="cnt-por-vencer" class="px-2.5 py-1 rounded-full bg-yellow-400/15 text-yellow-200 border border-yellow-300/30 text-xs font-extrabold">-</span>
             </button>
 
             <button type="button" id="btn-filtro-EXPIRADOS" onclick="setFiltro('EXPIRADOS')"
-                    class="oxford-card rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-rose-300/60 transition cursor-pointer min-h-[58px]">
+                    class="matte-card backlight-rose rounded-2xl p-3.5 flex items-center justify-between gap-2 transition cursor-pointer min-h-[58px]">
                 <span class="text-xs sm:text-sm font-bold text-white">Expirados</span>
-                <span id="cnt-expirados" class="px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30 text-xs font-extrabold">-</span>
+                <span id="cnt-expirados" class="px-2.5 py-1 rounded-full bg-rose-400/15 text-rose-200 border border-rose-300/30 text-xs font-extrabold">-</span>
             </button>
         </div>
 
-        <!-- Buscador y botón para ver Todas (100) -->
-        <div class="oxford-card rounded-2xl p-3 mb-4 flex items-center gap-2">
+        <!-- Buscador y botón para ver Todas -->
+        <div class="matte-card rounded-2xl p-3 mb-4 flex items-center gap-2">
             <input id="buscador-plex" type="text" oninput="renderizarCuentas()"
-                   placeholder="Buscar # (ej. 5), correo o usuario..."
-                   class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#191e26] border border-[#3a4456] text-sm text-white placeholder-slate-400 focus:border-sky-300 focus:outline-none min-h-[42px]">
+                   placeholder="Buscar #, correo o usuario..."
+                   class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#14171c] border border-white/10 text-sm text-white placeholder-slate-400 focus:border-amber-300/60 focus:outline-none min-h-[42px]">
             <button type="button" id="btn-filtro-TODOS" onclick="setFiltro('TODOS')"
-                    class="px-3.5 py-2.5 rounded-xl bg-sky-500/25 text-sky-100 border border-sky-300/40 text-xs font-bold shrink-0 cursor-pointer transition min-h-[42px]">
-                Todas (100)
+                    class="px-3.5 py-2.5 rounded-xl bg-amber-400/20 text-amber-200 border border-amber-300/40 text-xs font-extrabold shrink-0 cursor-pointer transition min-h-[42px]">
+                Todas
             </button>
         </div>
 
         <!-- Aviso de acción -->
-        <div id="aviso-accion" class="hidden mb-4 p-4 rounded-2xl oxford-card border-sky-300/40 text-xs text-slate-100"></div>
+        <div id="aviso-accion" class="hidden mb-4 p-4 rounded-2xl matte-card backlight-amber text-xs text-slate-100"></div>
 
-        <!-- Lista de cuentas (una por fila en celular) -->
+        <!-- Una cuenta por fila en celular -->
         <div id="lista-cuentas-plex" class="grid grid-cols-1 gap-3.5">
-            <div class="text-center py-10 text-slate-300 text-xs">Cargando cuentas...</div>
+            <div class="text-center py-10 text-slate-400 text-xs">Cargando cuentas...</div>
         </div>
     </section>
 
@@ -294,7 +317,6 @@
         const SB_URL = "https://kqgtyzsxwrkomdtuktkk.supabase.co";
         const SB_PUB_KEY = "sb_publishable_on1rkqvAIhSQonTODdk5fA_qTpEo_8H";
 
-        // Catálogo de ejemplo para probar el desplegable en tiempo real antes de conectar el puerto 8888
         const CLIENTES_EJEMPLO = [
             { nombre: "Luigi", servidor: "Emby", vence: "2027-12-27" },
             { nombre: "Roberto75", servidor: "Jelly 90", vence: "2027-04-15" },
@@ -327,7 +349,7 @@
         function abrirGestorPlex() {
             const body = document.getElementById("app-body");
             body.classList.remove("home-theme");
-            body.classList.add("oxford-theme");
+            body.classList.add("matte-plex-theme");
 
             document.getElementById("vista-inicio").classList.add("hidden");
             document.getElementById("vista-plex").classList.remove("hidden");
@@ -343,7 +365,7 @@
 
         function cerrarGestorPlex() {
             const body = document.getElementById("app-body");
-            body.classList.remove("oxford-theme");
+            body.classList.remove("matte-plex-theme");
             body.classList.add("home-theme");
 
             document.getElementById("vista-plex").classList.add("hidden");
@@ -353,25 +375,29 @@
 
         function pintarFiltroActivo() {
             const activos = {
-                LIBRES: "border-sky-300 bg-[#2d394d] ring-1 ring-sky-300/40",
-                ACTIVAS: "border-emerald-300 bg-[#283c39] ring-1 ring-emerald-300/40",
-                POR_EXPIRAR: "border-amber-300 bg-[#3c3627] ring-1 ring-amber-300/40",
-                EXPIRADOS: "border-rose-300 bg-[#3d2930] ring-1 ring-rose-300/40"
+                LIBRES: "matte-card backlight-sky bg-[#1e2631] ring-1 ring-sky-300/50",
+                ACTIVAS: "matte-card backlight-emerald bg-[#1b2b26] ring-1 ring-emerald-300/50",
+                POR_EXPIRAR: "matte-card backlight-yellow bg-[#2c281c] ring-1 ring-yellow-300/50",
+                EXPIRADOS: "matte-card backlight-rose bg-[#2d1e24] ring-1 ring-rose-300/50"
+            };
+
+            const base = {
+                LIBRES: "matte-card backlight-sky",
+                ACTIVAS: "matte-card backlight-emerald",
+                POR_EXPIRAR: "matte-card backlight-yellow",
+                EXPIRADOS: "matte-card backlight-rose"
             };
 
             ["LIBRES", "ACTIVAS", "POR_EXPIRAR", "EXPIRADOS"].forEach(key => {
                 const el = document.getElementById(`btn-filtro-${key}`);
-                el.className = "oxford-card rounded-2xl p-3.5 flex items-center justify-between gap-2 hover:border-slate-300/50 transition cursor-pointer min-h-[58px]";
-                if (filtroActual === key) {
-                    el.className = `rounded-2xl p-3.5 flex items-center justify-between gap-2 border transition cursor-pointer min-h-[58px] ${activos[key]}`;
-                }
+                el.className = `rounded-2xl p-3.5 flex items-center justify-between gap-2 transition cursor-pointer min-h-[58px] ${filtroActual === key ? activos[key] : base[key]}`;
             });
 
             const btnTodos = document.getElementById("btn-filtro-TODOS");
             if (filtroActual === "TODOS") {
-                btnTodos.className = "px-3.5 py-2.5 rounded-xl bg-sky-500/25 text-sky-100 border border-sky-300/40 text-xs font-extrabold shrink-0 cursor-pointer transition min-h-[42px]";
+                btnTodos.className = "px-3.5 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold shrink-0 cursor-pointer transition min-h-[42px]";
             } else {
-                btnTodos.className = "px-3.5 py-2.5 rounded-xl bg-[#323b4b] hover:bg-[#3c475a] border border-[#455168] text-slate-100 text-xs font-bold shrink-0 cursor-pointer transition min-h-[42px]";
+                btnTodos.className = "px-3.5 py-2.5 rounded-xl bg-[#22262e] hover:bg-[#2b303a] border border-white/10 text-amber-200 text-xs font-bold shrink-0 cursor-pointer transition min-h-[42px]";
             }
         }
 
@@ -412,7 +438,7 @@
 
         async function cargarCuentasPlex() {
             const cont = document.getElementById("lista-cuentas-plex");
-            cont.innerHTML = `<div class="text-center py-10 text-slate-300 text-xs">Cargando cuentas...</div>`;
+            cont.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">Cargando cuentas...</div>`;
 
             try {
                 const res = await fetch(`${SB_URL}/rest/v1/cuentas_plex?select=*&order=numero.asc`, {
@@ -427,7 +453,7 @@
                 pintarFiltroActivo();
                 renderizarCuentas();
             } catch (err) {
-                cont.innerHTML = `<div class="p-4 rounded-2xl oxford-card border-rose-400/40 text-rose-200 text-xs">
+                cont.innerHTML = `<div class="p-4 rounded-2xl matte-card backlight-rose text-rose-200 text-xs">
                     Error al cargar (${err.message}).
                 </div>`;
             }
@@ -445,19 +471,19 @@
 
             box.classList.remove("hidden");
             if (coincidencias.length === 0) {
-                box.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-300">Sin coincidencias</div>`;
+                box.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400">Sin coincidencias</div>`;
                 return;
             }
 
             box.innerHTML = coincidencias.map(cli => `
                 <button type="button"
                         onclick="vincularCliente(${numero}, '${cli.nombre}', '${cli.servidor}', '${cli.vence}')"
-                        class="w-full text-left px-3 py-2.5 hover:bg-[#323c4e] border-b border-[#343d4e] last:border-b-0 flex items-center justify-between gap-2 cursor-pointer transition">
+                        class="w-full text-left px-3 py-2.5 hover:bg-[#242933] border-b border-white/5 last:border-b-0 flex items-center justify-between gap-2 cursor-pointer transition">
                     <div>
                         <div class="text-xs font-bold text-white">${cli.nombre}</div>
-                        <div class="text-[11px] text-slate-300">Vinculado con ${cli.servidor}</div>
+                        <div class="text-[11px] text-slate-400">${cli.servidor}</div>
                     </div>
-                    <span class="text-[11px] font-bold text-sky-200 bg-sky-500/15 px-2 py-0.5 rounded-lg border border-sky-400/30 shrink-0">${cli.vence}</span>
+                    <span class="text-[11px] font-bold text-amber-200 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-300/30 shrink-0">${cli.vence}</span>
                 </button>
             `).join("");
         }
@@ -485,7 +511,7 @@
             });
 
             if (filtradas.length === 0) {
-                cont.innerHTML = `<div class="text-center py-10 text-slate-300 text-xs">No hay cuentas en este filtro.</div>`;
+                cont.innerHTML = `<div class="text-center py-10 text-slate-400 text-xs">No hay cuentas en este filtro.</div>`;
                 return;
             }
 
@@ -496,16 +522,20 @@
                 const cl = clasificarCuenta(c);
 
                 let badgeTexto = "LIBRE";
-                let badgeClase = "bg-sky-500/20 text-sky-200 border-sky-400/35";
+                let badgeClase = "bg-sky-400/15 text-sky-200 border-sky-300/35";
+                let glowCard = "backlight-sky";
                 if (cl.esExpirado) {
                     badgeTexto = "EXPIRADA";
-                    badgeClase = "bg-rose-500/20 text-rose-200 border-rose-400/35";
+                    badgeClase = "bg-rose-400/15 text-rose-200 border-rose-300/35";
+                    glowCard = "backlight-rose";
                 } else if (cl.porExpirar) {
                     badgeTexto = "POR EXPIRAR";
-                    badgeClase = "bg-amber-400/20 text-amber-200 border-amber-300/35";
+                    badgeClase = "bg-yellow-400/15 text-yellow-200 border-yellow-300/35";
+                    glowCard = "backlight-yellow";
                 } else if (cl.esActiva) {
                     badgeTexto = "ACTIVA";
-                    badgeClase = "bg-emerald-500/20 text-emerald-200 border-emerald-400/35";
+                    badgeClase = "bg-emerald-400/15 text-emerald-200 border-emerald-300/35";
+                    glowCard = "backlight-emerald";
                 }
 
                 const servicioVinculado = (c.notas && c.notas.includes("Vinculo:"))
@@ -513,61 +543,60 @@
                     : (c.cliente_nombre ? "Emby / Jelly" : "Sin vincular");
 
                 const resumenVinculo = (!cl.esLibre && c.cliente_nombre)
-                    ? `Plex #${numPad} vence <b class="text-white">${venceStr}</b> • Vinculado con <b class="text-white">${c.cliente_nombre}</b> (${servicioVinculado})`
-                    : `Cuenta libre — sin fecha o sin usuario vinculado`;
+                    ? `Plex #${numPad} • Vence <b class="text-white">${venceStr}</b> • <b class="text-amber-200">${c.cliente_nombre}</b> (${servicioVinculado})`
+                    : `Libre • Sin fecha o sin usuario vinculado`;
 
                 return `
-                <div class="oxford-card rounded-2xl p-4 space-y-3 w-full">
+                <div class="matte-card ${glowCard} rounded-2xl p-4 space-y-3 w-full">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
                             <span class="text-sm font-extrabold text-white">Plex #${numPad}</span>
-                            <span class="text-xs px-2.5 py-0.5 rounded-lg bg-[#333c4c] text-slate-100 font-semibold">Ciclo ${cicloPad}</span>
+                            <span class="text-xs px-2.5 py-0.5 rounded-lg bg-white/5 border border-white/10 text-slate-200 font-semibold">Ciclo ${cicloPad}</span>
                         </div>
                         <span class="text-[11px] px-2.5 py-1 rounded-full border font-bold ${badgeClase}">${badgeTexto}</span>
                     </div>
 
-                    <div class="oxford-sub rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
+                    <div class="matte-sub rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
                         <span class="text-xs sm:text-sm text-white font-semibold break-all">${c.correo_actual}</span>
                         <button type="button" onclick="copiarTexto('${c.correo_actual}', 'Correo')"
-                                class="px-3 py-1.5 rounded-lg bg-[#323b4b] hover:bg-[#3f4a5e] border border-[#48556e] text-white text-xs font-bold shrink-0 cursor-pointer transition min-h-[36px]">
+                                class="px-3 py-1.5 rounded-lg bg-[#22262e] hover:bg-amber-400 text-amber-200 hover:text-slate-950 border border-white/10 text-xs font-bold shrink-0 cursor-pointer transition min-h-[36px]">
                             <i class="fa-regular fa-copy"></i>
                         </button>
                     </div>
 
-                    <div class="oxford-sub rounded-xl px-3 py-2.5 text-xs text-slate-200">
+                    <div class="matte-sub rounded-xl px-3 py-2.5 text-xs text-slate-200">
                         ${resumenVinculo}
                     </div>
 
-                    <!-- Buscador desplegable en tiempo real por nombre de cliente -->
+                    <!-- Buscador desplegable en tiempo real -->
                     <div class="relative">
-                        <label class="block text-[11px] font-bold text-slate-300 mb-1">Buscar y vincular usuario</label>
                         <div class="flex items-center gap-2">
                             <input id="buscar-cliente-${c.numero}" type="text"
                                    value="${c.cliente_nombre || ""}"
                                    onfocus="filtrarClientesDesplegable(${c.numero})"
                                    oninput="filtrarClientesDesplegable(${c.numero})"
-                                   placeholder="Escribe nombre (ej. Luigi, Roberto75)..."
-                                   class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#191e26] border border-[#3a4456] text-xs text-white placeholder-slate-400 focus:border-sky-300 focus:outline-none min-h-[42px]">
+                                   placeholder="Buscar usuario (ej. Luigi, Roberto75)..."
+                                   class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#14171c] border border-white/10 text-xs text-white placeholder-slate-400 focus:border-amber-300/60 focus:outline-none min-h-[42px]">
                             ${c.cliente_nombre ? `
-                            <button type="button" onclick="liberarCuenta(${c.numero})" title="Dejar libre"
-                                    class="px-3 py-2.5 rounded-xl bg-[#323b4b] hover:bg-rose-500/25 border border-[#48556e] hover:border-rose-400/50 text-slate-100 hover:text-rose-200 text-xs font-bold shrink-0 cursor-pointer transition min-h-[42px]">
+                            <button type="button" onclick="liberarCuenta(${c.numero})" title="Liberar cuenta"
+                                    class="px-3 py-2.5 rounded-xl bg-[#22262e] hover:bg-rose-500/20 border border-white/10 text-slate-200 hover:text-rose-200 text-xs font-bold shrink-0 cursor-pointer transition min-h-[42px]">
                                 <i class="fa-solid fa-link-slash"></i>
                             </button>` : ""}
                         </div>
 
                         <div id="dropdown-cliente-${c.numero}"
-                             class="${dropdownAbiertoNum === c.numero ? "" : "hidden"} mt-1.5 rounded-xl bg-[#1b2029] border border-[#3f4a5e] shadow-xl overflow-hidden">
+                             class="${dropdownAbiertoNum === c.numero ? "" : "hidden"} mt-1.5 rounded-xl bg-[#181b21] border border-amber-300/30 shadow-2xl overflow-hidden">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2.5 pt-1">
                         <button type="button" onclick="avanzarCiclo(${c.numero})"
-                                class="py-2.5 px-3 rounded-xl bg-[#323e52] hover:bg-[#3c4a62] border border-sky-300/35 text-sky-100 text-xs font-bold cursor-pointer transition min-h-[42px]">
+                                class="py-2.5 px-3 rounded-xl bg-amber-400/15 hover:bg-amber-400 text-amber-200 hover:text-slate-950 border border-amber-300/35 text-xs font-extrabold cursor-pointer transition min-h-[42px]">
                             Ciclo +${String((c.ciclo || 0) + 1).padStart(2, "0")}
                         </button>
                         <button type="button" onclick="marcarExpirada(${c.numero})"
                                 class="py-2.5 px-3 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/35 text-xs font-bold cursor-pointer transition min-h-[42px]">
-                            Marcar expirada
+                            Expirar / Baja
                         </button>
                     </div>
                 </div>`;
@@ -647,15 +676,15 @@
                     <div class="flex items-start justify-between gap-2">
                         <div>
                             <p class="font-bold text-rose-200">Plex #${String(numero).padStart(3, "0")} marcada como expirada</p>
-                            <p class="mt-0.5 text-slate-200">Correo: <b class="text-white">${c ? c.correo_actual : ""}</b> • Al expirar corresponde borrar su acceso en Plex antes de reasignar.</p>
+                            <p class="mt-0.5 text-slate-200">Correo: <b class="text-white">${c ? c.correo_actual : ""}</b> • Corresponde retirar su acceso en Plex antes de reasignar.</p>
                         </div>
                         <button type="button" onclick="document.getElementById('aviso-accion').classList.add('hidden')" class="text-slate-300 hover:text-white cursor-pointer">
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>`;
-                mostrarToast(`#${String(numero).padStart(3, "0")} marcada como expirada`);
+                mostrarToast(`#${String(numero).padStart(3, "0")} expirada`);
             } catch (e) {
-                mostrarToast("Error al marcar expirada");
+                mostrarToast("Error al expirar cuenta");
             }
         }
 
@@ -689,7 +718,7 @@
                 box.innerHTML = `
                     <div class="flex items-start justify-between gap-2">
                         <div>
-                            <p class="font-bold text-sky-200">Plex #${String(numero).padStart(3, "0")} en Ciclo ${cicloPad}</p>
+                            <p class="font-bold text-amber-200">Plex #${String(numero).padStart(3, "0")} en Ciclo ${cicloPad}</p>
                             <p class="mt-0.5 text-slate-200">Nuevo correo: <b class="select-all text-white">${nuevoCorreo}</b></p>
                         </div>
                         <button type="button" onclick="document.getElementById('aviso-accion').classList.add('hidden')" class="text-slate-300 hover:text-white cursor-pointer">
