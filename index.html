@@ -88,6 +88,11 @@
             box-shadow: 0 0 22px rgba(251, 146, 60, 0.24);
             border-color: rgba(251, 146, 60, 0.45);
         }
+
+        .backlight-fuchsia {
+            box-shadow: 0 0 22px rgba(232, 121, 249, 0.26);
+            border-color: rgba(232, 121, 249, 0.48);
+        }
     </style>
 </head>
 <body id="app-body" class="home-theme text-slate-100 min-h-screen flex flex-col justify-between relative overflow-x-hidden">
@@ -293,15 +298,24 @@
             </button>
         </div>
 
-        <!-- Botón de monitoreo de inactividad (+14 días sin uso en Plex) -->
-        <div class="mb-4">
+        <!-- Alertas de uso: Sin actividad (+14 días) y Libres con actividad -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
             <button type="button" id="btn-filtro-SIN_USO" onclick="setFiltro('SIN_USO')"
-                    class="w-full matte-card backlight-orange rounded-2xl p-3.5 flex items-center justify-between gap-2 transition cursor-pointer min-h-[54px]">
-                <span class="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+                    class="matte-card backlight-orange rounded-2xl p-3.5 flex items-center justify-between gap-2 transition cursor-pointer min-h-[54px]">
+                <span class="text-xs font-bold text-white flex items-center gap-2">
                     <i class="fa-solid fa-clock-rotate-left text-orange-300"></i>
-                    Sin actividad (+14 días)
+                    Sin uso (+14d)
                 </span>
                 <span id="cnt-sin-uso" class="px-2.5 py-1 rounded-full bg-orange-400/15 text-orange-200 border border-orange-300/35 text-xs font-extrabold">-</span>
+            </button>
+
+            <button type="button" id="btn-filtro-LIBRES_USO" onclick="setFiltro('LIBRES_USO')"
+                    class="matte-card backlight-fuchsia rounded-2xl p-3.5 flex items-center justify-between gap-2 transition cursor-pointer min-h-[54px]">
+                <span class="text-xs font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-user-secret text-fuchsia-300"></i>
+                    Libres con uso
+                </span>
+                <span id="cnt-libres-uso" class="px-2.5 py-1 rounded-full bg-fuchsia-400/15 text-fuchsia-200 border border-fuchsia-300/35 text-xs font-extrabold">-</span>
             </button>
         </div>
 
@@ -411,7 +425,8 @@
                 ACTIVAS: "matte-card backlight-emerald bg-[#1b2b26] ring-1 ring-emerald-300/50",
                 POR_EXPIRAR: "matte-card backlight-yellow bg-[#2c281c] ring-1 ring-yellow-300/50",
                 EXPIRADOS: "matte-card backlight-rose bg-[#2d1e24] ring-1 ring-rose-300/50",
-                SIN_USO: "w-full matte-card backlight-orange bg-[#2d231a] ring-1 ring-orange-300/55"
+                SIN_USO: "matte-card backlight-orange bg-[#2d231a] ring-1 ring-orange-300/55",
+                LIBRES_USO: "matte-card backlight-fuchsia bg-[#2b1d2e] ring-1 ring-fuchsia-300/55"
             };
 
             const base = {
@@ -419,7 +434,8 @@
                 ACTIVAS: "matte-card backlight-emerald",
                 POR_EXPIRAR: "matte-card backlight-yellow",
                 EXPIRADOS: "matte-card backlight-rose",
-                SIN_USO: "w-full matte-card backlight-orange"
+                SIN_USO: "matte-card backlight-orange",
+                LIBRES_USO: "matte-card backlight-fuchsia"
             };
 
             ["LIBRES", "ACTIVAS", "POR_EXPIRAR", "EXPIRADOS"].forEach(key => {
@@ -427,8 +443,10 @@
                 el.className = `rounded-2xl p-3.5 flex items-center justify-between gap-2 transition cursor-pointer min-h-[58px] ${filtroActual === key ? activos[key] : base[key]}`;
             });
 
-            const elSinUso = document.getElementById("btn-filtro-SIN_USO");
-            elSinUso.className = `rounded-2xl p-3.5 flex items-center justify-between gap-2 transition cursor-pointer min-h-[54px] ${filtroActual === "SIN_USO" ? activos.SIN_USO : base.SIN_USO}`;
+            ["SIN_USO", "LIBRES_USO"].forEach(key => {
+                const el = document.getElementById(`btn-filtro-${key}`);
+                el.className = `rounded-2xl p-3.5 flex items-center justify-between gap-2 transition cursor-pointer min-h-[54px] ${filtroActual === key ? activos[key] : base[key]}`;
+            });
 
             const btnTodos = document.getElementById("btn-filtro-TODOS");
             if (filtroActual === "TODOS") {
@@ -444,20 +462,24 @@
             renderizarCuentas();
         }
 
-        function extraerInactividad(notas) {
-            if (!notas) return "";
+        function extraerAlertasNotas(notas) {
+            let alertaSinUso = "";
+            let alertaLibreUso = "";
+            if (!notas) return { alertaSinUso, alertaLibreUso };
             const partes = notas.split("|").map(p => p.trim());
             for (const p of partes) {
                 if (p.startsWith("Inactivo:")) {
                     const dias = p.replace("Inactivo:", "").trim();
-                    return `${dias} sin actividad en Plex`;
-                }
-                if (p.startsWith("NuncaUsado:")) {
+                    alertaSinUso = `${dias} sin actividad en Plex`;
+                } else if (p.startsWith("NuncaUsado:")) {
                     const dias = p.replace("NuncaUsado:", "").trim();
-                    return `Sin reproducir nada (${dias})`;
+                    alertaSinUso = `Sin reproducir nada (${dias})`;
+                } else if (p.startsWith("LibreConUso:")) {
+                    const cuando = p.replace("LibreConUso:", "").trim();
+                    alertaLibreUso = `Cuenta libre con actividad (${cuando})`;
                 }
             }
-            return "";
+            return { alertaSinUso, alertaLibreUso };
         }
 
         function clasificarCuenta(c) {
@@ -470,14 +492,16 @@
             const porExpirar = !sinVinculoOFecha && !esExpirado && expDate && diasRestantes > 0 && diasRestantes <= 7;
             const esLibre = sinVinculoOFecha && c.estado !== "Baja" && c.estado !== "Vencido";
             const esActiva = !esLibre && !esExpirado && c.estado === "Activo";
-            const alertaSinUso = esActiva ? extraerInactividad(c.notas) : "";
-            const sinUso = Boolean(alertaSinUso);
 
-            return { esLibre, esActiva, porExpirar, esExpirado, sinUso, alertaSinUso };
+            const { alertaSinUso, alertaLibreUso } = extraerAlertasNotas(c.notas);
+            const sinUso = esActiva && Boolean(alertaSinUso);
+            const libreConUso = esLibre && Boolean(alertaLibreUso);
+
+            return { esLibre, esActiva, porExpirar, esExpirado, sinUso, alertaSinUso, libreConUso, alertaLibreUso };
         }
 
         function actualizarContadores() {
-            let libres = 0, activas = 0, porVencer = 0, expirados = 0, sinUso = 0;
+            let libres = 0, activas = 0, porVencer = 0, expirados = 0, sinUso = 0, libresUso = 0;
             cuentasCache.forEach(c => {
                 const cl = clasificarCuenta(c);
                 if (cl.esLibre) libres++;
@@ -485,12 +509,14 @@
                 if (cl.porExpirar) porVencer++;
                 if (cl.esExpirado) expirados++;
                 if (cl.sinUso) sinUso++;
+                if (cl.libreConUso) libresUso++;
             });
             document.getElementById("cnt-libres").textContent = libres;
             document.getElementById("cnt-activas").textContent = activas;
             document.getElementById("cnt-por-vencer").textContent = porVencer;
             document.getElementById("cnt-expirados").textContent = expirados;
             document.getElementById("cnt-sin-uso").textContent = sinUso;
+            document.getElementById("cnt-libres-uso").textContent = libresUso;
         }
 
         async function cargarCuentasPlex() {
@@ -565,6 +591,7 @@
                 if (filtroActual === "POR_EXPIRAR" && !cl.porExpirar) return false;
                 if (filtroActual === "EXPIRADOS" && !cl.esExpirado) return false;
                 if (filtroActual === "SIN_USO" && !cl.sinUso) return false;
+                if (filtroActual === "LIBRES_USO" && !cl.libreConUso) return false;
 
                 if (!term) return true;
                 const numStr = String(c.numero);
@@ -595,6 +622,10 @@
                     badgeTexto = "EXPIRADA";
                     badgeClase = "bg-rose-400/15 text-rose-200 border-rose-300/35";
                     glowCard = "backlight-rose";
+                } else if (cl.libreConUso) {
+                    badgeTexto = "LIBRE CON USO";
+                    badgeClase = "bg-fuchsia-400/20 text-fuchsia-200 border-fuchsia-300/45";
+                    glowCard = "backlight-fuchsia";
                 } else if (cl.sinUso) {
                     badgeTexto = "SIN USO +14D";
                     badgeClase = "bg-orange-400/20 text-orange-200 border-orange-300/45";
@@ -617,12 +648,18 @@
                     ? `Plex #${numPad} • Vence <b class="text-white">${venceStr}</b> • <b class="text-amber-200">${c.cliente_nombre}</b> (${servicioVinculado})`
                     : `Libre • Sin fecha o sin usuario vinculado`;
 
-                const alertaHtml = cl.alertaSinUso
-                    ? `<div class="rounded-xl px-3 py-2 bg-orange-400/10 border border-orange-300/35 text-xs text-orange-200 flex items-center gap-2">
+                let alertaHtml = "";
+                if (cl.alertaLibreUso) {
+                    alertaHtml = `<div class="rounded-xl px-3 py-2 bg-fuchsia-400/10 border border-fuchsia-300/40 text-xs text-fuchsia-200 flex items-center gap-2">
+                           <i class="fa-solid fa-user-secret text-fuchsia-300 shrink-0"></i>
+                           <span><b>Alerta:</b> ${cl.alertaLibreUso}</span>
+                       </div>`;
+                } else if (cl.alertaSinUso) {
+                    alertaHtml = `<div class="rounded-xl px-3 py-2 bg-orange-400/10 border border-orange-300/35 text-xs text-orange-200 flex items-center gap-2">
                            <i class="fa-solid fa-triangle-exclamation text-orange-300 shrink-0"></i>
                            <span><b>Aviso:</b> ${cl.alertaSinUso}</span>
-                       </div>`
-                    : "";
+                       </div>`;
+                }
 
                 return `
                 <div class="matte-card ${glowCard} rounded-2xl p-4 space-y-3 w-full">
