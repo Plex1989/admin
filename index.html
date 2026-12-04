@@ -42,7 +42,6 @@
             box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08);
         }
 
-        /* Estilo nocturno gris oscuro mate con backlight suave */
         .matte-plex-theme {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #131519;
@@ -88,7 +87,6 @@
 </head>
 <body id="app-body" class="home-theme text-slate-100 min-h-screen flex flex-col justify-between relative overflow-x-hidden">
 
-    <!-- Notificación flotante -->
     <div id="toast" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-auto z-50 hidden items-center gap-2.5 bg-[#1e222a] border border-amber-400/40 text-white px-4 py-3 rounded-2xl shadow-xl text-xs font-semibold">
         <i class="fa-solid fa-circle-check text-amber-300 shrink-0"></i>
         <span id="toast-msg" class="truncate">Listo</span>
@@ -116,7 +114,6 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full max-w-4xl px-2">
-                <!-- TARJETA 1: EMBY -->
                 <a href="http://195.201.13.183:8058/accounts" target="_blank"
                    class="group relative block rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1">
                     <div class="absolute inset-0 bg-cyan-500/0 rounded-3xl blur-2xl group-hover:bg-cyan-500/15 transition-all duration-300"></div>
@@ -145,7 +142,6 @@
                     </div>
                 </a>
 
-                <!-- TARJETA 2: JELLYFIN 97 -->
                 <a href="http://195.201.13.183:8056/accounts" target="_blank"
                    class="group relative block rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1">
                     <div class="absolute inset-0 bg-purple-500/0 rounded-3xl blur-2xl group-hover:bg-purple-500/15 transition-all duration-300"></div>
@@ -174,7 +170,6 @@
                     </div>
                 </a>
 
-                <!-- TARJETA 3: JELLYFIN 90 -->
                 <a href="http://195.201.13.183:8057/accounts" target="_blank"
                    class="group relative block rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1">
                     <div class="absolute inset-0 bg-pink-500/0 rounded-3xl blur-2xl group-hover:bg-pink-500/15 transition-all duration-300"></div>
@@ -203,7 +198,6 @@
                     </div>
                 </a>
 
-                <!-- TARJETA 4: PLEX -->
                 <button type="button" onclick="abrirGestorPlex()"
                    class="group relative block w-full text-left rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1 cursor-pointer">
                     <div class="absolute inset-0 bg-amber-500/0 rounded-3xl blur-2xl group-hover:bg-amber-500/15 transition-all duration-300"></div>
@@ -244,7 +238,6 @@
     <!-- ==================== GESTOR PLEX GRIS MATE CON BACKLIGHT ==================== -->
     <section id="vista-plex" class="hidden w-full max-w-2xl mx-auto px-4 py-6 sm:py-8 flex-grow">
 
-        <!-- Encabezado limpio con logo Plex y luz trasera amarilla/ámbar -->
         <div class="matte-card backlight-amber rounded-3xl p-4 sm:p-5 mb-4">
             <div class="relative matte-sub rounded-2xl p-5 flex flex-col items-center text-center overflow-hidden">
                 <div class="absolute w-44 h-24 bg-amber-400/25 blur-2xl rounded-full pointer-events-none"></div>
@@ -252,10 +245,13 @@
                 <span class="relative mt-2.5 text-[10px] font-extrabold uppercase tracking-widest text-amber-300 bg-amber-400/10 border border-amber-300/30 px-3 py-0.5 rounded-full">
                     PLEX
                 </span>
+                <span id="estado-buscador-8888" class="relative mt-2 text-[11px] text-slate-400">
+                    Sincronizando clientes...
+                </span>
             </div>
 
             <div class="mt-3.5 flex items-center gap-2.5">
-                <button type="button" onclick="cargarCuentasPlex()"
+                <button type="button" onclick="cargarTodo()"
                         class="flex-1 py-2.5 px-4 rounded-xl bg-[#22262e] hover:bg-[#2b303a] border border-white/10 text-xs font-bold text-white cursor-pointer transition min-h-[42px]">
                     <i class="fa-solid fa-rotate mr-1.5 text-amber-300"></i> Actualizar
                 </button>
@@ -266,7 +262,6 @@
             </div>
         </div>
 
-        <!-- Botones de filtro con luz trasera (backlight) -->
         <div class="grid grid-cols-2 gap-3 mb-4">
             <button type="button" id="btn-filtro-LIBRES" onclick="setFiltro('LIBRES')"
                     class="matte-card backlight-sky rounded-2xl p-3.5 flex items-center justify-between gap-2 transition cursor-pointer min-h-[58px]">
@@ -293,7 +288,6 @@
             </button>
         </div>
 
-        <!-- Buscador y botón para ver Todas -->
         <div class="matte-card rounded-2xl p-3 mb-4 flex items-center gap-2">
             <input id="buscador-plex" type="text" oninput="renderizarCuentas()"
                    placeholder="Buscar #, correo o usuario..."
@@ -304,10 +298,8 @@
             </button>
         </div>
 
-        <!-- Aviso de acción -->
         <div id="aviso-accion" class="hidden mb-4 p-4 rounded-2xl matte-card backlight-amber text-xs text-slate-100"></div>
 
-        <!-- Una cuenta por fila en celular -->
         <div id="lista-cuentas-plex" class="grid grid-cols-1 gap-3.5">
             <div class="text-center py-10 text-slate-400 text-xs">Cargando cuentas...</div>
         </div>
@@ -317,17 +309,17 @@
         const SB_URL = "https://kqgtyzsxwrkomdtuktkk.supabase.co";
         const SB_PUB_KEY = "sb_publishable_on1rkqvAIhSQonTODdk5fA_qTpEo_8H";
 
-        const CLIENTES_EJEMPLO = [
-            { nombre: "Luigi", servidor: "Emby", vence: "2027-12-27" },
-            { nombre: "Roberto75", servidor: "Jelly 90", vence: "2027-04-15" },
-            { nombre: "Laura88", servidor: "Jelly 97", vence: "2027-02-10" },
-            { nombre: "CarlosTV", servidor: "Emby", vence: "2026-12-18" },
-            { nombre: "SofiaVidaa", servidor: "Jelly 90", vence: "2026-12-09" }
-        ];
-
         let cuentasCache = [];
+        let clientesBuscadorCache = [];
         let filtroActual = "TODOS";
         let dropdownAbiertoNum = null;
+
+        document.addEventListener("click", (ev) => {
+            if (!ev.target.closest(".zona-dropdown")) {
+                document.querySelectorAll("[id^='dropdown-cliente-']").forEach(el => el.classList.add("hidden"));
+                dropdownAbiertoNum = null;
+            }
+        });
 
         function mostrarToast(msg) {
             const toast = document.getElementById("toast");
@@ -355,7 +347,7 @@
             document.getElementById("vista-plex").classList.remove("hidden");
             window.scrollTo({ top: 0, behavior: "smooth" });
             if (cuentasCache.length === 0) {
-                cargarCuentasPlex();
+                cargarTodo();
             } else {
                 actualizarContadores();
                 pintarFiltroActivo();
@@ -371,6 +363,29 @@
             document.getElementById("vista-plex").classList.add("hidden");
             document.getElementById("vista-inicio").classList.remove("hidden");
             window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        async function cargarClientesBuscador() {
+            const badge = document.getElementById("estado-buscador-8888");
+            const urls = ["/api/clientes8888", "http://195.201.13.183:8888/api/usuarios"];
+            for (const url of urls) {
+                try {
+                    const res = await fetch(url, { cache: "no-store" });
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    if (Array.isArray(data)) {
+                        clientesBuscadorCache = data;
+                        if (badge) badge.innerHTML = `<span class="text-emerald-300 font-semibold">● ${data.length} clientes sincronizados</span>`;
+                        return;
+                    }
+                } catch (e) {}
+            }
+            if (badge) badge.innerHTML = `<span class="text-rose-300">Sin conexión con puerto 8888</span>`;
+        }
+
+        function cargarTodo() {
+            cargarClientesBuscador();
+            cargarCuentasPlex();
         }
 
         function pintarFiltroActivo() {
@@ -460,14 +475,20 @@
         }
 
         function filtrarClientesDesplegable(numero) {
+            document.querySelectorAll("[id^='dropdown-cliente-']").forEach(el => {
+                if (el.id !== `dropdown-cliente-${numero}`) el.classList.add("hidden");
+            });
             dropdownAbiertoNum = numero;
             const input = document.getElementById(`buscar-cliente-${numero}`);
             const box = document.getElementById(`dropdown-cliente-${numero}`);
             const q = (input.value || "").trim().toLowerCase();
 
-            const coincidencias = CLIENTES_EJEMPLO.filter(cli =>
-                cli.nombre.toLowerCase().includes(q) || cli.servidor.toLowerCase().includes(q)
-            );
+            const coincidencias = clientesBuscadorCache
+                .filter(cli =>
+                    (cli.nombre || "").toLowerCase().includes(q) ||
+                    (cli.servidor || "").toLowerCase().includes(q)
+                )
+                .slice(0, 10);
 
             box.classList.remove("hidden");
             if (coincidencias.length === 0) {
@@ -475,17 +496,20 @@
                 return;
             }
 
-            box.innerHTML = coincidencias.map(cli => `
+            box.innerHTML = coincidencias.map(cli => {
+                const vence = (cli.fecha && cli.fecha !== "Sin fecha") ? cli.fecha.slice(0, 10) : "Sin fecha";
+                const srv = cli.servidor || "General";
+                return `
                 <button type="button"
-                        onclick="vincularCliente(${numero}, '${cli.nombre}', '${cli.servidor}', '${cli.vence}')"
+                        onclick="vincularCliente(${numero}, '${(cli.nombre || "").replace(/'/g, "\\'")}', '${srv.replace(/'/g, "\\'")}', '${vence}')"
                         class="w-full text-left px-3 py-2.5 hover:bg-[#242933] border-b border-white/5 last:border-b-0 flex items-center justify-between gap-2 cursor-pointer transition">
-                    <div>
-                        <div class="text-xs font-bold text-white">${cli.nombre}</div>
-                        <div class="text-[11px] text-slate-400">${cli.servidor}</div>
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-white truncate">${cli.nombre}</div>
+                        <div class="text-[11px] text-slate-400 truncate">${srv}</div>
                     </div>
-                    <span class="text-[11px] font-bold text-amber-200 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-300/30 shrink-0">${cli.vence}</span>
-                </button>
-            `).join("");
+                    <span class="text-[11px] font-bold text-amber-200 bg-amber-400/10 px-2 py-0.5 rounded-lg border border-amber-300/30 shrink-0">${vence}</span>
+                </button>`;
+            }).join("");
         }
 
         function renderizarCuentas() {
@@ -568,14 +592,13 @@
                         ${resumenVinculo}
                     </div>
 
-                    <!-- Buscador desplegable en tiempo real -->
-                    <div class="relative">
+                    <div class="relative zona-dropdown">
                         <div class="flex items-center gap-2">
                             <input id="buscar-cliente-${c.numero}" type="text"
                                    value="${c.cliente_nombre || ""}"
                                    onfocus="filtrarClientesDesplegable(${c.numero})"
                                    oninput="filtrarClientesDesplegable(${c.numero})"
-                                   placeholder="Buscar usuario (ej. Luigi, Roberto75)..."
+                                   placeholder="Buscar usuario (ej. Daniel, Laura)..."
                                    class="flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-[#14171c] border border-white/10 text-xs text-white placeholder-slate-400 focus:border-amber-300/60 focus:outline-none min-h-[42px]">
                             ${c.cliente_nombre ? `
                             <button type="button" onclick="liberarCuenta(${c.numero})" title="Liberar cuenta"
@@ -585,7 +608,7 @@
                         </div>
 
                         <div id="dropdown-cliente-${c.numero}"
-                             class="${dropdownAbiertoNum === c.numero ? "" : "hidden"} mt-1.5 rounded-xl bg-[#181b21] border border-amber-300/30 shadow-2xl overflow-hidden">
+                             class="hidden mt-1.5 rounded-xl bg-[#181b21] border border-amber-300/30 shadow-2xl overflow-hidden max-h-60 overflow-y-auto">
                         </div>
                     </div>
 
@@ -601,11 +624,6 @@
                     </div>
                 </div>`;
             }).join("");
-
-            if (dropdownAbiertoNum !== null) {
-                const target = document.getElementById(`buscar-cliente-${dropdownAbiertoNum}`);
-                if (target) filtrarClientesDesplegable(dropdownAbiertoNum);
-            }
         }
 
         async function patchCuenta(numero, payload) {
@@ -632,11 +650,12 @@
 
         async function vincularCliente(numero, nombreCliente, servidor, venceFecha) {
             dropdownAbiertoNum = null;
+            const fechaIso = (venceFecha && venceFecha !== "Sin fecha") ? `${venceFecha}T23:59:59+00:00` : null;
             try {
                 await patchCuenta(numero, {
                     cliente_nombre: nombreCliente,
-                    fecha_expiracion: `${venceFecha}T23:59:59+00:00`,
-                    estado: "Activo",
+                    fecha_expiracion: fechaIso,
+                    estado: fechaIso ? "Activo" : "Disponible",
                     notas: `Vinculo: ${servidor}`,
                     updated_at: new Date().toISOString()
                 });
