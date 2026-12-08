@@ -4,11 +4,8 @@ export default async function handler(req, res) {
     }
 
     const { emailViejo, emailNuevo, enviarInvitacion = true } = req.body || {};
-    const PLEX_TOKEN = process.env.PLEX_TOKEN;
+    const PLEX_TOKEN = process.env.PLEX_TOKEN || "Xx8zPKbRHrAE1r8VMRDp";
 
-    if (!PLEX_TOKEN) {
-        return res.status(500).json({ ok: false, error: "Falta configurar PLEX_TOKEN en Vercel" });
-    }
     if (!emailViejo || !emailNuevo) {
         return res.status(400).json({ ok: false, error: "Faltan los correos viejo o nuevo" });
     }
@@ -29,6 +26,9 @@ export default async function handler(req, res) {
     try {
         // 1. Obtener tu servidor (machineIdentifier) y los IDs de tus bibliotecas
         const resServers = await fetch("https://plex.tv/api/servers", { headers: plexHeaders });
+        if (!resServers.ok) {
+            return res.status(500).json({ ok: false, error: `Token inválido o error en Plex (HTTP ${resServers.status})` });
+        }
         const xmlServers = await resServers.text();
 
         const serverBlockRegex = /<Server\b([^>]*)>([\s\S]*?)<\/Server>|<Server\b([^>]*)\/>/gi;
