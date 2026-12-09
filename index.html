@@ -42,7 +42,7 @@
             box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08);
         }
 
-        /* ==================== ESTILOS MEJORADOS GESTOR PLEX ==================== */
+        /* ==================== ESTILOS GESTOR PLEX ==================== */
         .matte-plex-theme {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #0d1015;
@@ -77,27 +77,29 @@
         }
 
         .backlight-sky {
-            border-color: rgba(56, 189, 248, 0.26);
+            border-color: rgba(226, 232, 240, 0.28);
         }
 
         .backlight-emerald {
-            border-color: rgba(52, 211, 153, 0.26);
+            border-color: rgba(16, 185, 129, 0.45);
+            box-shadow: 0 6px 22px rgba(16, 185, 129, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.05);
         }
 
         .backlight-yellow {
-            border-color: rgba(250, 204, 21, 0.28);
+            border-color: rgba(250, 204, 21, 0.35);
         }
 
         .backlight-rose {
-            border-color: rgba(251, 113, 133, 0.30);
+            border-color: rgba(251, 113, 133, 0.38);
         }
 
         .backlight-orange {
-            border-color: rgba(251, 146, 60, 0.32);
+            border-color: rgba(251, 146, 60, 0.40);
         }
 
         .backlight-fuchsia {
-            border-color: rgba(232, 121, 249, 0.34);
+            border-color: rgba(232, 121, 249, 0.45);
+            box-shadow: 0 6px 22px rgba(232, 121, 249, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.05);
         }
     </style>
 </head>
@@ -108,46 +110,69 @@
         <span id="toast-msg" class="truncate">Listo</span>
     </div>
 
-    <!-- MODAL CONFIRMAR BAJA EN PLEX + AVANCE AUTOMÁTICO DE CICLO -->
+    <!-- MODAL CONFIRMAR BAJA EN PLEX + RESULTADO -->
     <div id="modal-reciclar-plex" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-        <div class="matte-card backlight-rose rounded-3xl p-5 w-full max-w-sm space-y-4">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-rose-500/15 border border-rose-400/35 flex items-center justify-center shrink-0">
-                    <i class="fa-solid fa-rotate text-rose-300 text-base"></i>
+        <div id="modal-reciclar-caja" class="matte-card backlight-rose rounded-3xl p-5 w-full max-w-sm space-y-4">
+
+            <!-- Vista 1: Confirmación -->
+            <div id="modal-paso-confirmar" class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-rose-500/15 border border-rose-400/35 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-rotate text-rose-300 text-base"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-white">¿Seguro de eliminar usuario de Plex?</h3>
+                        <p id="modal-reciclar-titulo" class="text-[11px] text-amber-300 font-bold">Plex #000</p>
+                    </div>
+                </div>
+
+                <div class="matte-sub rounded-2xl p-3.5 text-xs text-slate-300 space-y-2.5">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-wider text-rose-300 font-bold">1. Se desvinculará de Plex:</span>
+                        <p id="modal-correo-viejo" class="text-white font-bold break-all mt-0.5">-</p>
+                        <p id="modal-cliente-viejo" class="text-[11px] text-slate-400">-</p>
+                    </div>
+                    <div class="pt-2.5 border-t border-white/5">
+                        <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">2. Subirá al siguiente ciclo (Libre):</span>
+                        <p id="modal-correo-nuevo" class="text-amber-200 font-bold break-all mt-0.5">-</p>
+                    </div>
+                </div>
+
+                <label class="flex items-center gap-2.5 px-1 text-xs text-slate-300 cursor-pointer select-none">
+                    <input id="chk-auto-invitar" type="checkbox" checked class="accent-amber-400 w-4 h-4 rounded cursor-pointer">
+                    <span>Enviar invitación de Plex al nuevo correo automáticamente</span>
+                </label>
+
+                <div id="modal-error-box" class="hidden rounded-xl p-3 bg-rose-500/15 border border-rose-400/40 text-xs text-rose-200"></div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" id="btn-cancelar-reciclar" onclick="cerrarModalReciclar()"
+                            class="py-2.5 px-3 rounded-xl bg-[#22262e] hover:bg-[#2b303a] border border-white/10 text-xs font-bold text-slate-200 cursor-pointer transition min-h-[42px]">
+                        Cancelar
+                    </button>
+                    <button type="button" id="btn-confirmar-reciclar" onclick="confirmarReciclajePlex()"
+                            class="py-2.5 px-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-slate-950 text-xs font-extrabold cursor-pointer transition min-h-[42px] flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-trash-can"></i> Sí, eliminar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vista 2: Éxito -->
+            <div id="modal-paso-exito" class="hidden space-y-4 text-center py-1">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center mx-auto">
+                    <i class="fa-solid fa-check text-emerald-300 text-xl"></i>
                 </div>
                 <div>
-                    <h3 class="text-sm font-extrabold text-white">¿Seguro de eliminar usuario de Plex?</h3>
-                    <p id="modal-reciclar-titulo" class="text-[11px] text-amber-300 font-bold">Plex #000</p>
+                    <h3 class="text-base font-extrabold text-white">¡Cuenta eliminada!</h3>
+                    <p id="modal-exito-subtitulo" class="text-xs text-emerald-300 font-bold mt-0.5">-</p>
                 </div>
-            </div>
-
-            <div class="matte-sub rounded-2xl p-3.5 text-xs text-slate-300 space-y-2.5">
-                <div>
-                    <span class="text-[10px] uppercase tracking-wider text-rose-300 font-bold">1. Se desvinculará de Plex:</span>
-                    <p id="modal-correo-viejo" class="text-white font-bold break-all mt-0.5">-</p>
-                    <p id="modal-cliente-viejo" class="text-[11px] text-slate-400">-</p>
-                </div>
-                <div class="pt-2.5 border-t border-white/5">
-                    <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">2. Subirá al siguiente ciclo (Libre):</span>
-                    <p id="modal-correo-nuevo" class="text-amber-200 font-bold break-all mt-0.5">-</p>
-                </div>
-            </div>
-
-            <label class="flex items-center gap-2.5 px-1 text-xs text-slate-300 cursor-pointer select-none">
-                <input id="chk-auto-invitar" type="checkbox" checked class="accent-amber-400 w-4 h-4 rounded cursor-pointer">
-                <span>Enviar invitación de Plex al nuevo correo automáticamente</span>
-            </label>
-
-            <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" id="btn-cancelar-reciclar" onclick="cerrarModalReciclar()"
-                        class="py-2.5 px-3 rounded-xl bg-[#22262e] hover:bg-[#2b303a] border border-white/10 text-xs font-bold text-slate-200 cursor-pointer transition min-h-[42px]">
-                    Cancelar
-                </button>
-                <button type="button" id="btn-confirmar-reciclar" onclick="confirmarReciclajePlex()"
-                        class="py-2.5 px-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-slate-950 text-xs font-extrabold cursor-pointer transition min-h-[42px] flex items-center justify-center gap-1.5">
-                    <i class="fa-solid fa-trash-can"></i> Sí, eliminar
+                <div id="modal-exito-detalle" class="matte-sub rounded-2xl p-3.5 text-xs text-slate-200 text-left space-y-1.5"></div>
+                <button type="button" onclick="cerrarModalReciclar()"
+                        class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold cursor-pointer transition min-h-[44px]">
+                    Aceptar
                 </button>
             </div>
+
         </div>
     </div>
 
@@ -337,8 +362,8 @@
             <button type="button" id="btn-filtro-LIBRES" onclick="setFiltro('LIBRES')"
                     class="matte-card backlight-sky rounded-2xl p-3 flex flex-col justify-between gap-2 text-left transition cursor-pointer">
                 <div class="flex items-center justify-between w-full">
-                    <span class="text-[11px] font-bold text-sky-200/90">Libres</span>
-                    <i class="fa-solid fa-circle-dot text-sky-400 text-xs"></i>
+                    <span class="text-[11px] font-bold text-slate-200">Libres</span>
+                    <i class="fa-regular fa-circle text-slate-200 text-xs"></i>
                 </div>
                 <span id="cnt-libres" class="text-xl font-extrabold text-white leading-none">-</span>
             </button>
@@ -346,7 +371,7 @@
             <button type="button" id="btn-filtro-ACTIVAS" onclick="setFiltro('ACTIVAS')"
                     class="matte-card backlight-emerald rounded-2xl p-3 flex flex-col justify-between gap-2 text-left transition cursor-pointer">
                 <div class="flex items-center justify-between w-full">
-                    <span class="text-[11px] font-bold text-emerald-200/90">Activas</span>
+                    <span class="text-[11px] font-bold text-emerald-300">Activas</span>
                     <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
                 </div>
                 <span id="cnt-activas" class="text-xl font-extrabold text-white leading-none">-</span>
@@ -389,13 +414,20 @@
             </button>
         </div>
 
-        <!-- Buscador -->
+        <!-- Buscador solo por número (1 - 100) -->
         <div class="matte-card rounded-2xl p-2.5 mb-5 flex items-center gap-2">
             <div class="relative flex-1 min-w-0">
-                <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                <input id="buscador-plex" type="text" oninput="renderizarCuentas()"
-                       placeholder="Buscar por #, correo o usuario..."
-                       class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-[#0d1015] border border-white/10 text-sm text-white placeholder-slate-500 focus:border-amber-300/60 focus:outline-none min-h-[42px]">
+                <i class="fa-solid fa-hashtag text-amber-300/80 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input id="buscador-plex" type="text" inputmode="numeric" pattern="[0-9]*"
+                       oninput="this.value = this.value.replace(/[^0-9]/g, ''); renderizarCuentas();"
+                       onkeydown="if(event.key==='Enter'){ this.blur(); renderizarCuentas(); }"
+                       placeholder="Número de cuenta (1 al 100, ej. 97)..."
+                       class="w-full pl-9 pr-9 py-2.5 rounded-xl bg-[#0d1015] border border-white/10 text-sm text-white placeholder-slate-500 focus:border-amber-300/60 focus:outline-none min-h-[42px]">
+                <button type="button" onclick="document.getElementById('buscador-plex').value=''; renderizarCuentas();"
+                        title="Limpiar búsqueda"
+                        class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs p-1 cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
             </div>
             <button type="button" id="btn-filtro-TODOS" onclick="setFiltro('TODOS')"
                     class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold shrink-0 cursor-pointer transition min-h-[42px]">
@@ -528,12 +560,12 @@
 
         function pintarFiltroActivo() {
             const activos = {
-                LIBRES: "matte-card backlight-sky bg-[#162230] ring-2 ring-sky-400/60",
-                ACTIVAS: "matte-card backlight-emerald bg-[#132620] ring-2 ring-emerald-400/60",
-                POR_EXPIRAR: "matte-card backlight-yellow bg-[#292414] ring-2 ring-yellow-400/60",
-                EXPIRADOS: "matte-card backlight-rose bg-[#2a171e] ring-2 ring-rose-400/60",
-                SIN_USO: "matte-card backlight-orange bg-[#2b1f14] ring-2 ring-orange-400/65",
-                LIBRES_USO: "matte-card backlight-fuchsia bg-[#28162c] ring-2 ring-fuchsia-400/65"
+                LIBRES: "matte-card backlight-sky bg-[#242a35] ring-2 ring-slate-200/80",
+                ACTIVAS: "matte-card backlight-emerald bg-[#102b22] ring-2 ring-emerald-400/80",
+                POR_EXPIRAR: "matte-card backlight-yellow bg-[#292414] ring-2 ring-yellow-400/70",
+                EXPIRADOS: "matte-card backlight-rose bg-[#2a171e] ring-2 ring-rose-400/70",
+                SIN_USO: "matte-card backlight-orange bg-[#2b1f14] ring-2 ring-orange-400/75",
+                LIBRES_USO: "matte-card backlight-fuchsia bg-[#28162c] ring-2 ring-fuchsia-400/75"
             };
 
             const base = {
@@ -683,9 +715,10 @@
         }
 
         function renderizarCuentas() {
-            const term = (document.getElementById("buscador-plex").value || "").trim().toLowerCase();
+            const term = (document.getElementById("buscador-plex").value || "").trim();
             const cont = document.getElementById("lista-cuentas-plex");
             const ahoraUnix = Math.floor(Date.now() / 1000);
+            const numBuscado = term ? parseInt(term, 10) : null;
 
             const filtradas = cuentasCache.filter(c => {
                 const cl = clasificarCuenta(c);
@@ -696,19 +729,14 @@
                 if (filtroActual === "SIN_USO" && !cl.sinUso) return false;
                 if (filtroActual === "LIBRES_USO" && !cl.libreConUso) return false;
 
-                if (!term) return true;
-                const numStr = String(c.numero);
-                const numPad = String(c.numero).padStart(3, "0");
-                return (
-                    numStr.includes(term) ||
-                    numPad.includes(term) ||
-                    (c.correo_actual || "").toLowerCase().includes(term) ||
-                    (c.cliente_nombre || "").toLowerCase().includes(term)
-                );
+                if (numBuscado !== null && !isNaN(numBuscado)) {
+                    return Number(c.numero) === numBuscado;
+                }
+                return true;
             });
 
             if (filtradas.length === 0) {
-                cont.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-xs">No hay cuentas en este filtro.</div>`;
+                cont.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-xs">No se encontró la cuenta ${term ? "#" + term : "en este filtro"}.</div>`;
                 return;
             }
 
@@ -723,36 +751,37 @@
                     ? formatearTiempoRelativo(ahoraUnix - ultimoUsoUnix)
                     : "Sin registro";
 
+                // Contraste alto entre LIBRE (blanco/plata sólido) y ACTIVA (verde brillante sólido)
                 let badgeTexto = "LIBRE";
-                let badgeClase = "bg-sky-400/15 text-sky-200 border-sky-300/35";
+                let badgeClase = "bg-slate-100 text-slate-950 border-white shadow-[0_0_12px_rgba(255,255,255,0.22)]";
                 let glowCard = "backlight-sky";
-                let topBar = "bg-sky-400/70";
+                let topBar = "bg-slate-200";
 
                 if (cl.esExpirado) {
                     badgeTexto = "EXPIRADA";
-                    badgeClase = "bg-rose-400/15 text-rose-200 border-rose-300/35";
+                    badgeClase = "bg-rose-500 text-slate-950 border-rose-300";
                     glowCard = "backlight-rose";
-                    topBar = "bg-rose-400/80";
+                    topBar = "bg-rose-500";
                 } else if (cl.libreConUso) {
                     badgeTexto = "LIBRE CON USO";
-                    badgeClase = "bg-fuchsia-400/20 text-fuchsia-200 border-fuchsia-300/45";
+                    badgeClase = "bg-fuchsia-500 text-slate-950 border-fuchsia-300 shadow-[0_0_12px_rgba(232,121,249,0.45)]";
                     glowCard = "backlight-fuchsia";
-                    topBar = "bg-fuchsia-400/80";
+                    topBar = "bg-fuchsia-400";
                 } else if (cl.sinUso) {
                     badgeTexto = `SIN USO +${DIAS_LIMITE_INACTIVIDAD}D`;
-                    badgeClase = "bg-orange-400/20 text-orange-200 border-orange-300/45";
+                    badgeClase = "bg-orange-400 text-slate-950 border-orange-300";
                     glowCard = "backlight-orange";
-                    topBar = "bg-orange-400/80";
+                    topBar = "bg-orange-400";
                 } else if (cl.porExpirar) {
                     badgeTexto = "POR EXPIRAR";
-                    badgeClase = "bg-yellow-400/15 text-yellow-200 border-yellow-300/35";
+                    badgeClase = "bg-yellow-400 text-slate-950 border-yellow-200";
                     glowCard = "backlight-yellow";
-                    topBar = "bg-yellow-400/80";
+                    topBar = "bg-yellow-400";
                 } else if (cl.esActiva) {
                     badgeTexto = "ACTIVA";
-                    badgeClase = "bg-emerald-400/15 text-emerald-200 border-emerald-300/35";
+                    badgeClase = "bg-emerald-500 text-slate-950 border-emerald-300 shadow-[0_0_14px_rgba(16,185,129,0.45)]";
                     glowCard = "backlight-emerald";
-                    topBar = "bg-emerald-400/75";
+                    topBar = "bg-emerald-400";
                 }
 
                 const servicioVinculado = (c.notas && c.notas.includes("Vinculo:"))
@@ -779,7 +808,7 @@
 
                 return `
                 <div class="matte-card plex-card-hover ${glowCard} rounded-2xl overflow-hidden flex flex-col justify-between w-full">
-                    <div class="h-1 w-full ${topBar}"></div>
+                    <div class="h-1.5 w-full ${topBar}"></div>
                     <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
                         <div class="space-y-3">
                             <!-- Cabecera de tarjeta -->
@@ -788,7 +817,7 @@
                                     <span class="text-sm font-extrabold text-white tracking-tight">Plex #${numPad}</span>
                                     <span class="text-[11px] px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-semibold">Ciclo ${cicloPad}</span>
                                 </div>
-                                <span class="text-[10px] tracking-wider px-2.5 py-1 rounded-full border font-extrabold ${badgeClase}">${badgeTexto}</span>
+                                <span class="text-[11px] tracking-wider px-3 py-1 rounded-full border font-black ${badgeClase}">${badgeTexto}</span>
                             </div>
 
                             <!-- Correo -->
@@ -808,7 +837,7 @@
                                     <span class="shrink-0 text-slate-300"><i class="fa-regular fa-calendar text-slate-400 mr-1"></i><b class="text-white">${venceStr}</b></span>
                                 </div>
                                 ` : `
-                                <div class="text-slate-400"><i class="fa-regular fa-circle-user mr-1.5"></i>Disponible • Sin cliente vinculado</div>
+                                <div class="text-slate-300"><i class="fa-regular fa-circle-user mr-1.5 text-slate-400"></i>Disponible • Sin cliente vinculado</div>
                                 `}
                                 <div class="flex items-center justify-between pt-1 border-t border-white/5 text-[11px]">
                                     <span class="text-slate-400"><i class="fa-solid fa-signal text-emerald-400/80 mr-1.5"></i>Última conexión</span>
@@ -932,6 +961,16 @@
             const numPad = String(c.numero).padStart(3, "0");
             const { cicloPad, nuevoCorreo } = calcularSiguienteCorreo(c);
 
+            // Resetear vistas del modal
+            const caja = document.getElementById("modal-reciclar-caja");
+            caja.classList.remove("backlight-emerald");
+            caja.classList.add("backlight-rose");
+            document.getElementById("modal-paso-confirmar").classList.remove("hidden");
+            document.getElementById("modal-paso-exito").classList.add("hidden");
+            const errBox = document.getElementById("modal-error-box");
+            errBox.classList.add("hidden");
+            errBox.textContent = "";
+
             document.getElementById("modal-reciclar-titulo").textContent = `Plex #${numPad} → pasará a Ciclo ${cicloPad}`;
             document.getElementById("modal-correo-viejo").textContent = c.correo_actual;
             document.getElementById("modal-cliente-viejo").textContent = c.cliente_nombre
@@ -962,8 +1001,10 @@
 
             const btnOk = document.getElementById("btn-confirmar-reciclar");
             const btnCancel = document.getElementById("btn-cancelar-reciclar");
+            const errBox = document.getElementById("modal-error-box");
             const htmlOriginal = btnOk.innerHTML;
 
+            errBox.classList.add("hidden");
             btnOk.disabled = true;
             btnCancel.disabled = true;
             btnOk.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Eliminando...`;
@@ -1006,36 +1047,29 @@
                     updated_at: new Date().toISOString()
                 });
 
-                cerrarModalReciclar();
-
                 const msgBaja = dataPlex.viejoEliminado
-                    ? `Se eliminó de Plex a <b>${correoViejo}</b>.`
-                    : `<b>${correoViejo}</b> ya no estaba en Amigos de Plex.`;
+                    ? `Se eliminó de Plex a <b class="text-white">${correoViejo}</b>.`
+                    : `<b class="text-white">${correoViejo}</b> ya no estaba en Amigos de Plex.`;
 
                 const msgInv = enviarInvitacion
                     ? (dataPlex.nuevoInvitado
-                        ? `Invitación enviada automáticamente a <b class="text-amber-200">${nuevoCorreo}</b>.`
+                        ? `Invitación enviada a <b class="text-amber-200">${nuevoCorreo}</b>.`
                         : `Aviso invitación: ${dataPlex.errorInvitacion || "No se pudo enviar"}`)
                     : `Sin envío de invitación automática.`;
 
-                const box = document.getElementById("aviso-accion");
-                box.classList.remove("hidden");
-                box.innerHTML = `
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="space-y-1">
-                            <p class="font-bold text-emerald-300">
-                                <i class="fa-solid fa-circle-check mr-1"></i> Plex #${numPad} reciclada a Ciclo ${cicloPad} (Libre)
-                            </p>
-                            <p class="text-slate-200">${msgBaja} ${msgInv}</p>
-                        </div>
-                        <button type="button" onclick="document.getElementById('aviso-accion').classList.add('hidden')" class="text-slate-300 hover:text-white cursor-pointer">
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
-                    </div>`;
+                // Cambiar modal a pantalla de éxito con botón Aceptar
+                const caja = document.getElementById("modal-reciclar-caja");
+                caja.classList.remove("backlight-rose");
+                caja.classList.add("backlight-emerald");
+                document.getElementById("modal-paso-confirmar").classList.add("hidden");
+                document.getElementById("modal-paso-exito").classList.remove("hidden");
+                document.getElementById("modal-exito-subtitulo").textContent = `Plex #${numPad} → Ciclo ${cicloPad} (Libre)`;
+                document.getElementById("modal-exito-detalle").innerHTML = `<p>${msgBaja}</p><p>${msgInv}</p>`;
 
-                copiarTexto(nuevoCorreo, `Ciclo ${cicloPad} listo`);
+                copiarTexto(nuevoCorreo, `Ciclo ${cicloPad} copiado`);
             } catch (err) {
-                mostrarToast(`Error: ${err.message}`);
+                errBox.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> <b>Error:</b> ${err.message}`;
+                errBox.classList.remove("hidden");
             } finally {
                 btnOk.disabled = false;
                 btnCancel.disabled = false;
