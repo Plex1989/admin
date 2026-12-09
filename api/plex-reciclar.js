@@ -7,6 +7,13 @@ const PLEX_HEADERS = {
   "X-Plex-Version": "1.0.0"
 };
 
+function normalizarEmailBase(email) {
+  return String(email || "")
+    .trim()
+    .toLowerCase()
+    .replace(/\+\d+(?=@)/, "");
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ ok: false, error: "Método no permitido" });
@@ -19,7 +26,14 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ ok: false, error: "Falta emailViejo" });
     }
 
-    const emailBuscado = String(emailViejo).trim().toLowerCase();
+    const emailBaseBuscado = normalizarEmailBase(emailViejo);
+    const emailNuevoNorm = String(emailNuevo || "").trim().toLowerCase();
+
+    const coincideFamiliaVieja = (email) => {
+      const e = String(email || "").trim().toLowerCase();
+      if (!e || e === emailNuevoNorm) return false;
+      return normalizarEmailBase(e) === emailBaseBuscado;
+    };
 
     // 1. Obtener TODOS los servidores Plex propios
     const resSrv = await fetch(`https://plex.tv/api/v2/resources?includeHttps=1&X-Plex-Token=${PLEX_TOKEN}`, {
@@ -42,8 +56,8 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    // 2. Buscar al usuario en /api/users por correo
-    let userIdEncontrado = null;
+    // 2. Buscar TODOS los usuarios de esa cuenta (original, +01, +02, +03...) en /api/users
+    const userIdsEncontrados = new Set();
     const resUsers = await fetch(`https://plex.tv/api/users?X-Plex-Token=${PLEX_TOKEN}`, {
       headers: PLEX_HEADERS
     });
@@ -54,9 +68,8 @@ module.exports = async function handler(req, res) {
       for (const tag of userTags) {
         const idMatch = tag.match(/\bid="([^"]+)"/i);
         const emailMatch = tag.match(/\bemail="([^"]+)"/i);
-        if (idMatch && emailMatch && emailMatch[1].trim().toLowerCase() === emailBuscado) {
-          userIdEncontrado = idMatch[1];
-          break;
+        if (idMatch && emailMatch && coincideFamiliaVieja(emailMatch[1])) {
+          userIdsEncontrados.add(idMatch[1]);
         }
       }
     }
@@ -64,7 +77,7 @@ module.exports = async function handler(req, res) {
     let viejoEliminado = false;
     const detallesBorrado = [];
 
-    // 3. Revocar acceso a bibliotecas en TODOS los servidores propios
+    // 3. Revocar acceso a bibliotecas en TODOS los servidores propios para cualquier ciclo viejo
     for (const srv of servidoresPropios) {
       const resShared = await fetch(
         `https://plex.tv/api/servers/${srv.clientIdentifier}/shared_servers?X-Plex-Token=${PLEX_TOKEN}`,
@@ -81,12 +94,12 @@ module.exports = async function handler(req, res) {
         const emailMatch = tag.match(/\bemail="([^"]+)"/i);
         const userIdMatch = tag.match(/\buserID="([^"]+)"/i);
 
-        const coincideEmail = emailMatch && emailMatch[1].trim().toLowerCase() === emailBuscado;
-        const coincideUserId = userIdEncontrado && userIdMatch && userIdMatch[1] === userIdEncontrado;
+        const coincideEmail = emailMatch && coincideFamiliaVieja(emailMatch[1]);
+        const coincideUserId = userIdMatch && userIdsEncontrados.has(userIdMatch[1]);
 
         if (idMatch && (coincideEmail || coincideUserId)) {
           const sharedServerId = idMatch[1];
-          if (!userIdEncontrado && userIdMatch) userIdEncontrado = userIdMatch[1];
+          if (userIdMatch) userIdsEncontrados.add(userIdMatch[1]);
 
           const resDelShare = await fetch(
             `https://plex.tv/api/servers/${srv.clientIdentifier}/shared_servers/${sharedServerId}?X-Plex-Token=${PLEX_TOKEN}`,
@@ -104,10 +117,10 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    // 4. Eliminar también de Amigos usando clients.plex.tv (API v2 usada por Plex Web) y v1
-    if (userIdEncontrado) {
+    // 4. Eliminar también de Amigos (v2 y v1) todos los IDs encontrados
+    for (const uid of userIdsEncontrados) {
       const rClientV2 = await fetch(
-        `https://clients.plex.tv/api/v2/friends/${userIdEncontrado}?X-Plex-Token=${PLEX_TOKEN}`,
+        `https://clients.plex.tv/api/v2/friends/${uid}?X-Plex-Token=${PLEX_TOKEN}`,
         {
           method: "DELETE",
           headers: { ...PLEX_HEADERS, Accept: "application/json" }
@@ -115,12 +128,12 @@ module.exports = async function handler(req, res) {
       ).catch(() => null);
 
       if (rClientV2) {
-        detallesBorrado.push(`clients_v2: HTTP ${rClientV2.status}`);
+        detallesBorrado.push(`clients_v2(${uid}): HTTP ${rClientV2.status}`);
         if (rClientV2.ok) viejoEliminado = true;
       }
 
       const rV1 = await fetch(
-        `https://plex.tv/api/friends/${userIdEncontrado}?X-Plex-Token=${PLEX_TOKEN}`,
+        `https://plex.tv/api/friends/${uid}?X-Plex-Token=${PLEX_TOKEN}`,
         {
           method: "DELETE",
           headers: PLEX_HEADERS
@@ -128,16 +141,15 @@ module.exports = async function handler(req, res) {
       ).catch(() => null);
 
       if (rV1) {
-        detallesBorrado.push(`friends_v1: HTTP ${rV1.status}`);
+        detallesBorrado.push(`friends_v1(${uid}): HTTP ${rV1.status}`);
         if (rV1.ok) viejoEliminado = true;
       }
     }
 
-    // Si el usuario existía en Plex pero falló el borrado, avisar con error en lugar de fingir éxito
-    if (userIdEncontrado && !viejoEliminado) {
+    if (userIdsEncontrados.size > 0 && !viejoEliminado) {
       return res.status(502).json({
         ok: false,
-        error: `Plex encontró a ${emailBuscado} (ID ${userIdEncontrado}) pero no dejó borrarlo (${detallesBorrado.join(", ")})`
+        error: `Plex encontró la cuenta (${emailBaseBuscado}) pero no dejó borrarla (${detallesBorrado.join(", ")})`
       });
     }
 
