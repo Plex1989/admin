@@ -19,8 +19,10 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ ok: false, error: "Falta emailViejo" });
     }
 
+    const emailBuscado = String(emailViejo).trim().toLowerCase();
+
     // 1. Obtener TODOS los servidores Plex propios
-    const resSrv = await fetch("https://plex.tv/api/v2/resources?includeHttps=1", {
+    const resSrv = await fetch(`https://plex.tv/api/v2/resources?includeHttps=1&X-Plex-Token=${PLEX_TOKEN}`, {
       headers: { ...PLEX_HEADERS, Accept: "application/json" }
     });
 
@@ -40,11 +42,9 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    const emailBuscado = String(emailViejo).trim().toLowerCase();
-
-    // 2. Buscar el userID real en /api/users usando el correo
+    // 2. Buscar al usuario en /api/users por correo
     let userIdEncontrado = null;
-    const resUsers = await fetch("https://plex.tv/api/users", {
+    const resUsers = await fetch(`https://plex.tv/api/users?X-Plex-Token=${PLEX_TOKEN}`, {
       headers: PLEX_HEADERS
     });
 
@@ -61,12 +61,13 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    // 3. Revocar acceso a bibliotecas en TODOS los servidores propios (por email o por userID)
     let viejoEliminado = false;
+    const detallesBorrado = [];
 
+    // 3. Revocar acceso a bibliotecas en TODOS los servidores propios
     for (const srv of servidoresPropios) {
       const resShared = await fetch(
-        `https://plex.tv/api/servers/${srv.clientIdentifier}/shared_servers`,
+        `https://plex.tv/api/servers/${srv.clientIdentifier}/shared_servers?X-Plex-Token=${PLEX_TOKEN}`,
         { headers: PLEX_HEADERS }
       );
 
@@ -88,13 +89,14 @@ module.exports = async function handler(req, res) {
           if (!userIdEncontrado && userIdMatch) userIdEncontrado = userIdMatch[1];
 
           const resDelShare = await fetch(
-            `https://plex.tv/api/servers/${srv.clientIdentifier}/shared_servers/${sharedServerId}`,
+            `https://plex.tv/api/servers/${srv.clientIdentifier}/shared_servers/${sharedServerId}?X-Plex-Token=${PLEX_TOKEN}`,
             {
               method: "DELETE",
               headers: PLEX_HEADERS
             }
           );
 
+          detallesBorrado.push(`shared_server(${srv.name}): HTTP ${resDelShare.status}`);
           if (resDelShare.ok) {
             viejoEliminado = true;
           }
@@ -102,19 +104,41 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    // 4. Eliminar también de Amigos (v2 y v1) si se encontró el userID
+    // 4. Eliminar también de Amigos usando clients.plex.tv (API v2 usada por Plex Web) y v1
     if (userIdEncontrado) {
-      const rV2 = await fetch(`https://plex.tv/api/v2/friends/${userIdEncontrado}`, {
-        method: "DELETE",
-        headers: { ...PLEX_HEADERS, Accept: "application/json" }
-      }).catch(() => null);
-      if (rV2 && rV2.ok) viejoEliminado = true;
+      const rClientV2 = await fetch(
+        `https://clients.plex.tv/api/v2/friends/${userIdEncontrado}?X-Plex-Token=${PLEX_TOKEN}`,
+        {
+          method: "DELETE",
+          headers: { ...PLEX_HEADERS, Accept: "application/json" }
+        }
+      ).catch(() => null);
 
-      const rV1 = await fetch(`https://plex.tv/api/friends/${userIdEncontrado}`, {
-        method: "DELETE",
-        headers: PLEX_HEADERS
-      }).catch(() => null);
-      if (rV1 && rV1.ok) viejoEliminado = true;
+      if (rClientV2) {
+        detallesBorrado.push(`clients_v2: HTTP ${rClientV2.status}`);
+        if (rClientV2.ok) viejoEliminado = true;
+      }
+
+      const rV1 = await fetch(
+        `https://plex.tv/api/friends/${userIdEncontrado}?X-Plex-Token=${PLEX_TOKEN}`,
+        {
+          method: "DELETE",
+          headers: PLEX_HEADERS
+        }
+      ).catch(() => null);
+
+      if (rV1) {
+        detallesBorrado.push(`friends_v1: HTTP ${rV1.status}`);
+        if (rV1.ok) viejoEliminado = true;
+      }
+    }
+
+    // Si el usuario existía en Plex pero falló el borrado, avisar con error en lugar de fingir éxito
+    if (userIdEncontrado && !viejoEliminado) {
+      return res.status(502).json({
+        ok: false,
+        error: `Plex encontró a ${emailBuscado} (ID ${userIdEncontrado}) pero no dejó borrarlo (${detallesBorrado.join(", ")})`
+      });
     }
 
     // 5. Enviar invitación al nuevo correo en PLEX XALAPA 2 (o el primer servidor propio)
@@ -126,7 +150,7 @@ module.exports = async function handler(req, res) {
 
     if (enviarInvitacion && emailNuevo && servidorInvitar) {
       try {
-        const resInv = await fetch("https://plex.tv/api/v2/shared_servers", {
+        const resInv = await fetch(`https://plex.tv/api/v2/shared_servers?X-Plex-Token=${PLEX_TOKEN}`, {
           method: "POST",
           headers: {
             ...PLEX_HEADERS,
