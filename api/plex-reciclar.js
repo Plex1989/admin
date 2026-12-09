@@ -41,28 +41,39 @@ module.exports = async function handler(req, res) {
     }
 
     const machineIdentifier = servidorPropio.clientIdentifier;
+    const emailBuscado = String(emailViejo).trim().toLowerCase();
 
-    // 2. Buscar al usuario viejo en la lista de amigos/compartidos y eliminarlo
+    // 2. Revocar el acceso a las bibliotecas del servidor (Manage Library Access)
     let viejoEliminado = false;
-    const resUsers = await fetch("https://plex.tv/api/users", {
-      headers: PLEX_HEADERS
-    });
+    let userIdEncontrado = null;
 
-    if (resUsers.ok) {
-      const xml = await resUsers.text();
-      const emailBuscado = String(emailViejo).trim().toLowerCase();
-      const userTags = xml.match(/<User\b[^>]*>/gi) || [];
+    const resShared = await fetch(
+      `https://plex.tv/api/servers/${machineIdentifier}/shared_servers`,
+      { headers: PLEX_HEADERS }
+    );
 
-      for (const tag of userTags) {
+    if (resShared.ok) {
+      const xmlShared = await resShared.text();
+      const sharedTags = xmlShared.match(/<SharedServer\b[^>]*>/gi) || [];
+
+      for (const tag of sharedTags) {
         const idMatch = tag.match(/\bid="([^"]+)"/i);
         const emailMatch = tag.match(/\bemail="([^"]+)"/i);
+        const userIdMatch = tag.match(/\buserID="([^"]+)"/i);
+
         if (idMatch && emailMatch && emailMatch[1].trim().toLowerCase() === emailBuscado) {
-          const userId = idMatch[1];
-          const resDel = await fetch(`https://plex.tv/api/friends/${userId}`, {
-            method: "DELETE",
-            headers: PLEX_HEADERS
-          });
-          if (resDel.ok) {
+          const sharedServerId = idMatch[1];
+          if (userIdMatch) userIdEncontrado = userIdMatch[1];
+
+          const resDelShare = await fetch(
+            `https://plex.tv/api/servers/${machineIdentifier}/shared_servers/${sharedServerId}`,
+            {
+              method: "DELETE",
+              headers: PLEX_HEADERS
+            }
+          );
+
+          if (resDelShare.ok) {
             viejoEliminado = true;
           }
           break;
@@ -70,7 +81,15 @@ module.exports = async function handler(req, res) {
       }
     }
 
-    // 3. Enviar invitación al nuevo correo (si está marcado)
+    // 3. Limpieza adicional: quitar también de Amigos si seguía ahí
+    if (userIdEncontrado) {
+      await fetch(`https://plex.tv/api/friends/${userIdEncontrado}`, {
+        method: "DELETE",
+        headers: PLEX_HEADERS
+      }).catch(() => {});
+    }
+
+    // 4. Enviar invitación al nuevo correo (si está marcado)
     let nuevoInvitado = false;
     let errorInvitacion = null;
 
