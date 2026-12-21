@@ -90,7 +90,7 @@
             box-shadow: 0 6px 22px rgba(232, 121, 249, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.05);
         }
 
-        /* ==================== ESTILOS RECIBO 3D GLASS ANCHO (4:5 WHATSAPP) ==================== */
+        /* ==================== ESTILOS RECIBO 3D GLASS ANCHO (TICKET VIP) ==================== */
         #recibo-lienzo {
             font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
             background-color: #04060a;
@@ -111,6 +111,58 @@
             transform: rotate(-6deg);
             border: 2.5px solid #10b981;
             box-shadow: 0 0 22px rgba(16, 185, 129, 0.45), inset 0 0 12px rgba(16, 185, 129, 0.18);
+        }
+        .marca-agua-recibo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-18deg);
+            font-size: 76px;
+            font-weight: 900;
+            letter-spacing: 0.18em;
+            color: rgba(255, 255, 255, 0.032);
+            pointer-events: none;
+            user-select: none;
+            white-space: nowrap;
+            z-index: 0;
+        }
+        .ticket-cut-line {
+            border-top: 2px dashed rgba(251, 191, 36, 0.28);
+        }
+        .ticket-notch {
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            background-color: #04060a;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 20;
+        }
+        .barcode-visual {
+            height: 30px;
+            width: 118px;
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(241, 245, 249, 0.85) 0px,
+                rgba(241, 245, 249, 0.85) 2px,
+                transparent 2px,
+                transparent 4px,
+                rgba(241, 245, 249, 0.85) 4px,
+                rgba(241, 245, 249, 0.85) 5px,
+                transparent 5px,
+                transparent 8px,
+                rgba(241, 245, 249, 0.85) 8px,
+                rgba(241, 245, 249, 0.85) 11px,
+                transparent 11px,
+                transparent 13px,
+                rgba(241, 245, 249, 0.85) 13px,
+                rgba(241, 245, 249, 0.85) 14px,
+                transparent 14px,
+                transparent 17px
+            );
+            opacity: 0.72;
+            border-radius: 2px;
         }
     </style>
 </head>
@@ -334,7 +386,7 @@
                                     Generador de Recibos VIP
                                 </h2>
                                 <p class="text-xs text-slate-400 font-light mt-1 max-w-lg leading-relaxed">
-                                    Formato ancho 4:5 para WhatsApp con tarjetas 3D iluminadas y expiración gigante.
+                                    Comprobante tipo ticket 3D ancho para WhatsApp con marca de agua y código de barras.
                                 </p>
                             </div>
                         </div>
@@ -457,10 +509,19 @@
                 </div>
             </div>
 
-            <!-- PANEL DERECHO: RECIBO ANCHO 4:5 (2 LOGOS ARRIBA + 1 ANCHO EN MEDIO + DATOS ABAJO) -->
+            <!-- PANEL DERECHO: RECIBO TICKET 3D ANCHO (4 ELEMENTOS DE RECIBO INTEGRADOS) -->
             <div class="lg:col-span-7 flex flex-col items-center">
                 <div class="w-full max-w-[540px]">
-                    <div id="recibo-lienzo" class="rounded-[34px] px-4 pt-4 pb-14 space-y-3.5 text-white">
+                    <div id="recibo-lienzo" class="rounded-[34px] px-4 pt-4 pb-14 space-y-3 text-white">
+
+                        <!-- 1. ENCABEZADO CLARO DE COMPROBANTE DE PAGO -->
+                        <div class="flex items-center justify-between px-3 py-1.5 rounded-2xl bg-white/[0.04] border border-amber-300/25">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-receipt text-amber-300 text-sm"></i>
+                                <span class="text-xs font-extrabold tracking-[0.18em] text-amber-200 uppercase">COMPROBANTE DE PAGO</span>
+                            </div>
+                            <span class="text-[10px] font-bold tracking-widest text-emerald-300 uppercase">● OFICIAL</span>
+                        </div>
 
                         <!-- FILA 1: 2 TARJETAS 3D LADO A LADO (JELLYFIN + EMBY) -->
                         <div class="grid grid-cols-2 gap-3.5">
@@ -483,60 +544,75 @@
                             </div>
                         </div>
 
-                        <!-- FILA 3: TARJETA 3D DATOS (ANCHA, LIMPIA Y GIGANTE) -->
-                        <div class="r3d-card rounded-[26px] p-5 border-b-[6px] border-b-emerald-900/90 space-y-4">
-                            <!-- Usuario gigante + Sello PAGADO grande -->
-                            <div class="flex items-start justify-between gap-3">
-                                <div class="min-w-0">
-                                    <div class="flex items-center gap-2 mb-1">
-                                        <span class="w-2.5 h-2.5 bg-emerald-400 rounded-full shadow-[0_0_8px_#10b981]"></span>
-                                        <span class="text-[11px] tracking-widest text-emerald-300 font-bold uppercase">SUSCRIPTOR VIP</span>
+                        <!-- 2. CORTE DE TICKET (MUESCAS LATERALES + LÍNEA PUNTEADA) -->
+                        <div class="relative py-1.5 flex items-center">
+                            <div class="ticket-notch -left-7"></div>
+                            <div class="ticket-cut-line w-full mx-1"></div>
+                            <div class="ticket-notch -right-7"></div>
+                        </div>
+
+                        <!-- FILA 3: TARJETA 3D DATOS CON MARCA DE AGUA Y CÓDIGO DE BARRAS -->
+                        <div class="r3d-card rounded-[26px] p-5 border-b-[6px] border-b-emerald-900/90 space-y-4 relative overflow-hidden">
+                            <!-- 3. MARCA DE AGUA DIAGONAL SUTIL -->
+                            <div class="marca-agua-recibo">RECIBO</div>
+
+                            <div class="relative z-10 space-y-4">
+                                <!-- Usuario gigante + Sello PAGADO grande -->
+                                <div class="flex items-start justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-2 mb-1">
+                                            <span class="w-2.5 h-2.5 bg-emerald-400 rounded-full shadow-[0_0_8px_#10b981]"></span>
+                                            <span class="text-[11px] tracking-widest text-emerald-300 font-bold uppercase">SUSCRIPTOR VIP</span>
+                                        </div>
+                                        <p id="rv-usuario" class="text-[30px] leading-tight font-extrabold text-white tracking-tight break-words">
+                                            CARLOSLEON07
+                                        </p>
+                                        <p id="rv-membresia" class="text-sm font-extrabold text-amber-300 mt-1">
+                                            1 Año + 6 MESES GRATIS
+                                        </p>
                                     </div>
-                                    <p id="rv-usuario" class="text-[30px] leading-tight font-extrabold text-white tracking-tight break-words">
-                                        CARLOSLEON07
+                                    <div class="sello-pagado rounded-2xl px-4 py-2 text-center shrink-0 bg-emerald-500/20 mt-1">
+                                        <p class="text-base font-black tracking-widest text-emerald-300 leading-none">PAGADO</p>
+                                        <p class="text-[9px] font-extrabold text-emerald-200 tracking-wider mt-1">VERIFICADO</p>
+                                    </div>
+                                </div>
+
+                                <!-- EXPIRACIÓN GIGANTE -->
+                                <div class="r3d-inner rounded-2xl p-4 text-center">
+                                    <p class="text-[11px] tracking-[0.22em] text-emerald-300 font-bold uppercase mb-1">
+                                        EXPIRA EL
                                     </p>
-                                    <p id="rv-membresia" class="text-sm font-extrabold text-amber-300 mt-1">
-                                        1 Año + 6 MESES GRATIS
+                                    <p id="rv-expira" class="text-[30px] leading-tight font-extrabold text-white tracking-tight">
+                                        20 jun 2028
+                                    </p>
+                                    <p class="text-xs text-slate-300 mt-1.5 font-medium">
+                                        <span id="rv-descripcion">Suscripción Anual Multiplataforma</span>
+                                        <span class="mx-1.5 text-slate-500">•</span>
+                                        <span id="rv-fecha-hoy" class="text-slate-400">-</span>
                                     </p>
                                 </div>
-                                <div class="sello-pagado rounded-2xl px-4 py-2 text-center shrink-0 bg-emerald-500/20 mt-1">
-                                    <p class="text-base font-black tracking-widest text-emerald-300 leading-none">PAGADO</p>
-                                    <p class="text-[9px] font-extrabold text-emerald-200 tracking-wider mt-1">VERIFICADO</p>
+
+                                <!-- TOTAL PAGADO (protagonista) -->
+                                <div class="bg-amber-400/10 border border-amber-300/30 rounded-2xl px-5 py-3.5 flex items-center justify-between gap-2">
+                                    <span class="text-sm uppercase tracking-widest font-extrabold text-amber-200">TOTAL PAGADO</span>
+                                    <span id="rv-total" class="text-2xl sm:text-3xl font-black text-amber-300 tracking-tight">$1,200.00 MXN</span>
                                 </div>
-                            </div>
 
-                            <!-- EXPIRACIÓN GIGANTE -->
-                            <div class="r3d-inner rounded-2xl p-4 text-center">
-                                <p class="text-[11px] tracking-[0.22em] text-emerald-300 font-bold uppercase mb-1">
-                                    EXPIRA EL
-                                </p>
-                                <p id="rv-expira" class="text-[30px] leading-tight font-extrabold text-white tracking-tight">
-                                    20 jun 2028
-                                </p>
-                                <p class="text-xs text-slate-300 mt-1.5 font-medium">
-                                    <span id="rv-descripcion">Suscripción Anual Multiplataforma</span>
-                                    <span class="mx-1.5 text-slate-500">•</span>
-                                    <span id="rv-fecha-hoy" class="text-slate-400">-</span>
-                                </p>
-                            </div>
-
-                            <!-- TOTAL PAGADO (protagonista) -->
-                            <div class="bg-amber-400/10 border border-amber-300/30 rounded-2xl px-5 py-3.5 flex items-center justify-between gap-2">
-                                <span class="text-sm uppercase tracking-widest font-extrabold text-amber-200">TOTAL PAGADO</span>
-                                <span id="rv-total" class="text-2xl sm:text-3xl font-black text-amber-300 tracking-tight">$1,200.00 MXN</span>
-                            </div>
-
-                            <!-- FOLIO grande y claro + WhatsApp -->
-                            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-                                <div>
-                                    <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">FOLIO</p>
-                                    <p id="rv-folio" class="text-base font-mono font-extrabold text-white tracking-wide">2026-1220-FIZ</p>
-                                </div>
-                                <div class="text-right">
-                                    <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">SOPORTE</p>
-                                    <p class="text-base font-extrabold text-emerald-300 whitespace-nowrap">
-                                        <i class="fa-brands fa-whatsapp mr-1"></i>228 497 2392
-                                    </p>
+                                <!-- 4. CÓDIGO DE BARRAS + FOLIO + WHATSAPP -->
+                                <div class="pt-3 border-t border-white/10 flex items-end justify-between gap-3">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <div class="barcode-visual shrink-0"></div>
+                                        <div class="min-w-0">
+                                            <p class="text-[9px] uppercase tracking-widest text-slate-400 font-bold">FOLIO</p>
+                                            <p id="rv-folio" class="text-sm font-mono font-extrabold text-white tracking-wide truncate">2026-1220-FIZ</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-right shrink-0">
+                                        <p class="text-[9px] uppercase tracking-widest text-slate-400 font-bold">SOPORTE</p>
+                                        <p class="text-sm font-extrabold text-emerald-300 whitespace-nowrap">
+                                            <i class="fa-brands fa-whatsapp mr-1"></i>228 497 2392
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
