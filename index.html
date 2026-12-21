@@ -90,33 +90,22 @@
             box-shadow: 0 6px 22px rgba(232, 121, 249, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.05);
         }
 
-        /* ==================== ESTILOS RECIBO VERTICAL 4 BLOQUES ==================== */
+        /* ==================== ESTILOS RECIBO 3D GLASS (IGUAL A TU MENÚ) ==================== */
         #recibo-lienzo {
             font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
-            background-color: #05080f;
-            border: 1px solid rgba(251, 191, 36, 0.4);
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+            background-color: #04060a;
             position: relative;
             overflow: hidden;
         }
-        .panel-jelly {
-            background: radial-gradient(circle at center, rgba(168, 85, 247, 0.36) 0%, rgba(11, 10, 26, 0.96) 72%);
-            border-bottom: 1px solid rgba(168, 85, 247, 0.35);
-            box-shadow: inset 0 0 36px rgba(168, 85, 247, 0.18);
+        .r3d-card {
+            background: rgba(10, 15, 26, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.08), 0 10px 26px rgba(0, 0, 0, 0.55);
         }
-        .panel-emby {
-            background: radial-gradient(circle at center, rgba(16, 185, 129, 0.32) 0%, rgba(6, 18, 22, 0.96) 72%);
-            border-bottom: 1px solid rgba(6, 182, 212, 0.35);
-            box-shadow: inset 0 0 36px rgba(6, 182, 212, 0.16);
-        }
-        .panel-plex {
-            background: radial-gradient(circle at center, rgba(245, 158, 11, 0.36) 0%, rgba(18, 14, 7, 0.96) 72%);
-            border-bottom: 1px solid rgba(245, 158, 11, 0.40);
-            box-shadow: inset 0 0 36px rgba(245, 158, 11, 0.18);
-        }
-        .panel-datos {
-            background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.12), transparent 55%),
-                        linear-gradient(180deg, #0b101b 0%, #06090f 100%);
+        .r3d-inner {
+            background: rgba(2, 6, 14, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.75);
         }
         .sello-pagado {
             transform: rotate(-6deg);
@@ -345,7 +334,7 @@
                                     Generador de Recibos VIP
                                 </h2>
                                 <p class="text-xs text-slate-400 font-light mt-1 max-w-lg leading-relaxed">
-                                    Formato vertical 4 bloques para celular: 3 logos gigantes iluminados y datos mínimos al grano.
+                                    Tarjetas 3D estilo vidrio con logos iluminados y expiración en grande para WhatsApp.
                                 </p>
                             </div>
                         </div>
@@ -468,52 +457,71 @@
                 </div>
             </div>
 
-            <!-- PANEL DERECHO: RECIBO VERTICAL 4 PARTES IGUALES (PARA CELULAR) -->
+            <!-- PANEL DERECHO: RECIBO 3D GLASS (4 TARJETAS COMO TU MENÚ PRINCIPAL) -->
             <div class="lg:col-span-7 flex flex-col items-center">
                 <div class="w-full max-w-[400px]">
-                    <div id="recibo-lienzo" class="rounded-[32px] overflow-hidden text-white flex flex-col">
+                    <div id="recibo-lienzo" class="rounded-[34px] p-4 space-y-3.5 text-white">
 
-                        <!-- 1/4: JELLYFIN GIGANTE CON LUZ -->
-                        <div class="panel-jelly h-[185px] w-full flex items-center justify-center p-6 relative">
-                            <img src="logo-jellyfin.png" alt="Jellyfin" class="h-32 w-auto object-contain filter drop-shadow-[0_0_28px_rgba(168,85,247,0.95)]">
+                        <!-- 1/4: TARJETA 3D JELLYFIN -->
+                        <div class="r3d-card rounded-[26px] p-3.5 border-b-[6px] border-b-purple-900/90">
+                            <div class="r3d-inner rounded-[18px] h-36 flex items-center justify-center p-4">
+                                <img src="logo-jellyfin.png" alt="Jellyfin" class="h-28 w-auto object-contain filter drop-shadow-[0_0_22px_rgba(168,85,247,0.85)]">
+                            </div>
                         </div>
 
-                        <!-- 2/4: EMBY GIGANTE CON LUZ -->
-                        <div class="panel-emby h-[185px] w-full flex items-center justify-center p-6 relative">
-                            <img src="logo-emby.png" alt="Emby" class="h-24 w-auto object-contain filter drop-shadow-[0_0_28px_rgba(16,185,129,0.95)]">
+                        <!-- 2/4: TARJETA 3D EMBY -->
+                        <div class="r3d-card rounded-[26px] p-3.5 border-b-[6px] border-b-cyan-900/90">
+                            <div class="r3d-inner rounded-[18px] h-36 flex items-center justify-center p-4">
+                                <img src="logo-emby.png" alt="Emby" class="h-24 w-auto object-contain filter drop-shadow-[0_0_22px_rgba(6,182,212,0.85)]">
+                            </div>
                         </div>
 
-                        <!-- 3/4: PLEX GIGANTE CON LUZ -->
-                        <div class="panel-plex h-[185px] w-full flex items-center justify-center p-6 relative">
-                            <img src="logo-plex.png" alt="Plex" class="h-24 w-auto object-contain filter drop-shadow-[0_0_28px_rgba(245,158,11,0.95)]">
+                        <!-- 3/4: TARJETA 3D PLEX -->
+                        <div class="r3d-card rounded-[26px] p-3.5 border-b-[6px] border-b-amber-900/90">
+                            <div class="r3d-inner rounded-[18px] h-36 flex items-center justify-center p-4">
+                                <img src="logo-plex.png" alt="Plex" class="h-24 w-auto object-contain filter drop-shadow-[0_0_22px_rgba(245,158,11,0.85)]">
+                            </div>
                         </div>
 
-                        <!-- 4/4: SOLO LO MÍNIMO INDISPENSABLE -->
-                        <div class="panel-datos p-5 space-y-3.5">
-                            <!-- Usuario + Sello Pagado -->
-                            <div class="flex items-center justify-between gap-3">
+                        <!-- 4/4: TARJETA 3D DATOS (USUARIO Y EXPIRACIÓN GIGANTES) -->
+                        <div class="r3d-card rounded-[26px] p-5 border-b-[6px] border-b-emerald-900/90 space-y-4">
+                            <!-- Usuario gigante + Sello Pagado -->
+                            <div class="flex items-start justify-between gap-3">
                                 <div class="min-w-0">
-                                    <div class="flex items-center gap-1.5">
-                                        <p id="rv-usuario" class="text-xl font-extrabold text-white truncate">CARLOSLEON07</p>
-                                        <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-300/40 uppercase shrink-0">VIP</span>
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="w-2.5 h-2.5 bg-emerald-400 rounded-full shadow-[0_0_8px_#10b981]"></span>
+                                        <span class="text-[11px] tracking-widest text-emerald-300 font-bold uppercase">SUSCRIPTOR VIP</span>
                                     </div>
-                                    <p id="rv-descripcion" class="text-[11px] font-semibold text-cyan-200 truncate">Suscripción Multiplataforma</p>
-                                    <p id="rv-membresia" class="text-xs font-extrabold text-amber-300 mt-0.5">1 Año + 6 MESES GRATIS</p>
+                                    <p id="rv-usuario" class="text-[26px] leading-tight font-extrabold text-white tracking-tight break-words">
+                                        CARLOSLEON07
+                                    </p>
+                                    <p id="rv-membresia" class="text-xs font-extrabold text-amber-300 mt-1">
+                                        1 Año + 6 MESES GRATIS
+                                    </p>
                                 </div>
-                                <div class="sello-pagado rounded-xl px-3 py-1.5 text-center shrink-0 bg-emerald-500/15">
-                                    <p class="text-[10px] font-black tracking-widest text-emerald-300 leading-none">PAGADO</p>
+                                <div class="sello-pagado rounded-xl px-3 py-1.5 text-center shrink-0 bg-emerald-500/15 mt-1">
+                                    <p class="text-[11px] font-black tracking-widest text-emerald-300 leading-none">PAGADO</p>
                                     <p class="text-[7px] font-bold text-emerald-200/90 tracking-wider mt-0.5">VERIFICADO</p>
                                 </div>
                             </div>
 
-                            <!-- Fechas en una línea compacta -->
-                            <div class="flex items-center justify-between text-[10px] bg-white/[0.04] border border-white/10 rounded-xl px-3 py-2">
-                                <span class="text-slate-300"><span class="text-slate-400">Fecha:</span> <b id="rv-fecha-hoy" class="text-white">-</b></span>
-                                <span class="text-emerald-300"><span class="text-emerald-200/80">Expira:</span> <b id="rv-expira" class="text-white">-</b></span>
+                            <!-- EXPIRACIÓN GIGANTE (igual de llamativa que "Jellyfin Admin (97)") -->
+                            <div class="r3d-inner rounded-2xl p-4 text-center">
+                                <p class="text-[11px] tracking-[0.2em] text-emerald-300 font-bold uppercase mb-1">
+                                    EXPIRA EL
+                                </p>
+                                <p id="rv-expira" class="text-[26px] leading-tight font-extrabold text-white tracking-tight">
+                                    20 jun 2028
+                                </p>
+                                <p class="text-[11px] text-slate-400 mt-1.5">
+                                    <span id="rv-descripcion" class="text-slate-300 font-semibold">Suscripción Anual Multiplataforma</span>
+                                    <span class="mx-1.5">•</span>
+                                    <span id="rv-fecha-hoy">-</span>
+                                </p>
                             </div>
 
-                            <!-- Desglose mínimo: Cantidad, Precio Unitario, Subtotal, IVA, Total Pagado -->
-                            <div class="bg-slate-950/70 border border-white/10 rounded-2xl p-3.5 space-y-1.5 text-[11px]">
+                            <!-- Desglose mínimo -->
+                            <div class="space-y-1.5 text-xs px-1">
                                 <div class="flex justify-between text-slate-300">
                                     <span>Cantidad</span>
                                     <span class="font-bold text-white">1</span>
@@ -530,14 +538,14 @@
                                     <span>IVA</span>
                                     <span>$0.00</span>
                                 </div>
-                                <div class="pt-2 border-t border-white/10 flex items-center justify-between">
-                                    <span class="text-[11px] uppercase tracking-wider font-extrabold text-amber-200">TOTAL PAGADO</span>
-                                    <span id="rv-total" class="text-lg font-black text-amber-300">$1,200.00 MXN</span>
+                                <div class="pt-2.5 border-t border-white/10 flex items-center justify-between">
+                                    <span class="text-xs uppercase tracking-wider font-extrabold text-amber-200">TOTAL PAGADO</span>
+                                    <span id="rv-total" class="text-xl font-black text-amber-300">$1,200.00 MXN</span>
                                 </div>
                             </div>
 
                             <!-- Folio y WhatsApp mínimos -->
-                            <div class="flex items-center justify-between text-[9px] text-slate-400 px-1">
+                            <div class="flex items-center justify-between text-[10px] text-slate-400 px-1 pt-1">
                                 <span id="rv-folio" class="font-mono">FOLIO: -</span>
                                 <span class="text-emerald-300 font-bold"><i class="fa-brands fa-whatsapp mr-1"></i>228 497 2392</span>
                             </div>
@@ -825,7 +833,7 @@
                 scale: 3,
                 useCORS: true,
                 allowTaint: true,
-                backgroundColor: "#05080f"
+                backgroundColor: "#04060a"
             });
         }
 
