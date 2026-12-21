@@ -93,12 +93,12 @@
         /* ==================== ESTILOS RECIBO VIP "WOW" ==================== */
         #recibo-lienzo {
             font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
-            background: radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.22), transparent 42%),
-                        radial-gradient(circle at 90% 15%, rgba(6, 182, 212, 0.20), transparent 40%),
-                        radial-gradient(circle at 50% 100%, rgba(168, 85, 247, 0.18), transparent 50%),
-                        linear-gradient(155deg, #090d16 0%, #0e1320 48%, #070a11 100%);
+            background: radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.20), transparent 42%),
+                        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.20), transparent 42%),
+                        radial-gradient(circle at 50% 95%, rgba(168, 85, 247, 0.22), transparent 50%),
+                        linear-gradient(160deg, #070a12 0%, #0d1220 50%, #06090f 100%);
             border: 1px solid rgba(251, 191, 36, 0.45);
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
             position: relative;
             overflow: hidden;
         }
@@ -107,10 +107,25 @@
                               linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
             background-size: 26px 26px;
         }
+        .logo-box-jelly {
+            background: radial-gradient(circle at center, rgba(168, 85, 247, 0.28) 0%, rgba(10, 14, 24, 0.92) 75%);
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            box-shadow: 0 0 24px rgba(168, 85, 247, 0.22), inset 0 2px 12px rgba(0, 0, 0, 0.65);
+        }
+        .logo-box-plex {
+            background: radial-gradient(circle at center, rgba(245, 158, 11, 0.30) 0%, rgba(10, 14, 24, 0.92) 75%);
+            border: 1px solid rgba(245, 158, 11, 0.50);
+            box-shadow: 0 0 24px rgba(245, 158, 11, 0.24), inset 0 2px 12px rgba(0, 0, 0, 0.65);
+        }
+        .logo-box-emby {
+            background: radial-gradient(circle at center, rgba(16, 185, 129, 0.26) 0%, rgba(10, 14, 24, 0.92) 75%);
+            border: 1px solid rgba(6, 182, 212, 0.45);
+            box-shadow: 0 0 24px rgba(6, 182, 212, 0.22), inset 0 2px 12px rgba(0, 0, 0, 0.65);
+        }
         .sello-pagado {
-            transform: rotate(-8deg);
+            transform: rotate(-7deg);
             border: 2px solid #10b981;
-            box-shadow: 0 0 18px rgba(16, 185, 129, 0.35), inset 0 0 10px rgba(16, 185, 129, 0.15);
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.40), inset 0 0 10px rgba(16, 185, 129, 0.15);
         }
     </style>
 </head>
@@ -316,7 +331,7 @@
                     </div>
                 </button>
 
-                <!-- NUEVA 5TA TARJETA: GENERADOR DE RECIBOS VIP -->
+                <!-- 5TA TARJETA: GENERADOR DE RECIBOS VIP -->
                 <button type="button" onclick="abrirGeneradorRecibos()"
                    class="group relative block w-full sm:col-span-2 text-left rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1 cursor-pointer">
                     <div class="absolute inset-0 bg-emerald-500/0 rounded-3xl blur-2xl group-hover:bg-emerald-500/15 transition-all duration-300"></div>
@@ -400,10 +415,10 @@
                     </div>
                 </div>
 
-                <!-- 2. Nombre en el recibo -->
+                <!-- 2. Nombre en el recibo (SIN "VIP" por default, 100% editable) -->
                 <div>
                     <label class="block text-[11px] font-bold text-slate-300 mb-1.5">2. Usuario mostrado en el recibo</label>
-                    <input id="recibo-input-usuario" type="text" value="VIP CARLOSLEON07"
+                    <input id="recibo-input-usuario" type="text" value="CARLOSLEON07"
                            oninput="actualizarVistaRecibo()"
                            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d1015] border border-white/10 text-sm font-bold text-amber-200 focus:border-amber-300/60 focus:outline-none min-h-[42px]">
                 </div>
@@ -457,63 +472,76 @@
                 </div>
             </div>
 
-            <!-- PANEL DERECHO: VISTA PREVIA DEL RECIBO VIP "WOW" -->
+            <!-- PANEL DERECHO: VISTA PREVIA DEL RECIBO VIP CON LOGOS GRANDES Y BACKLIGHT -->
             <div class="lg:col-span-7 flex flex-col items-center">
                 <div class="w-full max-w-[540px]">
-                    <div id="recibo-lienzo" class="rounded-[28px] p-6 sm:p-8 text-white">
+                    <div id="recibo-lienzo" class="rounded-[28px] p-6 sm:p-7 text-white">
                         <!-- Fondo cuadriculado sutil -->
                         <div class="absolute inset-0 recibo-grid-bg pointer-events-none"></div>
                         <!-- Barra superior metálica -->
-                        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-amber-400 via-cyan-400 to-purple-500"></div>
+                        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-purple-500 via-amber-400 to-cyan-400"></div>
 
-                        <div class="relative z-10 space-y-6">
-                            <!-- Cabecera con los 3 logos reales -->
-                            <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+                        <div class="relative z-10 space-y-5">
+                            <!-- Cabecera superior: Título + Fecha/Folio -->
+                            <div class="flex items-center justify-between gap-3">
                                 <div>
-                                    <div class="flex items-center gap-3 mb-2">
-                                        <img src="logo-jellyfin.png" alt="Jellyfin" class="h-8 w-auto object-contain">
-                                        <img src="logo-plex.png" alt="Plex" class="h-7 w-auto object-contain">
-                                        <img src="logo-emby.png" alt="Emby" class="h-8 w-auto object-contain">
-                                    </div>
-                                    <p class="text-[10px] uppercase tracking-[0.22em] text-amber-300 font-bold">
-                                        MULTIPLATAFORMA PREMIUM • 4 PANTALLAS
-                                    </p>
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-[10px] font-extrabold tracking-widest text-amber-200 uppercase">
+                                        <span class="w-1.5 h-1.5 bg-amber-300 rounded-full"></span>
+                                        COMPROBANTE DE SERVICIO
+                                    </span>
                                 </div>
                                 <div class="text-right shrink-0">
-                                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-[10px] font-extrabold tracking-widest text-amber-200 uppercase">
-                                        COMPROBANTE VIP
-                                    </span>
-                                    <p id="rv-fecha-hoy" class="text-[11px] text-slate-300 font-semibold mt-2">-</p>
+                                    <p id="rv-fecha-hoy" class="text-[11px] text-slate-200 font-bold">-</p>
                                     <p id="rv-folio" class="text-[10px] font-mono text-slate-400 mt-0.5">-</p>
                                 </div>
                             </div>
 
-                            <!-- Bloque de Usuario y Sello Pagado -->
+                            <!-- VITRINA DE 3 LOGOS GRANDES CON BACKLIGHT (como tu página principal) -->
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="logo-box-jelly rounded-2xl h-28 flex items-center justify-center p-3">
+                                    <img src="logo-jellyfin.png" alt="Jellyfin" class="h-20 w-auto object-contain filter drop-shadow-[0_0_16px_rgba(168,85,247,0.85)]">
+                                </div>
+                                <div class="logo-box-plex rounded-2xl h-28 flex items-center justify-center p-3">
+                                    <img src="logo-plex.png" alt="Plex" class="h-14 w-auto object-contain filter drop-shadow-[0_0_18px_rgba(245,158,11,0.90)]">
+                                </div>
+                                <div class="logo-box-emby rounded-2xl h-28 flex items-center justify-center p-3">
+                                    <img src="logo-emby.png" alt="Emby" class="h-14 w-auto object-contain filter drop-shadow-[0_0_16px_rgba(16,185,129,0.85)]">
+                                </div>
+                            </div>
+
+                            <p class="text-center text-[10px] uppercase tracking-[0.26em] text-slate-300/90 font-bold -mt-1">
+                                MULTIPLATAFORMA PREMIUM • 4 PANTALLAS
+                            </p>
+
+                            <!-- Bloque de Usuario (limpio sin VIP pegado, pero con badge dorado) y Sello Pagado -->
                             <div class="flex items-center justify-between gap-4 bg-white/[0.04] border border-white/10 rounded-2xl p-4">
                                 <div class="min-w-0">
-                                    <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">SUSCRIPTOR AUTORIZADO</p>
-                                    <p id="rv-usuario" class="text-xl sm:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-white to-cyan-200 truncate mt-0.5">
-                                        VIP CARLOSLEON07
+                                    <div class="flex items-center gap-2">
+                                        <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">SUSCRIPTOR</p>
+                                        <span class="text-[9px] font-black tracking-widest px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-300 border border-amber-300/35 uppercase">VIP</span>
+                                    </div>
+                                    <p id="rv-usuario" class="text-2xl sm:text-[26px] font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-white to-cyan-200 truncate mt-0.5">
+                                        CARLOSLEON07
                                     </p>
-                                    <p id="rv-membresia" class="text-xs sm:text-sm font-bold text-amber-300 mt-1">
+                                    <p id="rv-membresia" class="text-xs sm:text-sm font-bold text-amber-300 mt-0.5">
                                         1 Año + 6 MESES GRATIS
                                     </p>
                                 </div>
-                                <div class="sello-pagado rounded-xl px-3.5 py-2 text-center shrink-0 bg-emerald-500/10">
+                                <div class="sello-pagado rounded-xl px-3.5 py-2 text-center shrink-0 bg-emerald-500/15">
                                     <p class="text-[11px] font-black tracking-widest text-emerald-300 leading-none">PAGADO</p>
-                                    <p class="text-[8px] font-bold text-emerald-200/80 tracking-wider mt-0.5">VERIFICADO</p>
+                                    <p class="text-[8px] font-bold text-emerald-200/90 tracking-wider mt-0.5">VERIFICADO</p>
                                 </div>
                             </div>
 
                             <!-- Tarjeta destacada de Vigencia -->
                             <div class="grid grid-cols-2 gap-3">
-                                <div class="bg-slate-950/60 border border-white/10 rounded-2xl p-3.5">
+                                <div class="bg-slate-950/65 border border-white/10 rounded-2xl p-3.5">
                                     <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">
                                         <i class="fa-regular fa-calendar-check text-cyan-300 mr-1"></i> SERVICIO ACTIVO
                                     </p>
                                     <p id="rv-descripcion" class="text-xs font-bold text-white mt-1">Suscripción Anual Multiplataforma</p>
                                 </div>
-                                <div class="bg-emerald-500/10 border border-emerald-400/35 rounded-2xl p-3.5">
+                                <div class="bg-emerald-500/12 border border-emerald-400/40 rounded-2xl p-3.5">
                                     <p class="text-[10px] uppercase tracking-widest text-emerald-300 font-bold">
                                         <i class="fa-solid fa-shield-halved mr-1"></i> EXPIRA EL
                                     </p>
@@ -522,7 +550,7 @@
                             </div>
 
                             <!-- Tabla de Detalle -->
-                            <div class="bg-slate-950/50 border border-white/10 rounded-2xl p-4 space-y-2.5 text-xs">
+                            <div class="bg-slate-950/55 border border-white/10 rounded-2xl p-4 space-y-2 text-xs">
                                 <div class="flex justify-between text-slate-300">
                                     <span>Cantidad</span>
                                     <span class="font-bold text-white">1</span>
@@ -548,7 +576,7 @@
                             <!-- Beneficio extra (solo anual) -->
                             <div id="rv-beneficio-anual" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-cyan-500/10 border border-cyan-400/30 text-[11px] text-cyan-100">
                                 <i class="fa-solid fa-gift text-cyan-300 text-sm shrink-0"></i>
-                                <span><b>Beneficio VIP Anual:</b> Incluye uso en 4 pantallas y cuenta para descargar películas.</span>
+                                <span><b>Beneficio Anual:</b> Incluye uso en 4 pantallas y cuenta para descargar películas.</span>
                             </div>
 
                             <!-- Footer políticas -->
@@ -713,12 +741,12 @@
             return `${dia} de ${mes} del ${anio}`;
         }
 
-        function generarFolioAuto(nombreCliente = "VIP") {
+        function generarFolioAuto(nombreCliente = "CLI") {
             const hoy = new Date();
             const yyyy = hoy.getFullYear();
             const mm = String(hoy.getMonth() + 1).padStart(2, "0");
             const dd = String(hoy.getDate()).padStart(2, "0");
-            const letras = (nombreCliente || "VIP").replace(/[^a-zA-Z]/g, "").toUpperCase().slice(0, 3) || "VIP";
+            const letras = (nombreCliente || "CLI").replace(/[^a-zA-Z]/g, "").toUpperCase().slice(0, 3) || "CLI";
             return `${yyyy}-${mm}${dd}-${letras}`;
         }
 
@@ -733,7 +761,6 @@
             document.getElementById("vista-recibos").classList.remove("hidden");
             window.scrollTo({ top: 0, behavior: "smooth" });
 
-            // Poner fecha de hoy automática si está vacía
             const inputHoy = document.getElementById("recibo-input-fecha-hoy");
             if (!inputHoy.value) {
                 const hoy = new Date();
@@ -808,7 +835,8 @@
         function seleccionarClienteRecibo(nombre, venceIso) {
             document.getElementById("recibo-dropdown-clientes").classList.add("hidden");
             document.getElementById("recibo-buscar-cliente").value = nombre;
-            document.getElementById("recibo-input-usuario").value = `VIP ${nombre.toUpperCase()}`;
+            // Se coloca el nombre limpio (SIN "VIP"), 100% editable
+            document.getElementById("recibo-input-usuario").value = nombre.toUpperCase();
             if (venceIso) {
                 document.getElementById("recibo-input-expira").value = venceIso;
             }
@@ -818,7 +846,7 @@
         }
 
         function actualizarVistaRecibo() {
-            const usuario = (document.getElementById("recibo-input-usuario").value || "VIP CLIENTE").trim();
+            const usuario = (document.getElementById("recibo-input-usuario").value || "CLIENTE").trim();
             const planKey = document.getElementById("recibo-select-plan").value;
             const plan = PLANES_RECIBO[planKey] || PLANES_RECIBO["1ano_mas6"];
             const fechaHoy = document.getElementById("recibo-input-fecha-hoy").value;
@@ -853,7 +881,7 @@
                 scale: 3,
                 useCORS: true,
                 allowTaint: true,
-                backgroundColor: "#090d16"
+                backgroundColor: "#070a12"
             });
         }
 
