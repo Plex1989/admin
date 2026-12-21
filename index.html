@@ -142,29 +142,34 @@
             box-shadow: inset 0 0 6px rgba(15, 23, 42, 0.25);
         }
         .barcode-visual {
-            height: 32px;
-            width: 120px;
+            height: 40px;
+            width: 100%;
+            max-width: 260px;
             background: repeating-linear-gradient(
                 90deg,
-                rgba(241, 245, 249, 0.88) 0px,
-                rgba(241, 245, 249, 0.88) 2px,
-                transparent 2px,
-                transparent 4px,
-                rgba(241, 245, 249, 0.88) 4px,
-                rgba(241, 245, 249, 0.88) 5px,
-                transparent 5px,
+                #f8fafc 0px,
+                #f8fafc 3px,
+                transparent 3px,
+                transparent 6px,
+                #f8fafc 6px,
+                #f8fafc 8px,
                 transparent 8px,
-                rgba(241, 245, 249, 0.88) 8px,
-                rgba(241, 245, 249, 0.88) 11px,
-                transparent 11px,
-                transparent 13px,
-                rgba(241, 245, 249, 0.88) 13px,
-                rgba(241, 245, 249, 0.88) 14px,
-                transparent 14px,
-                transparent 17px
+                transparent 12px,
+                #f8fafc 12px,
+                #f8fafc 16px,
+                transparent 16px,
+                transparent 19px,
+                #f8fafc 19px,
+                #f8fafc 21px,
+                transparent 21px,
+                transparent 25px,
+                #f8fafc 25px,
+                #f8fafc 29px,
+                transparent 29px,
+                transparent 32px
             );
-            opacity: 0.78;
-            border-radius: 2px;
+            opacity: 0.95;
+            border-radius: 3px;
         }
     </style>
 </head>
@@ -511,10 +516,10 @@
                 </div>
             </div>
 
-            <!-- PANEL DERECHO: RECIBO GRIS MATE CON ENCABEZADO GRANDE Y MARCA DE AGUA GLOBAL -->
+            <!-- PANEL DERECHO: RECIBO GRIS MATE CON TIEMPO GRANDE Y CÓDIGO DE BARRAS VISIBLE -->
             <div class="lg:col-span-7 flex flex-col items-center">
                 <div class="w-full max-w-[540px]">
-                    <div id="recibo-lienzo" class="rounded-[34px] px-4 pt-5 pb-14 space-y-3 text-white relative">
+                    <div id="recibo-lienzo" class="rounded-[34px] px-4 pt-5 pb-16 space-y-3 text-white relative">
 
                         <!-- MARCA DE AGUA DIAGONAL ATRAVESANDO TODO EL RECIBO -->
                         <div class="marca-agua-global">RECIBO</div>
@@ -557,7 +562,7 @@
                             <div class="ticket-notch -right-7"></div>
                         </div>
 
-                        <!-- FILA 3: TARJETA 3D DATOS CON CÓDIGO DE BARRAS -->
+                        <!-- FILA 3: TARJETA 3D DATOS CON TIEMPO GRANDE Y CÓDIGO DE BARRAS DESTACADO -->
                         <div class="r3d-card rounded-[26px] p-5 border-b-[6px] border-b-emerald-700/90 space-y-4 relative z-10">
                             <!-- Usuario gigante + Sello PAGADO grande -->
                             <div class="flex items-start justify-between gap-3">
@@ -569,7 +574,8 @@
                                     <p id="rv-usuario" class="text-[30px] leading-tight font-extrabold text-white tracking-tight break-words">
                                         CARLOSLEON07
                                     </p>
-                                    <p id="rv-membresia" class="text-sm font-extrabold text-amber-300 mt-1">
+                                    <!-- TIEMPO / PLAN AHORA MUCHO MÁS GRANDE Y LEGIBLE EN CELULAR -->
+                                    <p id="rv-membresia" class="text-xl sm:text-[22px] leading-snug font-black text-amber-300 mt-1.5 tracking-tight">
                                         1 Año + 6 MESES GRATIS
                                     </p>
                                 </div>
@@ -600,20 +606,22 @@
                                 <span id="rv-total" class="text-2xl sm:text-3xl font-black text-amber-300 tracking-tight">$1,200.00 MXN</span>
                             </div>
 
-                            <!-- CÓDIGO DE BARRAS + FOLIO + WHATSAPP -->
-                            <div class="pt-3 border-t border-white/10 flex items-end justify-between gap-3">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <div class="barcode-visual shrink-0"></div>
-                                    <div class="min-w-0">
-                                        <p class="text-[9px] uppercase tracking-widest text-slate-400 font-bold">FOLIO</p>
-                                        <p id="rv-folio" class="text-sm font-mono font-extrabold text-white tracking-wide truncate">2026-1220-FIZ</p>
-                                    </div>
+                            <!-- CÓDIGO DE BARRAS EN SU PROPIA FILA (NO SE PIERDE EN CELULAR) -->
+                            <div class="pt-3 border-t border-white/10 space-y-3">
+                                <div class="flex flex-col items-center justify-center bg-white/[0.04] rounded-xl py-2.5 px-4 border border-white/10">
+                                    <div class="barcode-visual"></div>
                                 </div>
-                                <div class="text-right shrink-0">
-                                    <p class="text-[9px] uppercase tracking-widest text-slate-400 font-bold">SOPORTE</p>
-                                    <p class="text-sm font-extrabold text-emerald-300 whitespace-nowrap">
-                                        <i class="fa-brands fa-whatsapp mr-1"></i>228 497 2392
-                                    </p>
+                                <div class="flex items-center justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">FOLIO</p>
+                                        <p id="rv-folio" class="text-base font-mono font-extrabold text-white tracking-wide truncate">2026-1220-FIZ</p>
+                                    </div>
+                                    <div class="text-right shrink-0">
+                                        <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">SOPORTE</p>
+                                        <p class="text-base font-extrabold text-emerald-300 whitespace-nowrap">
+                                            <i class="fa-brands fa-whatsapp mr-1"></i>228 497 2392
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
