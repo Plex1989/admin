@@ -141,36 +141,6 @@
             z-index: 25;
             box-shadow: inset 0 0 6px rgba(15, 23, 42, 0.25);
         }
-        .barcode-visual {
-            height: 40px;
-            width: 100%;
-            max-width: 260px;
-            background: repeating-linear-gradient(
-                90deg,
-                #f8fafc 0px,
-                #f8fafc 3px,
-                transparent 3px,
-                transparent 6px,
-                #f8fafc 6px,
-                #f8fafc 8px,
-                transparent 8px,
-                transparent 12px,
-                #f8fafc 12px,
-                #f8fafc 16px,
-                transparent 16px,
-                transparent 19px,
-                #f8fafc 19px,
-                #f8fafc 21px,
-                transparent 21px,
-                transparent 25px,
-                #f8fafc 25px,
-                #f8fafc 29px,
-                transparent 29px,
-                transparent 32px
-            );
-            opacity: 0.95;
-            border-radius: 3px;
-        }
     </style>
 </head>
 <body id="app-body" class="home-theme text-slate-100 min-h-screen flex flex-col justify-between relative overflow-x-hidden">
@@ -393,7 +363,7 @@
                                     Generador de Recibos VIP
                                 </h2>
                                 <p class="text-xs text-slate-400 font-light mt-1 max-w-lg leading-relaxed">
-                                    Comprobante gris mate con tarjetas 3D, marca de agua global y código de barras.
+                                    Comprobante gris mate con tarjetas 3D, marca de agua global y código de barras SVG.
                                 </p>
                             </div>
                         </div>
@@ -516,7 +486,7 @@
                 </div>
             </div>
 
-            <!-- PANEL DERECHO: RECIBO GRIS MATE CON TIEMPO GRANDE Y CÓDIGO DE BARRAS VISIBLE -->
+            <!-- PANEL DERECHO: RECIBO GRIS MATE CON TIEMPO GRANDE Y CÓDIGO DE BARRAS SVG REAL -->
             <div class="lg:col-span-7 flex flex-col items-center">
                 <div class="w-full max-w-[540px]">
                     <div id="recibo-lienzo" class="rounded-[34px] px-4 pt-5 pb-16 space-y-3 text-white relative">
@@ -562,7 +532,7 @@
                             <div class="ticket-notch -right-7"></div>
                         </div>
 
-                        <!-- FILA 3: TARJETA 3D DATOS CON TIEMPO GRANDE Y CÓDIGO DE BARRAS DESTACADO -->
+                        <!-- FILA 3: TARJETA 3D DATOS CON TIEMPO GRANDE Y CÓDIGO DE BARRAS SVG -->
                         <div class="r3d-card rounded-[26px] p-5 border-b-[6px] border-b-emerald-700/90 space-y-4 relative z-10">
                             <!-- Usuario gigante + Sello PAGADO grande -->
                             <div class="flex items-start justify-between gap-3">
@@ -574,7 +544,6 @@
                                     <p id="rv-usuario" class="text-[30px] leading-tight font-extrabold text-white tracking-tight break-words">
                                         CARLOSLEON07
                                     </p>
-                                    <!-- TIEMPO / PLAN AHORA MUCHO MÁS GRANDE Y LEGIBLE EN CELULAR -->
                                     <p id="rv-membresia" class="text-xl sm:text-[22px] leading-snug font-black text-amber-300 mt-1.5 tracking-tight">
                                         1 Año + 6 MESES GRATIS
                                     </p>
@@ -606,10 +575,41 @@
                                 <span id="rv-total" class="text-2xl sm:text-3xl font-black text-amber-300 tracking-tight">$1,200.00 MXN</span>
                             </div>
 
-                            <!-- CÓDIGO DE BARRAS EN SU PROPIA FILA (NO SE PIERDE EN CELULAR) -->
+                            <!-- CÓDIGO DE BARRAS SVG REAL (100% compatible con html2canvas y WhatsApp) -->
                             <div class="pt-3 border-t border-white/10 space-y-3">
                                 <div class="flex flex-col items-center justify-center bg-white/[0.04] rounded-xl py-2.5 px-4 border border-white/10">
-                                    <div class="barcode-visual"></div>
+                                    <svg width="240" height="40" viewBox="0 0 240 40" xmlns="http://www.w3.org/2000/svg">
+                                        <rect x="0" y="0" width="4" height="40" fill="#f8fafc"/>
+                                        <rect x="8" y="0" width="2" height="40" fill="#f8fafc"/>
+                                        <rect x="14" y="0" width="6" height="40" fill="#f8fafc"/>
+                                        <rect x="24" y="0" width="2" height="40" fill="#f8fafc"/>
+                                        <rect x="30" y="0" width="4" height="40" fill="#f8fafc"/>
+                                        <rect x="38" y="0" width="8" height="40" fill="#f8fafc"/>
+                                        <rect x="50" y="0" width="2" height="40" fill="#f8fafc"/>
+                                        <rect x="56" y="0" width="5" height="40" fill="#f8fafc"/>
+                                        <rect x="65" y="0" width="3" height="40" fill="#f8fafc"/>
+                                        <rect x="72" y="0" width="6" height="40" fill="#f8fafc"/>
+                                        <rect x="82" y="0" width="2" height="40" fill="#f8fafc"/>
+                                        <rect x="88" y="0" width="4" height="40" fill="#f8fafc"/>
+                                        <rect x="96" y="0" width="7" height="40" fill="#f8fafc"/>
+                                        <rect x="107" y="0" width="3" height="40" fill="#f8fafc"/>
+                                        <rect x="114" y="0" width="2" height="40" fill="#f8fafc"/>
+                                        <rect x="120" y="0" width="6" height="40" fill="#f8fafc"/>
+                                        <rect x="130" y="0" width="4" height="40" fill="#f8fafc"/>
+                                        <rect x="138" y="0" width="2" height="40" fill="#f8fafc"/>
+                                        <rect x="144" y="0" width="8" height="40" fill="#f8fafc"/>
+                                        <rect x="156" y="0" width="3" height="40" fill="#f8fafc"/>
+                                        <rect x="163" y="0" width="5" height="40" fill="#f8fafc"/>
+                                        <rect x="172" y="0" width="2" height="40" fill="#f8fafc"/>
+                                        <rect x="178" y="0" width="6" height="40" fill="#f8fafc"/>
+                                        <rect x="188" y="0" width="3" height="40" fill="#f8fafc"/>
+                                        <rect x="195" y="0" width="7" height="40" fill="#f8fafc"/>
+                                        <rect x="206" y="0" width="2" height="40" fill="#f8fafc"/>
+                                        <rect x="212" y="0" width="4" height="40" fill="#f8fafc"/>
+                                        <rect x="220" y="0" width="6" height="40" fill="#f8fafc"/>
+                                        <rect x="230" y="0" width="3" height="40" fill="#f8fafc"/>
+                                        <rect x="236" y="0" width="4" height="40" fill="#f8fafc"/>
+                                    </svg>
                                 </div>
                                 <div class="flex items-center justify-between gap-3">
                                     <div class="min-w-0">
