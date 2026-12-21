@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pixel Studio - Centro de Mando</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -76,30 +77,40 @@
             box-shadow: 0 8px 28px rgba(245, 158, 11, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
 
-        .backlight-sky {
-            border-color: rgba(226, 232, 240, 0.28);
-        }
-
+        .backlight-sky { border-color: rgba(226, 232, 240, 0.28); }
         .backlight-emerald {
             border-color: rgba(16, 185, 129, 0.45);
             box-shadow: 0 6px 22px rgba(16, 185, 129, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.05);
         }
-
-        .backlight-yellow {
-            border-color: rgba(250, 204, 21, 0.35);
-        }
-
-        .backlight-rose {
-            border-color: rgba(251, 113, 133, 0.38);
-        }
-
-        .backlight-orange {
-            border-color: rgba(251, 146, 60, 0.40);
-        }
-
+        .backlight-yellow { border-color: rgba(250, 204, 21, 0.35); }
+        .backlight-rose { border-color: rgba(251, 113, 133, 0.38); }
+        .backlight-orange { border-color: rgba(251, 146, 60, 0.40); }
         .backlight-fuchsia {
             border-color: rgba(232, 121, 249, 0.45);
             box-shadow: 0 6px 22px rgba(232, 121, 249, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        /* ==================== ESTILOS RECIBO VIP "WOW" ==================== */
+        #recibo-lienzo {
+            font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.22), transparent 42%),
+                        radial-gradient(circle at 90% 15%, rgba(6, 182, 212, 0.20), transparent 40%),
+                        radial-gradient(circle at 50% 100%, rgba(168, 85, 247, 0.18), transparent 50%),
+                        linear-gradient(155deg, #090d16 0%, #0e1320 48%, #070a11 100%);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+            position: relative;
+            overflow: hidden;
+        }
+        .recibo-grid-bg {
+            background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 26px 26px;
+        }
+        .sello-pagado {
+            transform: rotate(-8deg);
+            border: 2px solid #10b981;
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.35), inset 0 0 10px rgba(16, 185, 129, 0.15);
         }
     </style>
 </head>
@@ -113,8 +124,6 @@
     <!-- MODAL CONFIRMAR BAJA EN PLEX + RESULTADO -->
     <div id="modal-reciclar-plex" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
         <div id="modal-reciclar-caja" class="matte-card backlight-rose rounded-3xl p-5 w-full max-w-sm space-y-4">
-
-            <!-- Vista 1: Confirmación -->
             <div id="modal-paso-confirmar" class="space-y-4">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-2xl bg-rose-500/15 border border-rose-400/35 flex items-center justify-center shrink-0">
@@ -125,7 +134,6 @@
                         <p id="modal-reciclar-titulo" class="text-[11px] text-amber-300 font-bold">Plex #000</p>
                     </div>
                 </div>
-
                 <div class="matte-sub rounded-2xl p-3.5 text-xs text-slate-300 space-y-2.5">
                     <div>
                         <span class="text-[10px] uppercase tracking-wider text-rose-300 font-bold">1. Se desvinculará de Plex:</span>
@@ -137,14 +145,11 @@
                         <p id="modal-correo-nuevo" class="text-amber-200 font-bold break-all mt-0.5">-</p>
                     </div>
                 </div>
-
                 <label class="flex items-center gap-2.5 px-1 text-xs text-slate-300 cursor-pointer select-none">
                     <input id="chk-auto-invitar" type="checkbox" checked class="accent-amber-400 w-4 h-4 rounded cursor-pointer">
                     <span>Enviar invitación de Plex al nuevo correo automáticamente</span>
                 </label>
-
                 <div id="modal-error-box" class="hidden rounded-xl p-3 bg-rose-500/15 border border-rose-400/40 text-xs text-rose-200"></div>
-
                 <div class="grid grid-cols-2 gap-2.5">
                     <button type="button" id="btn-cancelar-reciclar" onclick="cerrarModalReciclar()"
                             class="py-2.5 px-3 rounded-xl bg-[#22262e] hover:bg-[#2b303a] border border-white/10 text-xs font-bold text-slate-200 cursor-pointer transition min-h-[42px]">
@@ -156,8 +161,6 @@
                     </button>
                 </div>
             </div>
-
-            <!-- Vista 2: Éxito -->
             <div id="modal-paso-exito" class="hidden space-y-4 text-center py-1">
                 <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center mx-auto">
                     <i class="fa-solid fa-check text-emerald-300 text-xl"></i>
@@ -172,11 +175,10 @@
                     Aceptar
                 </button>
             </div>
-
         </div>
     </div>
 
-    <!-- ==================== PANEL PRINCIPAL (ORIGINAL INTACTO) ==================== -->
+    <!-- ==================== PANEL PRINCIPAL ==================== -->
     <div id="vista-inicio" class="min-h-screen flex flex-col justify-between relative">
         <div class="neon-orb w-[500px] h-[500px] bg-cyan-500 top-[-10%] left-[-10%]"></div>
         <div class="neon-orb w-[600px] h-[600px] bg-purple-600 bottom-[5%] right-[-10%]" style="animation-delay: 4s;"></div>
@@ -198,6 +200,7 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full max-w-4xl px-2">
+                <!-- Emby -->
                 <a href="http://195.201.13.183:8058/accounts" target="_blank"
                    class="group relative block rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1">
                     <div class="absolute inset-0 bg-cyan-500/0 rounded-3xl blur-2xl group-hover:bg-cyan-500/15 transition-all duration-300"></div>
@@ -226,6 +229,7 @@
                     </div>
                 </a>
 
+                <!-- Jelly 97 -->
                 <a href="http://195.201.13.183:8056/accounts" target="_blank"
                    class="group relative block rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1">
                     <div class="absolute inset-0 bg-purple-500/0 rounded-3xl blur-2xl group-hover:bg-purple-500/15 transition-all duration-300"></div>
@@ -254,6 +258,7 @@
                     </div>
                 </a>
 
+                <!-- Jelly 90 -->
                 <a href="http://195.201.13.183:8057/accounts" target="_blank"
                    class="group relative block rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1">
                     <div class="absolute inset-0 bg-pink-500/0 rounded-3xl blur-2xl group-hover:bg-pink-500/15 transition-all duration-300"></div>
@@ -282,6 +287,7 @@
                     </div>
                 </a>
 
+                <!-- Plex Admin -->
                 <button type="button" onclick="abrirGestorPlex()"
                    class="group relative block w-full text-left rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1 cursor-pointer">
                     <div class="absolute inset-0 bg-amber-500/0 rounded-3xl blur-2xl group-hover:bg-amber-500/15 transition-all duration-300"></div>
@@ -309,6 +315,34 @@
                         </div>
                     </div>
                 </button>
+
+                <!-- NUEVA 5TA TARJETA: GENERADOR DE RECIBOS VIP -->
+                <button type="button" onclick="abrirGeneradorRecibos()"
+                   class="group relative block w-full sm:col-span-2 text-left rounded-3xl transition-all duration-300 transform hover:-translate-y-2 active:translate-y-1 cursor-pointer">
+                    <div class="absolute inset-0 bg-emerald-500/0 rounded-3xl blur-2xl group-hover:bg-emerald-500/15 transition-all duration-300"></div>
+                    <div class="glass-card rounded-3xl p-6 flex flex-col sm:flex-row items-center justify-between gap-6 border-b-[6px] border-b-emerald-950 hover:border-b-emerald-400/80 transition-all duration-300">
+                        <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+                            <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-amber-500/20 via-emerald-500/15 to-cyan-500/20 border border-amber-300/35 flex items-center justify-center shadow-[0_0_25px_rgba(16,185,129,0.25)] shrink-0">
+                                <i class="fa-solid fa-file-invoice-dollar text-4xl text-amber-300 group-hover:scale-110 transition-transform duration-300"></i>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-center sm:justify-start gap-2 mb-1.5">
+                                    <span class="w-2.5 h-2.5 bg-emerald-400 rounded-full animate-pulse shadow-[0_0_8px_#10b981]"></span>
+                                    <span class="text-xs tracking-widest text-emerald-300 font-bold uppercase">AUTOMATIZADO • PUERTO 8888</span>
+                                </div>
+                                <h2 class="text-xl sm:text-2xl font-extrabold text-white group-hover:text-amber-300 transition-colors tracking-wide">
+                                    Generador de Recibos VIP
+                                </h2>
+                                <p class="text-xs text-slate-400 font-light mt-1 max-w-lg leading-relaxed">
+                                    Jala la fecha real de expiración desde el buscador de clientes, calcula el folio automático y genera un comprobante de lujo listo para copiar y pegar en WhatsApp.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="px-6 py-3 bg-emerald-500/15 border border-emerald-400/40 rounded-full text-xs tracking-wider text-emerald-200 group-hover:bg-emerald-400 group-hover:text-slate-950 transition-all duration-300 uppercase font-extrabold shadow-md shrink-0">
+                            Crear Recibo <i class="fa-solid fa-wand-magic-sparkles ml-1.5"></i>
+                        </div>
+                    </div>
+                </button>
             </div>
         </main>
 
@@ -319,10 +353,222 @@
         </footer>
     </div>
 
-    <!-- ==================== GESTOR PLEX REDISEÑADO ==================== -->
-    <section id="vista-plex" class="hidden w-full max-w-5xl mx-auto px-4 py-6 sm:py-8 flex-grow">
+    <!-- ==================== GENERADOR DE RECIBOS VIP ==================== -->
+    <section id="vista-recibos" class="hidden w-full max-w-6xl mx-auto px-4 py-6 sm:py-8 flex-grow">
+        <!-- Header -->
+        <div class="matte-card backlight-emerald rounded-3xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-receipt text-emerald-300 text-xl"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Generador de Recibos VIP</h1>
+                        <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 bg-amber-400/10 border border-amber-300/30 px-2 py-0.5 rounded-full">AUTO</span>
+                    </div>
+                    <p id="estado-recibo-8888" class="text-[11px] text-slate-400 mt-0.5">Sincronizando clientes del puerto 8888...</p>
+                </div>
+            </div>
+            <button type="button" onclick="cerrarGeneradorRecibos()"
+                    class="py-2.5 px-4 rounded-xl bg-amber-400/15 hover:bg-amber-400 text-amber-200 hover:text-slate-950 border border-amber-300/35 text-xs font-extrabold cursor-pointer transition min-h-[42px] flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-arrow-left"></i> Volver al Menú
+            </button>
+        </div>
 
-        <!-- Header compacto -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- PANEL IZQUIERDO: CONTROLES -->
+            <div class="lg:col-span-5 matte-card rounded-3xl p-5 space-y-4">
+                <h2 class="text-sm font-extrabold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-amber-300"></i> Datos del Comprobante
+                </h2>
+
+                <!-- 1. Buscador de clientes (puerto 8888) -->
+                <div class="relative zona-dropdown-recibo">
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1.5">
+                        1. Buscar cliente (escribe 2 letras, ej. <span class="text-amber-300">car</span>)
+                    </label>
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass text-amber-300/80 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input id="recibo-buscar-cliente" type="text"
+                               oninput="filtrarClientesRecibo()"
+                               onfocus="filtrarClientesRecibo()"
+                               placeholder="Ej. car, tex, gab..."
+                               class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-[#0d1015] border border-white/10 text-sm text-white placeholder-slate-500 focus:border-amber-300/60 focus:outline-none min-h-[42px]">
+                    </div>
+                    <div id="recibo-dropdown-clientes"
+                         class="hidden mt-1.5 rounded-xl bg-[#181b21] border border-amber-300/35 shadow-2xl overflow-hidden max-h-60 overflow-y-auto z-30 relative">
+                    </div>
+                </div>
+
+                <!-- 2. Nombre en el recibo -->
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1.5">2. Usuario mostrado en el recibo</label>
+                    <input id="recibo-input-usuario" type="text" value="VIP CARLOSLEON07"
+                           oninput="actualizarVistaRecibo()"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d1015] border border-white/10 text-sm font-bold text-amber-200 focus:border-amber-300/60 focus:outline-none min-h-[42px]">
+                </div>
+
+                <!-- 3. Selector de Plan / Promoción -->
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1.5">3. Plan / Promoción</label>
+                    <select id="recibo-select-plan" onchange="actualizarVistaRecibo()"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d1015] border border-white/10 text-sm text-white focus:border-amber-300/60 focus:outline-none min-h-[42px] cursor-pointer">
+                        <option value="1mes">1 Mes — $200 MXN</option>
+                        <option value="3meses">3 Meses — $500 MXN</option>
+                        <option value="3mas1">3 Meses + 1 MES GRATIS — $500 MXN</option>
+                        <option value="6meses">6 Meses — $800 MXN</option>
+                        <option value="1ano_normal">1 Año (Normal, sin promo) — $1,200 MXN</option>
+                        <option value="1ano_mas3">1 Año + 3 MESES GRATIS — $1,200 MXN</option>
+                        <option value="1ano_mas6" selected>1 Año + 6 MESES GRATIS (Nov/Dic) — $1,200 MXN</option>
+                    </select>
+                </div>
+
+                <!-- 4. Fechas -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1.5">Fecha de Emisión (Hoy)</label>
+                        <input id="recibo-input-fecha-hoy" type="date" onchange="actualizarVistaRecibo()"
+                               class="w-full px-3 py-2.5 rounded-xl bg-[#0d1015] border border-white/10 text-xs text-white focus:border-amber-300/60 focus:outline-none min-h-[42px]">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-emerald-300 mb-1.5">Fecha de Expiración (Auto 8888)</label>
+                        <input id="recibo-input-expira" type="date" onchange="actualizarVistaRecibo()"
+                               class="w-full px-3 py-2.5 rounded-xl bg-[#0d1015] border border-emerald-400/35 text-xs text-emerald-200 font-bold focus:border-emerald-400 focus:outline-none min-h-[42px]">
+                    </div>
+                </div>
+
+                <!-- 5. Folio -->
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1.5">N.° de Recibo / Folio</label>
+                    <input id="recibo-input-folio" type="text" oninput="actualizarVistaRecibo()"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d1015] border border-white/10 text-xs font-mono text-slate-200 focus:border-amber-300/60 focus:outline-none min-h-[40px]">
+                </div>
+
+                <!-- BOTONES DE ACCIÓN -->
+                <div class="pt-2 space-y-2.5">
+                    <button type="button" id="btn-copiar-recibo" onclick="copiarReciboPortapapeles()"
+                            class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-extrabold text-sm cursor-pointer transition shadow-[0_0_24px_rgba(16,185,129,0.35)] flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Copiar Imagen para WhatsApp
+                    </button>
+                    <button type="button" id="btn-descargar-recibo" onclick="descargarReciboPNG()"
+                            class="w-full py-3 px-4 rounded-2xl bg-amber-400/15 hover:bg-amber-400 text-amber-200 hover:text-slate-950 border border-amber-300/40 font-extrabold text-xs cursor-pointer transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-download"></i> Descargar PNG en Alta Calidad
+                    </button>
+                </div>
+            </div>
+
+            <!-- PANEL DERECHO: VISTA PREVIA DEL RECIBO VIP "WOW" -->
+            <div class="lg:col-span-7 flex flex-col items-center">
+                <div class="w-full max-w-[540px]">
+                    <div id="recibo-lienzo" class="rounded-[28px] p-6 sm:p-8 text-white">
+                        <!-- Fondo cuadriculado sutil -->
+                        <div class="absolute inset-0 recibo-grid-bg pointer-events-none"></div>
+                        <!-- Barra superior metálica -->
+                        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-amber-400 via-cyan-400 to-purple-500"></div>
+
+                        <div class="relative z-10 space-y-6">
+                            <!-- Cabecera con los 3 logos reales -->
+                            <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+                                <div>
+                                    <div class="flex items-center gap-3 mb-2">
+                                        <img src="logo-jellyfin.png" alt="Jellyfin" class="h-8 w-auto object-contain">
+                                        <img src="logo-plex.png" alt="Plex" class="h-7 w-auto object-contain">
+                                        <img src="logo-emby.png" alt="Emby" class="h-8 w-auto object-contain">
+                                    </div>
+                                    <p class="text-[10px] uppercase tracking-[0.22em] text-amber-300 font-bold">
+                                        MULTIPLATAFORMA PREMIUM • 4 PANTALLAS
+                                    </p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-[10px] font-extrabold tracking-widest text-amber-200 uppercase">
+                                        COMPROBANTE VIP
+                                    </span>
+                                    <p id="rv-fecha-hoy" class="text-[11px] text-slate-300 font-semibold mt-2">-</p>
+                                    <p id="rv-folio" class="text-[10px] font-mono text-slate-400 mt-0.5">-</p>
+                                </div>
+                            </div>
+
+                            <!-- Bloque de Usuario y Sello Pagado -->
+                            <div class="flex items-center justify-between gap-4 bg-white/[0.04] border border-white/10 rounded-2xl p-4">
+                                <div class="min-w-0">
+                                    <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">SUSCRIPTOR AUTORIZADO</p>
+                                    <p id="rv-usuario" class="text-xl sm:text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-white to-cyan-200 truncate mt-0.5">
+                                        VIP CARLOSLEON07
+                                    </p>
+                                    <p id="rv-membresia" class="text-xs sm:text-sm font-bold text-amber-300 mt-1">
+                                        1 Año + 6 MESES GRATIS
+                                    </p>
+                                </div>
+                                <div class="sello-pagado rounded-xl px-3.5 py-2 text-center shrink-0 bg-emerald-500/10">
+                                    <p class="text-[11px] font-black tracking-widest text-emerald-300 leading-none">PAGADO</p>
+                                    <p class="text-[8px] font-bold text-emerald-200/80 tracking-wider mt-0.5">VERIFICADO</p>
+                                </div>
+                            </div>
+
+                            <!-- Tarjeta destacada de Vigencia -->
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-slate-950/60 border border-white/10 rounded-2xl p-3.5">
+                                    <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold">
+                                        <i class="fa-regular fa-calendar-check text-cyan-300 mr-1"></i> SERVICIO ACTIVO
+                                    </p>
+                                    <p id="rv-descripcion" class="text-xs font-bold text-white mt-1">Suscripción Anual Multiplataforma</p>
+                                </div>
+                                <div class="bg-emerald-500/10 border border-emerald-400/35 rounded-2xl p-3.5">
+                                    <p class="text-[10px] uppercase tracking-widest text-emerald-300 font-bold">
+                                        <i class="fa-solid fa-shield-halved mr-1"></i> EXPIRA EL
+                                    </p>
+                                    <p id="rv-expira" class="text-sm font-extrabold text-white mt-1">-</p>
+                                </div>
+                            </div>
+
+                            <!-- Tabla de Detalle -->
+                            <div class="bg-slate-950/50 border border-white/10 rounded-2xl p-4 space-y-2.5 text-xs">
+                                <div class="flex justify-between text-slate-300">
+                                    <span>Cantidad</span>
+                                    <span class="font-bold text-white">1</span>
+                                </div>
+                                <div class="flex justify-between text-slate-300">
+                                    <span>Precio Unitario</span>
+                                    <span id="rv-precio" class="font-bold text-white">$1,200.00</span>
+                                </div>
+                                <div class="flex justify-between text-slate-300">
+                                    <span>Subtotal</span>
+                                    <span id="rv-subtotal" class="font-bold text-white">$1,200.00</span>
+                                </div>
+                                <div class="flex justify-between text-slate-400">
+                                    <span>IVA</span>
+                                    <span>$0.00</span>
+                                </div>
+                                <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                                    <span class="text-xs uppercase tracking-widest font-extrabold text-amber-200">TOTAL PAGADO</span>
+                                    <span id="rv-total" class="text-xl font-black text-amber-300 tracking-tight">$1,200.00 MXN</span>
+                                </div>
+                            </div>
+
+                            <!-- Beneficio extra (solo anual) -->
+                            <div id="rv-beneficio-anual" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-cyan-500/10 border border-cyan-400/30 text-[11px] text-cyan-100">
+                                <i class="fa-solid fa-gift text-cyan-300 text-sm shrink-0"></i>
+                                <span><b>Beneficio VIP Anual:</b> Incluye uso en 4 pantallas y cuenta para descargar películas.</span>
+                            </div>
+
+                            <!-- Footer políticas -->
+                            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-4 text-[10px] text-slate-400">
+                                <p class="leading-relaxed">
+                                    Este recibo es personal e intransferible. El servicio está sujeto a términos y condiciones. <b class="text-slate-200">¡Gracias por su preferencia!</b>
+                                </p>
+                                <div class="text-right shrink-0 text-emerald-300 font-bold whitespace-nowrap">
+                                    <i class="fa-brands fa-whatsapp mr-1"></i>228 497 2392
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GESTOR PLEX ==================== -->
+    <section id="vista-plex" class="hidden w-full max-w-5xl mx-auto px-4 py-6 sm:py-8 flex-grow">
         <div class="matte-card backlight-amber rounded-3xl p-4 sm:p-5 mb-5">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
@@ -332,9 +578,7 @@
                     <div class="min-w-0">
                         <div class="flex items-center gap-2">
                             <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">Administrador Plex</h1>
-                            <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 bg-amber-400/10 border border-amber-300/30 px-2.5 py-0.5 rounded-full">
-                                LIVE
-                            </span>
+                            <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300 bg-amber-400/10 border border-amber-300/30 px-2.5 py-0.5 rounded-full">LIVE</span>
                         </div>
                         <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-[11px] text-slate-400">
                             <span id="estado-buscador-8888">Sincronizando clientes...</span>
@@ -343,7 +587,6 @@
                         </div>
                     </div>
                 </div>
-
                 <div class="flex items-center gap-2.5 shrink-0">
                     <button type="button" onclick="cargarTodo()"
                             class="flex-1 sm:flex-none py-2.5 px-4 rounded-xl bg-[#222731] hover:bg-[#2b313e] border border-white/10 text-xs font-bold text-white cursor-pointer transition min-h-[42px] flex items-center justify-center gap-2">
@@ -357,64 +600,33 @@
             </div>
         </div>
 
-        <!-- KPIs / Filtros rápidos -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-5">
-            <button type="button" id="btn-filtro-LIBRES" onclick="setFiltro('LIBRES')"
-                    class="matte-card backlight-sky rounded-2xl p-3 flex flex-col justify-between gap-2 text-left transition cursor-pointer">
-                <div class="flex items-center justify-between w-full">
-                    <span class="text-[11px] font-bold text-slate-200">Libres</span>
-                    <i class="fa-regular fa-circle text-slate-200 text-xs"></i>
-                </div>
+            <button type="button" id="btn-filtro-LIBRES" onclick="setFiltro('LIBRES')" class="matte-card backlight-sky rounded-2xl p-3 flex flex-col justify-between gap-2 text-left transition cursor-pointer">
+                <div class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-slate-200">Libres</span><i class="fa-regular fa-circle text-slate-200 text-xs"></i></div>
                 <span id="cnt-libres" class="text-xl font-extrabold text-white leading-none">-</span>
             </button>
-
-            <button type="button" id="btn-filtro-ACTIVAS" onclick="setFiltro('ACTIVAS')"
-                    class="matte-card backlight-emerald rounded-2xl p-3 flex flex-col justify-between gap-2 text-left transition cursor-pointer">
-                <div class="flex items-center justify-between w-full">
-                    <span class="text-[11px] font-bold text-emerald-300">Activas</span>
-                    <i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i>
-                </div>
+            <button type="button" id="btn-filtro-ACTIVAS" onclick="setFiltro('ACTIVAS')" class="matte-card backlight-emerald rounded-2xl p-3 flex flex-col justify-between gap-2 text-left transition cursor-pointer">
+                <div class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-emerald-300">Activas</span><i class="fa-solid fa-circle-check text-emerald-400 text-xs"></i></div>
                 <span id="cnt-activas" class="text-xl font-extrabold text-white leading-none">-</span>
             </button>
-
-            <button type="button" id="btn-filtro-POR_EXPIRAR" onclick="setFiltro('POR_EXPIRAR')"
-                    class="matte-card backlight-yellow rounded-2xl p-3 flex flex-col justify-between gap-2 text-left transition cursor-pointer">
-                <div class="flex items-center justify-between w-full">
-                    <span class="text-[11px] font-bold text-yellow-200/90">Por expirar</span>
-                    <i class="fa-solid fa-hourglass-half text-yellow-400 text-xs"></i>
-                </div>
+            <button type="button" id="btn-filtro-POR_EXPIRAR" onclick="setFiltro('POR_EXPIRAR')" class="matte-card backlight-yellow rounded-2xl p-3 flex flex-col justify-between gap-2 text-left transition cursor-pointer">
+                <div class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-yellow-200/90">Por expirar</span><i class="fa-solid fa-hourglass-half text-yellow-400 text-xs"></i></div>
                 <span id="cnt-por-vencer" class="text-xl font-extrabold text-white leading-none">-</span>
             </button>
-
-            <button type="button" id="btn-filtro-EXPIRADOS" onclick="setFiltro('EXPIRADOS')"
-                    class="matte-card backlight-rose rounded-2xl p-3 flex flex-col justify-between gap-2 text-left transition cursor-pointer">
-                <div class="flex items-center justify-between w-full">
-                    <span class="text-[11px] font-bold text-rose-200/90">Expirados</span>
-                    <i class="fa-solid fa-circle-xmark text-rose-400 text-xs"></i>
-                </div>
+            <button type="button" id="btn-filtro-EXPIRADOS" onclick="setFiltro('EXPIRADOS')" class="matte-card backlight-rose rounded-2xl p-3 flex flex-col justify-between gap-2 text-left transition cursor-pointer">
+                <div class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-rose-200/90">Expirados</span><i class="fa-solid fa-circle-xmark text-rose-400 text-xs"></i></div>
                 <span id="cnt-expirados" class="text-xl font-extrabold text-white leading-none">-</span>
             </button>
-
-            <button type="button" id="btn-filtro-SIN_USO" onclick="setFiltro('SIN_USO')"
-                    class="matte-card backlight-orange rounded-2xl p-3 flex flex-col justify-between gap-2 text-left transition cursor-pointer">
-                <div class="flex items-center justify-between w-full">
-                    <span class="text-[11px] font-bold text-orange-200/90">Sin uso +15d</span>
-                    <i class="fa-solid fa-clock-rotate-left text-orange-400 text-xs"></i>
-                </div>
+            <button type="button" id="btn-filtro-SIN_USO" onclick="setFiltro('SIN_USO')" class="matte-card backlight-orange rounded-2xl p-3 flex flex-col justify-between gap-2 text-left transition cursor-pointer">
+                <div class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-orange-200/90">Sin uso +15d</span><i class="fa-solid fa-clock-rotate-left text-orange-400 text-xs"></i></div>
                 <span id="cnt-sin-uso" class="text-xl font-extrabold text-white leading-none">-</span>
             </button>
-
-            <button type="button" id="btn-filtro-LIBRES_USO" onclick="setFiltro('LIBRES_USO')"
-                    class="matte-card backlight-fuchsia rounded-2xl p-3 flex flex-col justify-between gap-2 text-left transition cursor-pointer">
-                <div class="flex items-center justify-between w-full">
-                    <span class="text-[11px] font-bold text-fuchsia-200/90">Libres c/uso</span>
-                    <i class="fa-solid fa-user-secret text-fuchsia-400 text-xs"></i>
-                </div>
+            <button type="button" id="btn-filtro-LIBRES_USO" onclick="setFiltro('LIBRES_USO')" class="matte-card backlight-fuchsia rounded-2xl p-3 flex flex-col justify-between gap-2 text-left transition cursor-pointer">
+                <div class="flex items-center justify-between w-full"><span class="text-[11px] font-bold text-fuchsia-200/90">Libres c/uso</span><i class="fa-solid fa-user-secret text-fuchsia-400 text-xs"></i></div>
                 <span id="cnt-libres-uso" class="text-xl font-extrabold text-white leading-none">-</span>
             </button>
         </div>
 
-        <!-- Buscador solo por número (1 - 100) -->
         <div class="matte-card rounded-2xl p-2.5 mb-5 flex items-center gap-2">
             <div class="relative flex-1 min-w-0">
                 <i class="fa-solid fa-hashtag text-amber-300/80 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
@@ -423,8 +635,7 @@
                        onkeydown="if(event.key==='Enter'){ this.blur(); renderizarCuentas(); }"
                        placeholder="Número de cuenta (1 al 100, ej. 97)..."
                        class="w-full pl-9 pr-9 py-2.5 rounded-xl bg-[#0d1015] border border-white/10 text-sm text-white placeholder-slate-500 focus:border-amber-300/60 focus:outline-none min-h-[42px]">
-                <button type="button" onclick="document.getElementById('buscador-plex').value=''; renderizarCuentas();"
-                        title="Limpiar búsqueda"
+                <button type="button" onclick="document.getElementById('buscador-plex').value=''; renderizarCuentas();" title="Limpiar búsqueda"
                         class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs p-1 cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
@@ -436,8 +647,6 @@
         </div>
 
         <div id="aviso-accion" class="hidden mb-5 p-4 rounded-2xl matte-card backlight-amber text-xs text-slate-100"></div>
-
-        <!-- Grid de cuentas (1 col móvil, 2 cols escritorio) -->
         <div id="lista-cuentas-plex" class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="col-span-full text-center py-12 text-slate-400 text-xs">Cargando cuentas...</div>
         </div>
@@ -454,10 +663,25 @@
         let dropdownAbiertoNum = null;
         let cuentaAReciclar = null;
 
+        // ==================== PLANES Y PRECIOS PARA RECIBOS ====================
+        const PLANES_RECIBO = {
+            "1mes":        { label: "1 Mes",                       desc: "Suscripción Mensual Multiplataforma",    precio: 200,  anual: false },
+            "3meses":      { label: "3 Meses",                     desc: "Suscripción Trimestral Multiplataforma", precio: 500,  anual: false },
+            "3mas1":       { label: "3 Meses + 1 MES GRATIS",      desc: "Suscripción Trimestral Promo 3+1",       precio: 500,  anual: false },
+            "6meses":      { label: "6 Meses",                     desc: "Suscripción Semestral Multiplataforma",  precio: 800,  anual: false },
+            "1ano_normal": { label: "1 Año",                       desc: "Suscripción Anual Multiplataforma",      precio: 1200, anual: true  },
+            "1ano_mas3":   { label: "1 Año + 3 MESES GRATIS",      desc: "Suscripción Anual Promo 12+3",           precio: 1200, anual: true  },
+            "1ano_mas6":   { label: "1 Año + 6 MESES GRATIS",      desc: "Suscripción Anual Multiplataforma",      precio: 1200, anual: true  }
+        };
+
         document.addEventListener("click", (ev) => {
             if (!ev.target.closest(".zona-dropdown")) {
                 document.querySelectorAll("[id^='dropdown-cliente-']").forEach(el => el.classList.add("hidden"));
                 dropdownAbiertoNum = null;
+            }
+            if (!ev.target.closest(".zona-dropdown-recibo")) {
+                const dr = document.getElementById("recibo-dropdown-clientes");
+                if (dr) dr.classList.add("hidden");
             }
         });
 
@@ -470,7 +694,7 @@
             window._toastTimer = setTimeout(() => {
                 toast.classList.add("hidden");
                 toast.classList.remove("flex");
-            }, 2600);
+            }, 2800);
         }
 
         function copiarTexto(texto, etiqueta = "Copiado") {
@@ -478,6 +702,201 @@
             mostrarToast(`${etiqueta}: ${texto}`);
         }
 
+        function formatearFechaLargaES(isoDate) {
+            if (!isoDate) return "Sin fecha";
+            const partes = isoDate.slice(0, 10).split("-");
+            if (partes.length !== 3) return isoDate;
+            const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+            const anio = partes[0];
+            const mes = meses[parseInt(partes[1], 10) - 1] || "";
+            const dia = parseInt(partes[2], 10);
+            return `${dia} de ${mes} del ${anio}`;
+        }
+
+        function generarFolioAuto(nombreCliente = "VIP") {
+            const hoy = new Date();
+            const yyyy = hoy.getFullYear();
+            const mm = String(hoy.getMonth() + 1).padStart(2, "0");
+            const dd = String(hoy.getDate()).padStart(2, "0");
+            const letras = (nombreCliente || "VIP").replace(/[^a-zA-Z]/g, "").toUpperCase().slice(0, 3) || "VIP";
+            return `${yyyy}-${mm}${dd}-${letras}`;
+        }
+
+        // ==================== FUNCIONES GENERADOR DE RECIBOS ====================
+        function abrirGeneradorRecibos() {
+            const body = document.getElementById("app-body");
+            body.classList.remove("home-theme");
+            body.classList.add("matte-plex-theme");
+
+            document.getElementById("vista-inicio").classList.add("hidden");
+            document.getElementById("vista-plex").classList.add("hidden");
+            document.getElementById("vista-recibos").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+
+            // Poner fecha de hoy automática si está vacía
+            const inputHoy = document.getElementById("recibo-input-fecha-hoy");
+            if (!inputHoy.value) {
+                const hoy = new Date();
+                const isoHoy = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, "0")}-${String(hoy.getDate()).padStart(2, "0")}`;
+                inputHoy.value = isoHoy;
+            }
+            const inputFolio = document.getElementById("recibo-input-folio");
+            if (!inputFolio.value) {
+                inputFolio.value = generarFolioAuto(document.getElementById("recibo-input-usuario").value);
+            }
+
+            actualizarVistaRecibo();
+            cargarClientesBuscador().then(() => {
+                const est = document.getElementById("estado-recibo-8888");
+                if (est) {
+                    est.innerHTML = clientesBuscadorCache.length > 0
+                        ? `<span class="text-emerald-300 font-semibold">● ${clientesBuscadorCache.length} clientes listos desde puerto 8888</span>`
+                        : `<span class="text-rose-300">Sin conexión con puerto 8888 (puedes llenar manual)</span>`;
+                }
+            });
+        }
+
+        function cerrarGeneradorRecibos() {
+            const body = document.getElementById("app-body");
+            body.classList.remove("matte-plex-theme");
+            body.classList.add("home-theme");
+
+            document.getElementById("vista-recibos").classList.add("hidden");
+            document.getElementById("vista-inicio").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function filtrarClientesRecibo() {
+            const input = document.getElementById("recibo-buscar-cliente");
+            const box = document.getElementById("recibo-dropdown-clientes");
+            const q = (input.value || "").trim().toLowerCase();
+
+            if (q.length < 2) {
+                box.classList.add("hidden");
+                return;
+            }
+
+            const coincidencias = clientesBuscadorCache
+                .filter(cli =>
+                    (cli.nombre || "").toLowerCase().includes(q) ||
+                    (cli.servidor || "").toLowerCase().includes(q)
+                )
+                .slice(0, 12);
+
+            box.classList.remove("hidden");
+            if (coincidencias.length === 0) {
+                box.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400">Sin coincidencias en puerto 8888</div>`;
+                return;
+            }
+
+            box.innerHTML = coincidencias.map(cli => {
+                const vence = (cli.fecha && cli.fecha !== "Sin fecha") ? cli.fecha.slice(0, 10) : "";
+                const srv = cli.servidor || "General";
+                return `
+                <button type="button"
+                        onclick="seleccionarClienteRecibo('${(cli.nombre || "").replace(/'/g, "\\'")}', '${vence}')"
+                        class="w-full text-left px-3 py-2.5 hover:bg-[#242933] border-b border-white/5 last:border-b-0 flex items-center justify-between gap-2 cursor-pointer transition">
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-white truncate">${cli.nombre}</div>
+                        <div class="text-[11px] text-slate-400 truncate">${srv}</div>
+                    </div>
+                    <span class="text-[11px] font-bold text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-lg border border-emerald-400/30 shrink-0">${vence || "Sin fecha"}</span>
+                </button>`;
+            }).join("");
+        }
+
+        function seleccionarClienteRecibo(nombre, venceIso) {
+            document.getElementById("recibo-dropdown-clientes").classList.add("hidden");
+            document.getElementById("recibo-buscar-cliente").value = nombre;
+            document.getElementById("recibo-input-usuario").value = `VIP ${nombre.toUpperCase()}`;
+            if (venceIso) {
+                document.getElementById("recibo-input-expira").value = venceIso;
+            }
+            document.getElementById("recibo-input-folio").value = generarFolioAuto(nombre);
+            actualizarVistaRecibo();
+            mostrarToast(`Datos jalados de ${nombre}`);
+        }
+
+        function actualizarVistaRecibo() {
+            const usuario = (document.getElementById("recibo-input-usuario").value || "VIP CLIENTE").trim();
+            const planKey = document.getElementById("recibo-select-plan").value;
+            const plan = PLANES_RECIBO[planKey] || PLANES_RECIBO["1ano_mas6"];
+            const fechaHoy = document.getElementById("recibo-input-fecha-hoy").value;
+            const fechaExp = document.getElementById("recibo-input-expira").value;
+            const folio = document.getElementById("recibo-input-folio").value || generarFolioAuto(usuario);
+
+            const precioFmt = `$${plan.precio.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+            document.getElementById("rv-usuario").textContent = usuario;
+            document.getElementById("rv-membresia").textContent = plan.label;
+            document.getElementById("rv-descripcion").textContent = plan.desc;
+            document.getElementById("rv-precio").textContent = precioFmt;
+            document.getElementById("rv-subtotal").textContent = precioFmt;
+            document.getElementById("rv-total").textContent = `${precioFmt} MXN`;
+            document.getElementById("rv-fecha-hoy").textContent = formatearFechaLargaES(fechaHoy);
+            document.getElementById("rv-expira").textContent = fechaExp ? formatearFechaLargaES(fechaExp) : "Pendiente";
+            document.getElementById("rv-folio").textContent = `FOLIO: ${folio}`;
+
+            const boxAnual = document.getElementById("rv-beneficio-anual");
+            if (plan.anual) {
+                boxAnual.classList.remove("hidden");
+                boxAnual.classList.add("flex");
+            } else {
+                boxAnual.classList.add("hidden");
+                boxAnual.classList.remove("flex");
+            }
+        }
+
+        async function generarCanvasRecibo() {
+            const el = document.getElementById("recibo-lienzo");
+            return await html2canvas(el, {
+                scale: 3,
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: "#090d16"
+            });
+        }
+
+        async function copiarReciboPortapapeles() {
+            const btn = document.getElementById("btn-copiar-recibo");
+            const original = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generando imagen...`;
+            try {
+                const canvas = await generarCanvasRecibo();
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+                await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+                mostrarToast("¡Imagen copiada! Pégala en WhatsApp con Ctrl+V");
+            } catch (e) {
+                mostrarToast("No se pudo copiar automático; usa Descargar PNG");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = original;
+            }
+        }
+
+        async function descargarReciboPNG() {
+            const btn = document.getElementById("btn-descargar-recibo");
+            const original = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Descargando...`;
+            try {
+                const canvas = await generarCanvasRecibo();
+                const folio = (document.getElementById("recibo-input-folio").value || "recibo").replace(/[^a-zA-Z0-9_-]/g, "");
+                const link = document.createElement("a");
+                link.download = `Recibo_${folio}.png`;
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+                mostrarToast("Recibo PNG descargado en HD");
+            } catch (e) {
+                mostrarToast("Error al generar PNG");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = original;
+            }
+        }
+
+        // ==================== FUNCIONES GESTOR PLEX (INTACTAS) ====================
         function formatearTiempoRelativo(segundosTranscurridos) {
             if (segundosTranscurridos < 120) return "hace unos instantes";
             const horas = Math.floor(segundosTranscurridos / 3600);
@@ -491,8 +910,8 @@
             const body = document.getElementById("app-body");
             body.classList.remove("home-theme");
             body.classList.add("matte-plex-theme");
-
             document.getElementById("vista-inicio").classList.add("hidden");
+            document.getElementById("vista-recibos").classList.add("hidden");
             document.getElementById("vista-plex").classList.remove("hidden");
             window.scrollTo({ top: 0, behavior: "smooth" });
             if (cuentasCache.length === 0) {
@@ -508,7 +927,6 @@
             const body = document.getElementById("app-body");
             body.classList.remove("matte-plex-theme");
             body.classList.add("home-theme");
-
             document.getElementById("vista-plex").classList.add("hidden");
             document.getElementById("vista-inicio").classList.remove("hidden");
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -567,7 +985,6 @@
                 SIN_USO: "matte-card backlight-orange bg-[#2b1f14] ring-2 ring-orange-400/75",
                 LIBRES_USO: "matte-card backlight-fuchsia bg-[#28162c] ring-2 ring-fuchsia-400/75"
             };
-
             const base = {
                 LIBRES: "matte-card backlight-sky hover:bg-[#1a2029]",
                 ACTIVAS: "matte-card backlight-emerald hover:bg-[#1a2029]",
@@ -576,18 +993,14 @@
                 SIN_USO: "matte-card backlight-orange hover:bg-[#1a2029]",
                 LIBRES_USO: "matte-card backlight-fuchsia hover:bg-[#1a2029]"
             };
-
             ["LIBRES", "ACTIVAS", "POR_EXPIRAR", "EXPIRADOS", "SIN_USO", "LIBRES_USO"].forEach(key => {
                 const el = document.getElementById(`btn-filtro-${key}`);
                 el.className = `rounded-2xl p-3 flex flex-col justify-between gap-2 text-left transition cursor-pointer ${filtroActual === key ? activos[key] : base[key]}`;
             });
-
             const btnTodos = document.getElementById("btn-filtro-TODOS");
-            if (filtroActual === "TODOS") {
-                btnTodos.className = "px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold shrink-0 cursor-pointer transition min-h-[42px]";
-            } else {
-                btnTodos.className = "px-4 py-2.5 rounded-xl bg-[#222731] hover:bg-[#2b313e] border border-white/10 text-amber-200 text-xs font-bold shrink-0 cursor-pointer transition min-h-[42px]";
-            }
+            btnTodos.className = filtroActual === "TODOS"
+                ? "px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-extrabold shrink-0 cursor-pointer transition min-h-[42px]"
+                : "px-4 py-2.5 rounded-xl bg-[#222731] hover:bg-[#2b313e] border border-white/10 text-amber-200 text-xs font-bold shrink-0 cursor-pointer transition min-h-[42px]";
         }
 
         function setFiltro(filtro) {
@@ -602,16 +1015,9 @@
             if (!notas) return { alertaSinUso, alertaLibreUso };
             const partes = notas.split("|").map(p => p.trim());
             for (const p of partes) {
-                if (p.startsWith("Inactivo:")) {
-                    const dias = p.replace("Inactivo:", "").trim();
-                    alertaSinUso = `${dias} sin actividad en Plex (+${DIAS_LIMITE_INACTIVIDAD}d)`;
-                } else if (p.startsWith("NuncaUsado:")) {
-                    const dias = p.replace("NuncaUsado:", "").trim();
-                    alertaSinUso = `Sin actividad registrada (${dias})`;
-                } else if (p.startsWith("LibreConUso:")) {
-                    const cuando = p.replace("LibreConUso:", "").trim();
-                    alertaLibreUso = `Cuenta libre con tráfico (${cuando})`;
-                }
+                if (p.startsWith("Inactivo:")) alertaSinUso = `${p.replace("Inactivo:", "").trim()} sin actividad en Plex (+${DIAS_LIMITE_INACTIVIDAD}d)`;
+                else if (p.startsWith("NuncaUsado:")) alertaSinUso = `Sin actividad registrada (${p.replace("NuncaUsado:", "").trim()})`;
+                else if (p.startsWith("LibreConUso:")) alertaLibreUso = `Cuenta libre con tráfico (${p.replace("LibreConUso:", "").trim()})`;
             }
             return { alertaSinUso, alertaLibreUso };
         }
@@ -621,17 +1027,12 @@
             const ahora = new Date();
             const expDate = c.fecha_expiracion ? new Date(c.fecha_expiracion) : null;
             const diasRestantes = expDate ? (expDate - ahora) / (1000 * 60 * 60 * 24) : null;
-
             const esExpirado = !sinVinculoOFecha && (c.estado === "Baja" || c.estado === "Vencido" || (expDate && diasRestantes <= 0));
             const porExpirar = !sinVinculoOFecha && !esExpirado && expDate && diasRestantes > 0 && diasRestantes <= 7;
             const esLibre = sinVinculoOFecha && c.estado !== "Baja" && c.estado !== "Vencido";
             const esActiva = !esLibre && !esExpirado && c.estado === "Activo";
-
             const { alertaSinUso, alertaLibreUso } = extraerAlertasNotas(c.notas);
-            const sinUso = esActiva && Boolean(alertaSinUso);
-            const libreConUso = esLibre && Boolean(alertaLibreUso);
-
-            return { esLibre, esActiva, porExpirar, esExpirado, sinUso, alertaSinUso, libreConUso, alertaLibreUso };
+            return { esLibre, esActiva, porExpirar, esExpirado, sinUso: esActiva && Boolean(alertaSinUso), alertaSinUso, libreConUso: esLibre && Boolean(alertaLibreUso), alertaLibreUso };
         }
 
         function actualizarContadores() {
@@ -656,13 +1057,9 @@
         async function cargarCuentasPlex() {
             const cont = document.getElementById("lista-cuentas-plex");
             cont.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-xs">Cargando cuentas...</div>`;
-
             try {
                 const res = await fetch(`${SB_URL}/rest/v1/cuentas_plex?select=*&order=numero.asc`, {
-                    headers: {
-                        "apikey": SB_PUB_KEY,
-                        "Authorization": `Bearer ${SB_PUB_KEY}`
-                    }
+                    headers: { "apikey": SB_PUB_KEY, "Authorization": `Bearer ${SB_PUB_KEY}` }
                 });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 cuentasCache = await res.json();
@@ -670,9 +1067,7 @@
                 pintarFiltroActivo();
                 renderizarCuentas();
             } catch (err) {
-                cont.innerHTML = `<div class="col-span-full p-4 rounded-2xl matte-card backlight-rose text-rose-200 text-xs">
-                    Error al cargar (${err.message}).
-                </div>`;
+                cont.innerHTML = `<div class="col-span-full p-4 rounded-2xl matte-card backlight-rose text-rose-200 text-xs">Error al cargar (${err.message}).</div>`;
             }
         }
 
@@ -684,26 +1079,19 @@
             const input = document.getElementById(`buscar-cliente-${numero}`);
             const box = document.getElementById(`dropdown-cliente-${numero}`);
             const q = (input.value || "").trim().toLowerCase();
-
-            const coincidencias = clientesBuscadorCache
-                .filter(cli =>
-                    (cli.nombre || "").toLowerCase().includes(q) ||
-                    (cli.servidor || "").toLowerCase().includes(q)
-                )
-                .slice(0, 10);
-
+            const coincidencias = clientesBuscadorCache.filter(cli =>
+                (cli.nombre || "").toLowerCase().includes(q) || (cli.servidor || "").toLowerCase().includes(q)
+            ).slice(0, 10);
             box.classList.remove("hidden");
             if (coincidencias.length === 0) {
                 box.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400">Sin coincidencias</div>`;
                 return;
             }
-
             box.innerHTML = coincidencias.map(cli => {
                 const vence = (cli.fecha && cli.fecha !== "Sin fecha") ? cli.fecha.slice(0, 10) : "Sin fecha";
                 const srv = cli.servidor || "General";
                 return `
-                <button type="button"
-                        onclick="vincularCliente(${numero}, '${(cli.nombre || "").replace(/'/g, "\\'")}', '${srv.replace(/'/g, "\\'")}', '${vence}')"
+                <button type="button" onclick="vincularCliente(${numero}, '${(cli.nombre || "").replace(/'/g, "\\'")}', '${srv.replace(/'/g, "\\'")}', '${vence}')"
                         class="w-full text-left px-3 py-2.5 hover:bg-[#242933] border-b border-white/5 last:border-b-0 flex items-center justify-between gap-2 cursor-pointer transition">
                     <div class="min-w-0">
                         <div class="text-xs font-bold text-white truncate">${cli.nombre}</div>
@@ -719,7 +1107,6 @@
             const cont = document.getElementById("lista-cuentas-plex");
             const ahoraUnix = Math.floor(Date.now() / 1000);
             const numBuscado = term ? parseInt(term, 10) : null;
-
             const filtradas = cuentasCache.filter(c => {
                 const cl = clasificarCuenta(c);
                 if (filtroActual === "LIBRES" && !cl.esLibre) return false;
@@ -728,157 +1115,59 @@
                 if (filtroActual === "EXPIRADOS" && !cl.esExpirado) return false;
                 if (filtroActual === "SIN_USO" && !cl.sinUso) return false;
                 if (filtroActual === "LIBRES_USO" && !cl.libreConUso) return false;
-
-                if (numBuscado !== null && !isNaN(numBuscado)) {
-                    return Number(c.numero) === numBuscado;
-                }
+                if (numBuscado !== null && !isNaN(numBuscado)) return Number(c.numero) === numBuscado;
                 return true;
             });
-
             if (filtradas.length === 0) {
                 cont.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 text-xs">No se encontró la cuenta ${term ? "#" + term : "en este filtro"}.</div>`;
                 return;
             }
-
             cont.innerHTML = filtradas.map(c => {
                 const numPad = String(c.numero).padStart(3, "0");
                 const cicloPad = String(c.ciclo || 0).padStart(2, "0");
                 const venceStr = c.fecha_expiracion ? c.fecha_expiracion.slice(0, 10) : "Sin fecha";
                 const cl = clasificarCuenta(c);
-
                 const ultimoUsoUnix = extraerUltimoUsoNotas(c.notas);
-                const textoUltimoUso = ultimoUsoUnix
-                    ? formatearTiempoRelativo(ahoraUnix - ultimoUsoUnix)
-                    : "Sin registro";
-
-                // Contraste alto entre LIBRE (blanco/plata sólido) y ACTIVA (verde brillante sólido)
-                let badgeTexto = "LIBRE";
-                let badgeClase = "bg-slate-100 text-slate-950 border-white shadow-[0_0_12px_rgba(255,255,255,0.22)]";
-                let glowCard = "backlight-sky";
-                let topBar = "bg-slate-200";
-
-                if (cl.esExpirado) {
-                    badgeTexto = "EXPIRADA";
-                    badgeClase = "bg-rose-500 text-slate-950 border-rose-300";
-                    glowCard = "backlight-rose";
-                    topBar = "bg-rose-500";
-                } else if (cl.libreConUso) {
-                    badgeTexto = "LIBRE CON USO";
-                    badgeClase = "bg-fuchsia-500 text-slate-950 border-fuchsia-300 shadow-[0_0_12px_rgba(232,121,249,0.45)]";
-                    glowCard = "backlight-fuchsia";
-                    topBar = "bg-fuchsia-400";
-                } else if (cl.sinUso) {
-                    badgeTexto = `SIN USO +${DIAS_LIMITE_INACTIVIDAD}D`;
-                    badgeClase = "bg-orange-400 text-slate-950 border-orange-300";
-                    glowCard = "backlight-orange";
-                    topBar = "bg-orange-400";
-                } else if (cl.porExpirar) {
-                    badgeTexto = "POR EXPIRAR";
-                    badgeClase = "bg-yellow-400 text-slate-950 border-yellow-200";
-                    glowCard = "backlight-yellow";
-                    topBar = "bg-yellow-400";
-                } else if (cl.esActiva) {
-                    badgeTexto = "ACTIVA";
-                    badgeClase = "bg-emerald-500 text-slate-950 border-emerald-300 shadow-[0_0_14px_rgba(16,185,129,0.45)]";
-                    glowCard = "backlight-emerald";
-                    topBar = "bg-emerald-400";
-                }
-
-                const servicioVinculado = (c.notas && c.notas.includes("Vinculo:"))
-                    ? c.notas.split("Vinculo:")[1].split("|")[0].trim()
-                    : (c.cliente_nombre ? "Emby / Jelly" : "Sin vincular");
-
+                const textoUltimoUso = ultimoUsoUnix ? formatearTiempoRelativo(ahoraUnix - ultimoUsoUnix) : "Sin registro";
+                let badgeTexto = "LIBRE", badgeClase = "bg-slate-100 text-slate-950 border-white shadow-[0_0_12px_rgba(255,255,255,0.22)]", glowCard = "backlight-sky", topBar = "bg-slate-200";
+                if (cl.esExpirado) { badgeTexto = "EXPIRADA"; badgeClase = "bg-rose-500 text-slate-950 border-rose-300"; glowCard = "backlight-rose"; topBar = "bg-rose-500"; }
+                else if (cl.libreConUso) { badgeTexto = "LIBRE CON USO"; badgeClase = "bg-fuchsia-500 text-slate-950 border-fuchsia-300 shadow-[0_0_12px_rgba(232,121,249,0.45)]"; glowCard = "backlight-fuchsia"; topBar = "bg-fuchsia-400"; }
+                else if (cl.sinUso) { badgeTexto = `SIN USO +${DIAS_LIMITE_INACTIVIDAD}D`; badgeClase = "bg-orange-400 text-slate-950 border-orange-300"; glowCard = "backlight-orange"; topBar = "bg-orange-400"; }
+                else if (cl.porExpirar) { badgeTexto = "POR EXPIRAR"; badgeClase = "bg-yellow-400 text-slate-950 border-yellow-200"; glowCard = "backlight-yellow"; topBar = "bg-yellow-400"; }
+                else if (cl.esActiva) { badgeTexto = "ACTIVA"; badgeClase = "bg-emerald-500 text-slate-950 border-emerald-300 shadow-[0_0_14px_rgba(16,185,129,0.45)]"; glowCard = "backlight-emerald"; topBar = "bg-emerald-400"; }
+                const servicioVinculado = (c.notas && c.notas.includes("Vinculo:")) ? c.notas.split("Vinculo:")[1].split("|")[0].trim() : (c.cliente_nombre ? "Emby / Jelly" : "Sin vincular");
                 let alertaHtml = "";
-                if (cl.alertaLibreUso) {
-                    alertaHtml = `<div class="rounded-xl px-3 py-2 bg-fuchsia-400/10 border border-fuchsia-300/35 text-xs text-fuchsia-200 flex items-center gap-2">
-                           <i class="fa-solid fa-user-secret text-fuchsia-300 shrink-0"></i>
-                           <span><b>Alerta:</b> ${cl.alertaLibreUso}</span>
-                       </div>`;
-                } else if (cl.alertaSinUso) {
-                    alertaHtml = `<div class="rounded-xl px-3 py-2 bg-orange-400/10 border border-orange-300/35 text-xs text-orange-200 flex items-center justify-between gap-2">
-                           <div class="flex items-center gap-2 min-w-0">
-                               <i class="fa-solid fa-triangle-exclamation text-orange-300 shrink-0"></i>
-                               <span class="truncate"><b>Aviso:</b> ${cl.alertaSinUso}</span>
-                           </div>
-                           <button type="button" onclick="marcarExpirada(${c.numero})" class="px-2.5 py-1 rounded-lg bg-orange-400/20 hover:bg-orange-400 text-orange-100 hover:text-slate-950 font-bold text-[11px] shrink-0 cursor-pointer transition">
-                               Desvincular
-                           </button>
-                       </div>`;
-                }
-
+                if (cl.alertaLibreUso) alertaHtml = `<div class="rounded-xl px-3 py-2 bg-fuchsia-400/10 border border-fuchsia-300/35 text-xs text-fuchsia-200 flex items-center gap-2"><i class="fa-solid fa-user-secret text-fuchsia-300 shrink-0"></i><span><b>Alerta:</b> ${cl.alertaLibreUso}</span></div>`;
+                else if (cl.alertaSinUso) alertaHtml = `<div class="rounded-xl px-3 py-2 bg-orange-400/10 border border-orange-300/35 text-xs text-orange-200 flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0"><i class="fa-solid fa-triangle-exclamation text-orange-300 shrink-0"></i><span class="truncate"><b>Aviso:</b> ${cl.alertaSinUso}</span></div><button type="button" onclick="marcarExpirada(${c.numero})" class="px-2.5 py-1 rounded-lg bg-orange-400/20 hover:bg-orange-400 text-orange-100 hover:text-slate-950 font-bold text-[11px] shrink-0 cursor-pointer transition">Desvincular</button></div>`;
                 return `
                 <div class="matte-card plex-card-hover ${glowCard} rounded-2xl overflow-hidden flex flex-col justify-between w-full">
                     <div class="h-1.5 w-full ${topBar}"></div>
                     <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
                         <div class="space-y-3">
-                            <!-- Cabecera de tarjeta -->
                             <div class="flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2">
-                                    <span class="text-sm font-extrabold text-white tracking-tight">Plex #${numPad}</span>
-                                    <span class="text-[11px] px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-semibold">Ciclo ${cicloPad}</span>
-                                </div>
+                                <div class="flex items-center gap-2"><span class="text-sm font-extrabold text-white tracking-tight">Plex #${numPad}</span><span class="text-[11px] px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-slate-300 font-semibold">Ciclo ${cicloPad}</span></div>
                                 <span class="text-[11px] tracking-wider px-3 py-1 rounded-full border font-black ${badgeClase}">${badgeTexto}</span>
                             </div>
-
-                            <!-- Correo -->
                             <div class="matte-sub rounded-xl px-3 py-2 flex items-center justify-between gap-2">
                                 <span class="text-xs sm:text-[13px] text-slate-100 font-semibold break-all">${c.correo_actual}</span>
-                                <button type="button" onclick="copiarTexto('${c.correo_actual}', 'Correo')" title="Copiar correo"
-                                        class="w-8 h-8 rounded-lg bg-[#20252f] hover:bg-amber-400 text-amber-200 hover:text-slate-950 border border-white/10 text-xs flex items-center justify-center shrink-0 cursor-pointer transition">
-                                    <i class="fa-regular fa-copy"></i>
-                                </button>
+                                <button type="button" onclick="copiarTexto('${c.correo_actual}', 'Correo')" title="Copiar correo" class="w-8 h-8 rounded-lg bg-[#20252f] hover:bg-amber-400 text-amber-200 hover:text-slate-950 border border-white/10 text-xs flex items-center justify-center shrink-0 cursor-pointer transition"><i class="fa-regular fa-copy"></i></button>
                             </div>
-
-                            <!-- Datos de cliente y conexión -->
                             <div class="matte-sub rounded-xl px-3 py-2.5 grid grid-cols-1 gap-1.5 text-[11px] text-slate-300">
-                                ${(!cl.esLibre && c.cliente_nombre) ? `
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="truncate"><i class="fa-solid fa-user text-amber-300/80 mr-1.5"></i><b class="text-amber-200">${c.cliente_nombre}</b> <span class="text-slate-400">(${servicioVinculado})</span></span>
-                                    <span class="shrink-0 text-slate-300"><i class="fa-regular fa-calendar text-slate-400 mr-1"></i><b class="text-white">${venceStr}</b></span>
-                                </div>
-                                ` : `
-                                <div class="text-slate-300"><i class="fa-regular fa-circle-user mr-1.5 text-slate-400"></i>Disponible • Sin cliente vinculado</div>
-                                `}
-                                <div class="flex items-center justify-between pt-1 border-t border-white/5 text-[11px]">
-                                    <span class="text-slate-400"><i class="fa-solid fa-signal text-emerald-400/80 mr-1.5"></i>Última conexión</span>
-                                    <b class="${ultimoUsoUnix ? 'text-emerald-300' : 'text-slate-500'}">${textoUltimoUso}</b>
-                                </div>
+                                ${(!cl.esLibre && c.cliente_nombre) ? `<div class="flex items-center justify-between gap-2"><span class="truncate"><i class="fa-solid fa-user text-amber-300/80 mr-1.5"></i><b class="text-amber-200">${c.cliente_nombre}</b> <span class="text-slate-400">(${servicioVinculado})</span></span><span class="shrink-0 text-slate-300"><i class="fa-regular fa-calendar text-slate-400 mr-1"></i><b class="text-white">${venceStr}</b></span></div>` : `<div class="text-slate-300"><i class="fa-regular fa-circle-user mr-1.5 text-slate-400"></i>Disponible • Sin cliente vinculado</div>`}
+                                <div class="flex items-center justify-between pt-1 border-t border-white/5 text-[11px]"><span class="text-slate-400"><i class="fa-solid fa-signal text-emerald-400/80 mr-1.5"></i>Última conexión</span><b class="${ultimoUsoUnix ? 'text-emerald-300' : 'text-slate-500'}">${textoUltimoUso}</b></div>
                             </div>
-
                             ${alertaHtml}
-
-                            <!-- Buscador de cliente -->
                             <div class="relative zona-dropdown">
                                 <div class="flex items-center gap-2">
-                                    <input id="buscar-cliente-${c.numero}" type="text"
-                                           value="${c.cliente_nombre || ""}"
-                                           onfocus="filtrarClientesDesplegable(${c.numero})"
-                                           oninput="filtrarClientesDesplegable(${c.numero})"
-                                           placeholder="Vincular cliente..."
-                                           class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0d1015] border border-white/10 text-xs text-white placeholder-slate-500 focus:border-amber-300/60 focus:outline-none min-h-[38px]">
-                                    ${c.cliente_nombre ? `
-                                    <button type="button" onclick="liberarCuenta(${c.numero})" title="Liberar cuenta"
-                                            class="px-3 py-2 rounded-xl bg-[#20252f] hover:bg-rose-500/20 border border-white/10 text-slate-300 hover:text-rose-200 text-xs font-bold shrink-0 cursor-pointer transition min-h-[38px]">
-                                        <i class="fa-solid fa-link-slash"></i>
-                                    </button>` : ""}
+                                    <input id="buscar-cliente-${c.numero}" type="text" value="${c.cliente_nombre || ""}" onfocus="filtrarClientesDesplegable(${c.numero})" oninput="filtrarClientesDesplegable(${c.numero})" placeholder="Vincular cliente..." class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-[#0d1015] border border-white/10 text-xs text-white placeholder-slate-500 focus:border-amber-300/60 focus:outline-none min-h-[38px]">
+                                    ${c.cliente_nombre ? `<button type="button" onclick="liberarCuenta(${c.numero})" title="Liberar cuenta" class="px-3 py-2 rounded-xl bg-[#20252f] hover:bg-rose-500/20 border border-white/10 text-slate-300 hover:text-rose-200 text-xs font-bold shrink-0 cursor-pointer transition min-h-[38px]"><i class="fa-solid fa-link-slash"></i></button>` : ""}
                                 </div>
-
-                                <div id="dropdown-cliente-${c.numero}"
-                                     class="hidden mt-1.5 rounded-xl bg-[#181b21] border border-amber-300/30 shadow-2xl overflow-hidden max-h-56 overflow-y-auto z-20 relative">
-                                </div>
+                                <div id="dropdown-cliente-${c.numero}" class="hidden mt-1.5 rounded-xl bg-[#181b21] border border-amber-300/30 shadow-2xl overflow-hidden max-h-56 overflow-y-auto z-20 relative"></div>
                             </div>
                         </div>
-
-                        <!-- Botones de acción -->
                         <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/5">
-                            <button type="button" onclick="avanzarCiclo(${c.numero})"
-                                    class="py-2 px-3 rounded-xl bg-amber-400/12 hover:bg-amber-400 text-amber-200 hover:text-slate-950 border border-amber-300/30 text-xs font-extrabold cursor-pointer transition min-h-[38px]">
-                                <i class="fa-solid fa-forward-step mr-1 text-[10px]"></i> Ciclo +${String((c.ciclo || 0) + 1).padStart(2, "0")}
-                            </button>
-                            <button type="button" onclick="marcarExpirada(${c.numero})"
-                                    class="py-2 px-3 rounded-xl bg-rose-500/12 hover:bg-rose-500 text-rose-200 hover:text-slate-950 border border-rose-400/30 text-xs font-bold cursor-pointer transition min-h-[38px]">
-                                <i class="fa-solid fa-trash-can mr-1 text-[10px]"></i> Expirar / Baja
-                            </button>
+                            <button type="button" onclick="avanzarCiclo(${c.numero})" class="py-2 px-3 rounded-xl bg-amber-400/12 hover:bg-amber-400 text-amber-200 hover:text-slate-950 border border-amber-300/30 text-xs font-extrabold cursor-pointer transition min-h-[38px]"><i class="fa-solid fa-forward-step mr-1 text-[10px]"></i> Ciclo +${String((c.ciclo || 0) + 1).padStart(2, "0")}</button>
+                            <button type="button" onclick="marcarExpirada(${c.numero})" class="py-2 px-3 rounded-xl bg-rose-500/12 hover:bg-rose-500 text-rose-200 hover:text-slate-950 border border-rose-400/30 text-xs font-bold cursor-pointer transition min-h-[38px]"><i class="fa-solid fa-trash-can mr-1 text-[10px]"></i> Expirar / Baja</button>
                         </div>
                     </div>
                 </div>`;
@@ -888,56 +1177,24 @@
         async function patchCuenta(numero, payload) {
             const res = await fetch(`${SB_URL}/rest/v1/cuentas_plex?numero=eq.${numero}`, {
                 method: "PATCH",
-                headers: {
-                    "apikey": SB_PUB_KEY,
-                    "Authorization": `Bearer ${SB_PUB_KEY}`,
-                    "Content-Type": "application/json",
-                    "Prefer": "return=representation"
-                },
+                headers: { "apikey": SB_PUB_KEY, "Authorization": `Bearer ${SB_PUB_KEY}`, "Content-Type": "application/json", "Prefer": "return=representation" },
                 body: JSON.stringify(payload)
             });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
             const rows = await res.json();
-            if (rows[0]) {
-                const idx = cuentasCache.findIndex(x => x.numero === numero);
-                if (idx !== -1) cuentasCache[idx] = rows[0];
-            }
-            actualizarContadores();
-            pintarFiltroActivo();
-            renderizarCuentas();
+            if (rows[0]) { const idx = cuentasCache.findIndex(x => x.numero === numero); if (idx !== -1) cuentasCache[idx] = rows[0]; }
+            actualizarContadores(); pintarFiltroActivo(); renderizarCuentas();
         }
 
         async function vincularCliente(numero, nombreCliente, servidor, venceFecha) {
             dropdownAbiertoNum = null;
             const fechaIso = (venceFecha && venceFecha !== "Sin fecha") ? `${venceFecha}T23:59:59+00:00` : null;
-            try {
-                await patchCuenta(numero, {
-                    cliente_nombre: nombreCliente,
-                    fecha_expiracion: fechaIso,
-                    estado: fechaIso ? "Activo" : "Disponible",
-                    notas: `Vinculo: ${servidor}`,
-                    updated_at: new Date().toISOString()
-                });
-                mostrarToast(`#${String(numero).padStart(3, "0")} vinculado con ${nombreCliente} (${servidor})`);
-            } catch (e) {
-                mostrarToast("Error al vincular usuario");
-            }
+            try { await patchCuenta(numero, { cliente_nombre: nombreCliente, fecha_expiracion: fechaIso, estado: fechaIso ? "Activo" : "Disponible", notas: `Vinculo: ${servidor}`, updated_at: new Date().toISOString() }); mostrarToast(`#${String(numero).padStart(3, "0")} vinculado con ${nombreCliente}`); } catch (e) { mostrarToast("Error al vincular usuario"); }
         }
 
         async function liberarCuenta(numero) {
             dropdownAbiertoNum = null;
-            try {
-                await patchCuenta(numero, {
-                    cliente_nombre: null,
-                    fecha_expiracion: null,
-                    estado: "Disponible",
-                    notas: null,
-                    updated_at: new Date().toISOString()
-                });
-                mostrarToast(`#${String(numero).padStart(3, "0")} marcada como Libre`);
-            } catch (e) {
-                mostrarToast("Error al liberar cuenta");
-            }
+            try { await patchCuenta(numero, { cliente_nombre: null, fecha_expiracion: null, estado: "Disponible", notas: null, updated_at: new Date().toISOString() }); mostrarToast(`#${String(numero).padStart(3, "0")} marcada como Libre`); } catch (e) { mostrarToast("Error al liberar cuenta"); }
         }
 
         function calcularSiguienteCorreo(c) {
@@ -945,135 +1202,63 @@
             const cicloPad = String(nuevoCiclo).padStart(2, "0");
             const baseLimpia = (c.correo_base || c.correo_actual).replace(/\+\d+(?=@)/, "");
             const [usuario, dominio] = baseLimpia.split("@");
-            return {
-                nuevoCiclo,
-                cicloPad,
-                nuevoCorreo: `${usuario}+${cicloPad}@${dominio}`
-            };
+            return { nuevoCiclo, cicloPad, nuevoCorreo: `${usuario}+${cicloPad}@${dominio}` };
         }
 
         function marcarExpirada(numero) {
             dropdownAbiertoNum = null;
             const c = cuentasCache.find(x => x.numero === numero);
             if (!c) return;
-
             cuentaAReciclar = c;
             const numPad = String(c.numero).padStart(3, "0");
             const { cicloPad, nuevoCorreo } = calcularSiguienteCorreo(c);
-
-            // Resetear vistas del modal
             const caja = document.getElementById("modal-reciclar-caja");
-            caja.classList.remove("backlight-emerald");
-            caja.classList.add("backlight-rose");
+            caja.classList.remove("backlight-emerald"); caja.classList.add("backlight-rose");
             document.getElementById("modal-paso-confirmar").classList.remove("hidden");
             document.getElementById("modal-paso-exito").classList.add("hidden");
-            const errBox = document.getElementById("modal-error-box");
-            errBox.classList.add("hidden");
-            errBox.textContent = "";
-
+            document.getElementById("modal-error-box").classList.add("hidden");
             document.getElementById("modal-reciclar-titulo").textContent = `Plex #${numPad} → pasará a Ciclo ${cicloPad}`;
             document.getElementById("modal-correo-viejo").textContent = c.correo_actual;
-            document.getElementById("modal-cliente-viejo").textContent = c.cliente_nombre
-                ? `Cliente actual: ${c.cliente_nombre}`
-                : "Sin cliente vinculado";
+            document.getElementById("modal-cliente-viejo").textContent = c.cliente_nombre ? `Cliente actual: ${c.cliente_nombre}` : "Sin cliente vinculado";
             document.getElementById("modal-correo-nuevo").textContent = nuevoCorreo;
-
             const modal = document.getElementById("modal-reciclar-plex");
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
+            modal.classList.remove("hidden"); modal.classList.add("flex");
         }
 
         function cerrarModalReciclar() {
             cuentaAReciclar = null;
             const modal = document.getElementById("modal-reciclar-plex");
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
+            modal.classList.add("hidden"); modal.classList.remove("flex");
         }
 
         async function confirmarReciclajePlex() {
             if (!cuentaAReciclar) return;
-            const c = cuentaAReciclar;
-            const numero = c.numero;
-            const numPad = String(numero).padStart(3, "0");
-            const correoViejo = c.correo_actual;
+            const c = cuentaAReciclar, numero = c.numero, numPad = String(numero).padStart(3, "0"), correoViejo = c.correo_actual;
             const { nuevoCiclo, cicloPad, nuevoCorreo } = calcularSiguienteCorreo(c);
             const enviarInvitacion = document.getElementById("chk-auto-invitar").checked;
-
-            const btnOk = document.getElementById("btn-confirmar-reciclar");
-            const btnCancel = document.getElementById("btn-cancelar-reciclar");
-            const errBox = document.getElementById("modal-error-box");
+            const btnOk = document.getElementById("btn-confirmar-reciclar"), btnCancel = document.getElementById("btn-cancelar-reciclar"), errBox = document.getElementById("modal-error-box");
             const htmlOriginal = btnOk.innerHTML;
-
-            errBox.classList.add("hidden");
-            btnOk.disabled = true;
-            btnCancel.disabled = true;
+            errBox.classList.add("hidden"); btnOk.disabled = true; btnCancel.disabled = true;
             btnOk.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Eliminando...`;
-
             try {
-                const resPlex = await fetch("/api/plex-reciclar", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        emailViejo: correoViejo,
-                        emailNuevo: nuevoCorreo,
-                        enviarInvitacion
-                    })
-                });
-
-                let dataPlex;
-                try {
-                    dataPlex = await resPlex.json();
-                } catch (_) {
-                    throw new Error(`Respuesta inválida de /api/plex-reciclar (HTTP ${resPlex.status})`);
-                }
-
-                if (!resPlex.ok || !dataPlex.ok) {
-                    throw new Error(dataPlex.error || "Error al conectar con Plex");
-                }
-
+                const resPlex = await fetch("/api/plex-reciclar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ emailViejo: correoViejo, emailNuevo: nuevoCorreo, enviarInvitacion }) });
+                const dataPlex = await resPlex.json();
+                if (!resPlex.ok || !dataPlex.ok) throw new Error(dataPlex.error || "Error al conectar con Plex");
                 const historial = Array.isArray(c.historial_correos) ? [...c.historial_correos] : [];
-                if (correoViejo && !historial.includes(correoViejo)) {
-                    historial.push(correoViejo);
-                }
-
-                await patchCuenta(numero, {
-                    ciclo: nuevoCiclo,
-                    correo_actual: nuevoCorreo,
-                    historial_correos: historial,
-                    cliente_nombre: null,
-                    fecha_expiracion: null,
-                    estado: "Disponible",
-                    notas: null,
-                    updated_at: new Date().toISOString()
-                });
-
-                const msgBaja = dataPlex.viejoEliminado
-                    ? `Se eliminó de Plex a <b class="text-white">${correoViejo}</b>.`
-                    : `<b class="text-white">${correoViejo}</b> ya no estaba en Amigos de Plex.`;
-
-                const msgInv = enviarInvitacion
-                    ? (dataPlex.nuevoInvitado
-                        ? `Invitación enviada a <b class="text-amber-200">${nuevoCorreo}</b>.`
-                        : `Aviso invitación: ${dataPlex.errorInvitacion || "No se pudo enviar"}`)
-                    : `Sin envío de invitación automática.`;
-
-                // Cambiar modal a pantalla de éxito con botón Aceptar
+                if (correoViejo && !historial.includes(correoViejo)) historial.push(correoViejo);
+                await patchCuenta(numero, { ciclo: nuevoCiclo, correo_actual: nuevoCorreo, historial_correos: historial, cliente_nombre: null, fecha_expiracion: null, estado: "Disponible", notas: null, updated_at: new Date().toISOString() });
                 const caja = document.getElementById("modal-reciclar-caja");
-                caja.classList.remove("backlight-rose");
-                caja.classList.add("backlight-emerald");
+                caja.classList.remove("backlight-rose"); caja.classList.add("backlight-emerald");
                 document.getElementById("modal-paso-confirmar").classList.add("hidden");
                 document.getElementById("modal-paso-exito").classList.remove("hidden");
                 document.getElementById("modal-exito-subtitulo").textContent = `Plex #${numPad} → Ciclo ${cicloPad} (Libre)`;
-                document.getElementById("modal-exito-detalle").innerHTML = `<p>${msgBaja}</p><p>${msgInv}</p>`;
-
+                document.getElementById("modal-exito-detalle").innerHTML = `<p>${dataPlex.viejoEliminado ? `Se eliminó de Plex a <b class="text-white">${correoViejo}</b>.` : `<b class="text-white">${correoViejo}</b> ya no estaba en Amigos de Plex.`}</p><p>${enviarInvitacion ? (dataPlex.nuevoInvitado ? `Invitación enviada a <b class="text-amber-200">${nuevoCorreo}</b>.` : `Aviso invitación: ${dataPlex.errorInvitacion || "No se pudo enviar"}`) : `Sin envío de invitación automática.`}</p>`;
                 copiarTexto(nuevoCorreo, `Ciclo ${cicloPad} copiado`);
             } catch (err) {
                 errBox.innerHTML = `<i class="fa-solid fa-circle-exclamation mr-1"></i> <b>Error:</b> ${err.message}`;
                 errBox.classList.remove("hidden");
             } finally {
-                btnOk.disabled = false;
-                btnCancel.disabled = false;
-                btnOk.innerHTML = htmlOriginal;
+                btnOk.disabled = false; btnCancel.disabled = false; btnOk.innerHTML = htmlOriginal;
             }
         }
 
@@ -1081,41 +1266,17 @@
             dropdownAbiertoNum = null;
             const c = cuentasCache.find(x => x.numero === numero);
             if (!c) return;
-
             const { nuevoCiclo, cicloPad, nuevoCorreo } = calcularSiguienteCorreo(c);
             const historial = Array.isArray(c.historial_correos) ? [...c.historial_correos] : [];
-            if (c.correo_actual && !historial.includes(c.correo_actual)) {
-                historial.push(c.correo_actual);
-            }
+            if (c.correo_actual && !historial.includes(c.correo_actual)) historial.push(c.correo_actual);
             const nuevaExp = c.fecha_expiracion || new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
-
             try {
-                await patchCuenta(numero, {
-                    ciclo: nuevoCiclo,
-                    correo_actual: nuevoCorreo,
-                    historial_correos: historial,
-                    fecha_expiracion: nuevaExp,
-                    estado: "Activo",
-                    updated_at: new Date().toISOString()
-                });
-
+                await patchCuenta(numero, { ciclo: nuevoCiclo, correo_actual: nuevoCorreo, historial_correos: historial, fecha_expiracion: nuevaExp, estado: "Activo", updated_at: new Date().toISOString() });
                 const box = document.getElementById("aviso-accion");
                 box.classList.remove("hidden");
-                box.innerHTML = `
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <p class="font-bold text-amber-200">Plex #${String(numero).padStart(3, "0")} en Ciclo ${cicloPad}</p>
-                            <p class="mt-0.5 text-slate-200">Nuevo correo: <b class="select-all text-white">${nuevoCorreo}</b></p>
-                        </div>
-                        <button type="button" onclick="document.getElementById('aviso-accion').classList.add('hidden')" class="text-slate-300 hover:text-white cursor-pointer">
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
-                    </div>`;
-
+                box.innerHTML = `<div class="flex items-start justify-between gap-2"><div><p class="font-bold text-amber-200">Plex #${String(numero).padStart(3, "0")} en Ciclo ${cicloPad}</p><p class="mt-0.5 text-slate-200">Nuevo correo: <b class="select-all text-white">${nuevoCorreo}</b></p></div><button type="button" onclick="document.getElementById('aviso-accion').classList.add('hidden')" class="text-slate-300 hover:text-white cursor-pointer"><i class="fa-solid fa-xmark"></i></button></div>`;
                 copiarTexto(nuevoCorreo, "Nuevo correo");
-            } catch (e) {
-                mostrarToast("Error al avanzar ciclo");
-            }
+            } catch (e) { mostrarToast("Error al avanzar ciclo"); }
         }
     </script>
 </body>
