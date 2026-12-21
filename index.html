@@ -90,28 +90,46 @@
             box-shadow: 0 6px 22px rgba(232, 121, 249, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.05);
         }
 
-        /* ==================== ESTILOS RECIBO GRIS MATE CON TARJETAS 3D ==================== */
+        /* ==================== NUEVA PALETA: OBSIDIANA & ORO CHAMPÁN ==================== */
         #recibo-lienzo {
             font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
-            background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+            background:
+                radial-gradient(circle at 85% 8%, rgba(212, 175, 55, 0.18), transparent 42%),
+                radial-gradient(circle at 10% 92%, rgba(16, 185, 129, 0.12), transparent 40%),
+                linear-gradient(165deg, #0b0e14 0%, #0f141e 52%, #080a0f 100%);
+            border: 1.5px solid rgba(212, 175, 55, 0.42);
             position: relative;
             overflow: hidden;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
         .r3d-card {
-            background: rgba(10, 15, 26, 0.94);
-            border: 1px solid rgba(15, 23, 42, 0.4);
-            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+            background: linear-gradient(180deg, rgba(20, 26, 38, 0.92) 0%, rgba(12, 16, 24, 0.96) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
         .r3d-inner {
-            background: rgba(2, 6, 14, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.75);
+            background: rgba(5, 8, 14, 0.88);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+            box-shadow: inset 0 4px 18px rgba(0, 0, 0, 0.78);
+        }
+        .r3d-logo-box {
+            background: rgba(12, 16, 24, 0.90);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        .gold-text {
+            color: #e6c665;
+        }
+        .gold-pill {
+            background: rgba(212, 175, 55, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.38);
+            color: #f3dc8a;
         }
         .sello-pagado {
             transform: rotate(-6deg);
-            border: 2.5px solid #10b981;
-            box-shadow: 0 0 22px rgba(16, 185, 129, 0.45), inset 0 0 12px rgba(16, 185, 129, 0.18);
+            border: 2px solid #10b981;
+            background: rgba(16, 185, 129, 0.14);
+            box-shadow: 0 0 22px rgba(16, 185, 129, 0.32), inset 0 0 10px rgba(16, 185, 129, 0.14);
         }
         .marca-agua-global {
             position: absolute;
@@ -120,26 +138,26 @@
             transform: translate(-50%, -50%) rotate(-32deg);
             font-size: 98px;
             font-weight: 900;
-            letter-spacing: 0.16em;
-            color: rgba(15, 23, 42, 0.075);
+            letter-spacing: 0.18em;
+            color: rgba(212, 175, 55, 0.045);
             pointer-events: none;
             user-select: none;
             white-space: nowrap;
             z-index: 30;
         }
         .ticket-cut-line {
-            border-top: 2.5px dashed rgba(15, 23, 42, 0.35);
+            border-top: 2px dashed rgba(212, 175, 55, 0.35);
         }
         .ticket-notch {
             width: 26px;
             height: 26px;
             border-radius: 9999px;
-            background-color: #cbd5e1;
+            background-color: #0b0e14;
+            border: 1.5px solid rgba(212, 175, 55, 0.38);
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
             z-index: 25;
-            box-shadow: inset 0 0 6px rgba(15, 23, 42, 0.25);
         }
     </style>
 </head>
@@ -363,7 +381,7 @@
                                     Generador de Recibos VIP
                                 </h2>
                                 <p class="text-xs text-slate-400 font-light mt-1 max-w-lg leading-relaxed">
-                                    Optimizado para celular (Samsung S23 Ultra): tamaño fijo 540px, sin cortes y con datos principales arriba.
+                                    Edición Obsidiana & Oro Champán, optimizado para celular (540px fijos).
                                 </p>
                             </div>
                         </div>
@@ -486,138 +504,138 @@
                 </div>
             </div>
 
-            <!-- PANEL DERECHO: VISTA PREVIA (CONGELADA A 540px AL EXPORTAR) -->
+            <!-- PANEL DERECHO: RECIBO OBSIDIANA & ORO CHAMPÁN (540px FIJOS) -->
             <div class="lg:col-span-7 flex flex-col items-center w-full overflow-x-auto">
                 <div class="w-full max-w-[540px]">
-                    <div id="recibo-lienzo" class="rounded-[30px] px-4 pt-4 pb-6 space-y-3 text-white relative">
+                    <div id="recibo-lienzo" class="rounded-[30px] px-5 pt-5 pb-6 space-y-3.5 text-white relative">
 
-                        <!-- MARCA DE AGUA DIAGONAL ATRAVESANDO TODO EL RECIBO -->
+                        <!-- MARCA DE AGUA DIAGONAL ORO SUTIL -->
                         <div class="marca-agua-global">RECIBO</div>
 
-                        <!-- 1. ENCABEZADO GRANDE Y CLARO ARRIBA DEL TODO -->
-                        <div class="text-center relative z-10">
-                            <div class="inline-flex items-center justify-center gap-2.5 px-4 py-1.5 rounded-2xl bg-slate-900/10 border border-slate-900/20">
-                                <i class="fa-solid fa-receipt text-slate-900 text-xl"></i>
-                                <span class="text-xl font-black tracking-[0.08em] text-slate-900 uppercase whitespace-nowrap">
+                        <!-- 1. ENCABEZADO EJECUTIVO ORO CHAMPÁN -->
+                        <div class="flex items-center justify-between px-1 relative z-10">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-lg gold-pill flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-receipt text-sm"></i>
+                                </div>
+                                <span class="text-lg font-extrabold tracking-[0.12em] text-slate-100 uppercase whitespace-nowrap">
                                     COMPROBANTE DE PAGO
                                 </span>
                             </div>
+                            <span class="text-[10px] font-bold tracking-[0.18em] gold-text uppercase">
+                                OFICIAL
+                            </span>
                         </div>
 
-                        <!-- 2. TARJETA PRINCIPAL DE DATOS ARRIBA (PARA QUE SIEMPRE SE VEA AL HACER SCROLL) -->
-                        <div class="r3d-card rounded-[24px] p-4 border-b-[6px] border-b-emerald-700/90 space-y-3 relative z-10">
+                        <!-- 2. TARJETA PRINCIPAL DE DATOS -->
+                        <div class="r3d-card rounded-[24px] p-5 space-y-4 relative z-10">
                             <!-- Usuario + Sello PAGADO -->
                             <div class="flex items-start justify-between gap-3">
                                 <div class="min-w-0 flex-1">
-                                    <div class="flex items-center gap-2 mb-0.5">
-                                        <span class="w-2.5 h-2.5 bg-emerald-400 rounded-full shadow-[0_0_8px_#10b981] shrink-0"></span>
-                                        <span class="text-[11px] tracking-widest text-emerald-300 font-bold uppercase whitespace-nowrap">SUSCRIPTOR VIP</span>
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="w-2 h-2 bg-emerald-400 rounded-full shadow-[0_0_8px_#10b981] shrink-0"></span>
+                                        <span class="text-[10px] tracking-[0.2em] text-slate-400 font-bold uppercase whitespace-nowrap">SUSCRIPTOR VIP</span>
                                     </div>
-                                    <p id="rv-usuario" class="text-[26px] leading-tight font-extrabold text-white tracking-tight whitespace-nowrap truncate">
+                                    <p id="rv-usuario" class="text-[28px] leading-tight font-extrabold text-white tracking-tight whitespace-nowrap truncate">
                                         CARLOSLEON07
                                     </p>
-                                    <p id="rv-membresia" class="text-lg leading-snug font-black text-amber-300 mt-0.5 tracking-tight">
+                                    <p id="rv-membresia" class="text-lg leading-snug font-bold gold-text mt-1 tracking-tight">
                                         1 Año + 6 MESES GRATIS
                                     </p>
                                 </div>
-                                <div class="sello-pagado rounded-2xl px-3.5 py-2 text-center shrink-0 bg-emerald-500/20 mt-1">
-                                    <p class="text-sm font-black tracking-widest text-emerald-300 leading-none">PAGADO</p>
-                                    <p class="text-[8px] font-extrabold text-emerald-200 tracking-wider mt-1">VERIFICADO</p>
+                                <div class="sello-pagado rounded-2xl px-3.5 py-2 text-center shrink-0 mt-1">
+                                    <p class="text-sm font-black tracking-widest text-emerald-400 leading-none">PAGADO</p>
+                                    <p class="text-[8px] font-bold text-emerald-300 tracking-widest mt-1">VERIFICADO</p>
                                 </div>
                             </div>
 
-                            <!-- EXPIRACIÓN GIGANTE -->
-                            <div class="r3d-inner rounded-2xl p-3 text-center">
-                                <p class="text-[10px] tracking-[0.22em] text-emerald-300 font-bold uppercase mb-0.5">
+                            <!-- VIGENCIA / EXPIRACIÓN -->
+                            <div class="r3d-inner rounded-2xl p-3.5 text-center">
+                                <p class="text-[10px] tracking-[0.24em] gold-text font-bold uppercase mb-1">
                                     EXPIRA EL
                                 </p>
-                                <p id="rv-expira" class="text-[28px] leading-tight font-extrabold text-white tracking-tight">
+                                <p id="rv-expira" class="text-[30px] leading-tight font-extrabold text-white tracking-tight">
                                     20 jun 2028
                                 </p>
-                                <p class="text-[11px] text-slate-300 mt-1 font-medium">
-                                    <span id="rv-descripcion">Suscripción Anual Multiplataforma</span>
-                                    <span class="mx-1.5 text-slate-500">•</span>
-                                    <span id="rv-fecha-hoy" class="text-slate-400">-</span>
+                                <p class="text-[11px] text-slate-400 mt-1.5 font-medium">
+                                    <span id="rv-descripcion" class="text-slate-300">Suscripción Anual Multiplataforma</span>
+                                    <span class="mx-1.5 text-slate-600">•</span>
+                                    <span id="rv-fecha-hoy">-</span>
                                 </p>
                             </div>
 
                             <!-- TOTAL PAGADO -->
-                            <div class="bg-amber-400/10 border border-amber-300/30 rounded-2xl px-4 py-2.5 flex items-center justify-between gap-2">
-                                <span class="text-xs uppercase tracking-widest font-extrabold text-amber-200 whitespace-nowrap">TOTAL PAGADO</span>
-                                <span id="rv-total" class="text-2xl font-black text-amber-300 tracking-tight whitespace-nowrap">$1,200.00 MXN</span>
+                            <div class="rounded-2xl px-4 py-3 flex items-center justify-between gap-2"
+                                 style="background: linear-gradient(90deg, rgba(212,175,55,0.14) 0%, rgba(212,175,55,0.06) 100%); border: 1px solid rgba(212,175,55,0.34);">
+                                <span class="text-xs uppercase tracking-[0.18em] font-bold text-slate-200 whitespace-nowrap">TOTAL PAGADO</span>
+                                <span id="rv-total" class="text-2xl font-black gold-text tracking-tight whitespace-nowrap">$1,200.00 MXN</span>
                             </div>
                         </div>
 
-                        <!-- CORTE DE TICKET -->
+                        <!-- CORTE DE TICKET EN ORO -->
                         <div class="relative py-1 flex items-center z-10">
-                            <div class="ticket-notch -left-7"></div>
+                            <div class="ticket-notch -left-8"></div>
                             <div class="ticket-cut-line w-full mx-1"></div>
-                            <div class="ticket-notch -right-7"></div>
+                            <div class="ticket-notch -right-8"></div>
                         </div>
 
-                        <!-- 3. LOGOS COMPACTOS EN 1 SOLA FILA (CUADRADO PERFECTO) -->
+                        <!-- 3. LOGOS EN GRAFITO UNIFICADO (SIN ARCOÍRIS) -->
                         <div class="grid grid-cols-3 gap-2.5 relative z-10">
-                            <div class="r3d-card rounded-[20px] p-2 border-b-[5px] border-b-purple-700/90">
-                                <div class="r3d-inner rounded-[14px] h-24 flex items-center justify-center p-2">
-                                    <img src="logo-jellyfin.png" alt="Jellyfin" class="h-16 w-auto object-contain filter drop-shadow-[0_0_16px_rgba(168,85,247,0.85)]">
-                                </div>
+                            <div class="r3d-logo-box rounded-[18px] h-20 flex items-center justify-center p-2.5">
+                                <img src="logo-jellyfin.png" alt="Jellyfin" class="h-14 w-auto object-contain">
                             </div>
-                            <div class="r3d-card rounded-[20px] p-2 border-b-[5px] border-b-cyan-700/90">
-                                <div class="r3d-inner rounded-[14px] h-24 flex items-center justify-center p-2">
-                                    <img src="logo-emby.png" alt="Emby" class="h-12 w-auto object-contain filter drop-shadow-[0_0_16px_rgba(6,182,212,0.85)]">
-                                </div>
+                            <div class="r3d-logo-box rounded-[18px] h-20 flex items-center justify-center p-2.5">
+                                <img src="logo-emby.png" alt="Emby" class="h-11 w-auto object-contain">
                             </div>
-                            <div class="r3d-card rounded-[20px] p-2 border-b-[5px] border-b-amber-600/90">
-                                <div class="r3d-inner rounded-[14px] h-24 flex items-center justify-center p-2">
-                                    <img src="logo-plex.png" alt="Plex" class="h-12 w-auto object-contain filter drop-shadow-[0_0_16px_rgba(245,158,11,0.85)]">
-                                </div>
+                            <div class="r3d-logo-box rounded-[18px] h-20 flex items-center justify-center p-2.5">
+                                <img src="logo-plex.png" alt="Plex" class="h-11 w-auto object-contain">
                             </div>
                         </div>
 
                         <!-- 4. PIE DE TICKET: CÓDIGO DE BARRAS SVG + FOLIO + WHATSAPP -->
-                        <div class="r3d-card rounded-[20px] p-3.5 border-b-[5px] border-b-slate-700/90 space-y-2.5 relative z-10">
-                            <div class="flex items-center justify-center bg-white/[0.04] rounded-xl py-2 px-3 border border-white/10">
-                                <svg width="240" height="34" viewBox="0 0 240 40" xmlns="http://www.w3.org/2000/svg">
-                                    <rect x="0" y="0" width="4" height="40" fill="#f8fafc"/>
-                                    <rect x="8" y="0" width="2" height="40" fill="#f8fafc"/>
-                                    <rect x="14" y="0" width="6" height="40" fill="#f8fafc"/>
-                                    <rect x="24" y="0" width="2" height="40" fill="#f8fafc"/>
-                                    <rect x="30" y="0" width="4" height="40" fill="#f8fafc"/>
-                                    <rect x="38" y="0" width="8" height="40" fill="#f8fafc"/>
-                                    <rect x="50" y="0" width="2" height="40" fill="#f8fafc"/>
-                                    <rect x="56" y="0" width="5" height="40" fill="#f8fafc"/>
-                                    <rect x="65" y="0" width="3" height="40" fill="#f8fafc"/>
-                                    <rect x="72" y="0" width="6" height="40" fill="#f8fafc"/>
-                                    <rect x="82" y="0" width="2" height="40" fill="#f8fafc"/>
-                                    <rect x="88" y="0" width="4" height="40" fill="#f8fafc"/>
-                                    <rect x="96" y="0" width="7" height="40" fill="#f8fafc"/>
-                                    <rect x="107" y="0" width="3" height="40" fill="#f8fafc"/>
-                                    <rect x="114" y="0" width="2" height="40" fill="#f8fafc"/>
-                                    <rect x="120" y="0" width="6" height="40" fill="#f8fafc"/>
-                                    <rect x="130" y="0" width="4" height="40" fill="#f8fafc"/>
-                                    <rect x="138" y="0" width="2" height="40" fill="#f8fafc"/>
-                                    <rect x="144" y="0" width="8" height="40" fill="#f8fafc"/>
-                                    <rect x="156" y="0" width="3" height="40" fill="#f8fafc"/>
-                                    <rect x="163" y="0" width="5" height="40" fill="#f8fafc"/>
-                                    <rect x="172" y="0" width="2" height="40" fill="#f8fafc"/>
-                                    <rect x="178" y="0" width="6" height="40" fill="#f8fafc"/>
-                                    <rect x="188" y="0" width="3" height="40" fill="#f8fafc"/>
-                                    <rect x="195" y="0" width="7" height="40" fill="#f8fafc"/>
-                                    <rect x="206" y="0" width="2" height="40" fill="#f8fafc"/>
-                                    <rect x="212" y="0" width="4" height="40" fill="#f8fafc"/>
-                                    <rect x="220" y="0" width="6" height="40" fill="#f8fafc"/>
-                                    <rect x="230" y="0" width="3" height="40" fill="#f8fafc"/>
-                                    <rect x="236" y="0" width="4" height="40" fill="#f8fafc"/>
+                        <div class="r3d-card rounded-[20px] p-3.5 space-y-2.5 relative z-10">
+                            <div class="flex items-center justify-center bg-[#070a10] rounded-xl py-2 px-3 border border-white/5">
+                                <svg width="240" height="32" viewBox="0 0 240 40" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="0" y="0" width="4" height="40" fill="#e6c665"/>
+                                    <rect x="8" y="0" width="2" height="40" fill="#e6c665"/>
+                                    <rect x="14" y="0" width="6" height="40" fill="#e6c665"/>
+                                    <rect x="24" y="0" width="2" height="40" fill="#e6c665"/>
+                                    <rect x="30" y="0" width="4" height="40" fill="#e6c665"/>
+                                    <rect x="38" y="0" width="8" height="40" fill="#e6c665"/>
+                                    <rect x="50" y="0" width="2" height="40" fill="#e6c665"/>
+                                    <rect x="56" y="0" width="5" height="40" fill="#e6c665"/>
+                                    <rect x="65" y="0" width="3" height="40" fill="#e6c665"/>
+                                    <rect x="72" y="0" width="6" height="40" fill="#e6c665"/>
+                                    <rect x="82" y="0" width="2" height="40" fill="#e6c665"/>
+                                    <rect x="88" y="0" width="4" height="40" fill="#e6c665"/>
+                                    <rect x="96" y="0" width="7" height="40" fill="#e6c665"/>
+                                    <rect x="107" y="0" width="3" height="40" fill="#e6c665"/>
+                                    <rect x="114" y="0" width="2" height="40" fill="#e6c665"/>
+                                    <rect x="120" y="0" width="6" height="40" fill="#e6c665"/>
+                                    <rect x="130" y="0" width="4" height="40" fill="#e6c665"/>
+                                    <rect x="138" y="0" width="2" height="40" fill="#e6c665"/>
+                                    <rect x="144" y="0" width="8" height="40" fill="#e6c665"/>
+                                    <rect x="156" y="0" width="3" height="40" fill="#e6c665"/>
+                                    <rect x="163" y="0" width="5" height="40" fill="#e6c665"/>
+                                    <rect x="172" y="0" width="2" height="40" fill="#e6c665"/>
+                                    <rect x="178" y="0" width="6" height="40" fill="#e6c665"/>
+                                    <rect x="188" y="0" width="3" height="40" fill="#e6c665"/>
+                                    <rect x="195" y="0" width="7" height="40" fill="#e6c665"/>
+                                    <rect x="206" y="0" width="2" height="40" fill="#e6c665"/>
+                                    <rect x="212" y="0" width="4" height="40" fill="#e6c665"/>
+                                    <rect x="220" y="0" width="6" height="40" fill="#e6c665"/>
+                                    <rect x="230" y="0" width="3" height="40" fill="#e6c665"/>
+                                    <rect x="236" y="0" width="4" height="40" fill="#e6c665"/>
                                 </svg>
                             </div>
                             <div class="flex items-center justify-between gap-3 px-1">
                                 <div class="min-w-0">
                                     <p class="text-[9px] uppercase tracking-widest text-slate-400 font-bold">FOLIO</p>
-                                    <p id="rv-folio" class="text-sm font-mono font-extrabold text-white tracking-wide whitespace-nowrap">2026-1220-FIZ</p>
+                                    <p id="rv-folio" class="text-sm font-mono font-extrabold text-slate-100 tracking-wide whitespace-nowrap">2026-1220-FIZ</p>
                                 </div>
                                 <div class="text-right shrink-0">
                                     <p class="text-[9px] uppercase tracking-widest text-slate-400 font-bold">SOPORTE</p>
-                                    <p class="text-sm font-extrabold text-emerald-300 whitespace-nowrap">
+                                    <p class="text-sm font-extrabold text-emerald-400 whitespace-nowrap">
                                         <i class="fa-brands fa-whatsapp mr-1"></i>228 497 2392
                                     </p>
                                 </div>
@@ -905,7 +923,7 @@
                 scale: 2.5,
                 useCORS: true,
                 allowTaint: true,
-                backgroundColor: "#cbd5e1",
+                backgroundColor: "#080a0f",
                 windowWidth: 1200,
                 onclone: (clonedDoc) => {
                     const clonedEl = clonedDoc.getElementById("recibo-lienzo");
