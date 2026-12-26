@@ -69,7 +69,7 @@
 
     <!-- Nota de contacto demo -->
     <footer class="rounded-2xl bg-[#111620] border border-white/10 p-3.5 text-center text-xs text-slate-400">
-      WhatsApp de prueba: <span class="text-emerald-300 font-bold">228 497 2392</span>
+      WhatsApp forzado: <span class="text-emerald-300 font-bold">228 497 2392</span>
     </footer>
   </main>
 
@@ -124,14 +124,20 @@
         <button type="button" onclick="enviarWhatsApp()"
                 class="w-full py-3.5 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 active:scale-[0.99] transition">
           <i class="fa-brands fa-whatsapp text-lg"></i>
-          <span>Enviar pedido de prueba por WhatsApp</span>
+          <span>Enviar pedido al 228 497 2392</span>
         </button>
+
+        <button type="button" onclick="copiarEnlaceWhatsApp()"
+                class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition">
+          Copiar enlace directo con phone=5212284972392
+        </button>
+        <p id="estado-enlace" class="text-[11px] text-emerald-300 text-center hidden"></p>
       </div>
     </div>
   </div>
 
   <script>
-    const WHATSAPP_TIENDA = "5212284972392";
+    const WHATSAPP_FORZADO = "5212284972392";
 
     const categorias = ["Todos", "Destacados", "Sets"];
     const productos = [
@@ -247,7 +253,7 @@
       m.classList.remove("flex");
     }
 
-    function enviarWhatsApp() {
+    function construirUrlWhatsApp() {
       const nombre = document.getElementById("nombre").value.trim() || "Cliente demo";
       const tel = document.getElementById("telefono").value.trim() || "No indicado";
       const colonia = document.getElementById("colonia").value.trim() || "Xalapa, Ver.";
@@ -267,8 +273,24 @@
         `Envío: ${colonia}`
       ].join("\n");
 
-      const url = `https://wa.me/${WHATSAPP_TIENDA}?text=${encodeURIComponent(texto)}`;
-      window.open(url, "_blank", "noopener,noreferrer");
+      return `https://api.whatsapp.com/send?phone=${WHATSAPP_FORZADO}&text=${encodeURIComponent(texto)}`;
+    }
+
+    function enviarWhatsApp() {
+      const url = construirUrlWhatsApp();
+      window.location.href = url;
+    }
+
+    async function copiarEnlaceWhatsApp() {
+      const url = construirUrlWhatsApp();
+      const el = document.getElementById("estado-enlace");
+      try {
+        await navigator.clipboard.writeText(url);
+        el.textContent = "Enlace copiado con phone=5212284972392";
+      } catch {
+        el.textContent = url;
+      }
+      el.classList.remove("hidden");
     }
 
     renderFiltros();
